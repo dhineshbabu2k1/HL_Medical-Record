@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="MedicalRecord.Presentation.UserControls.StaffManagementUserControl"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+              d:DesignHeight="{Binding SystemParameters.PrimaryScreenHeight}" d:DesignWidth="{Binding SystemParameters.PrimaryScreenWidth}" Loaded="UserControl_Loaded">    
+    <Border x:Name="Top_Border" BorderThickness="5,5,5,5" Margin="10" Grid.ColumnSpan="3"  CornerRadius="5">
+        <Border.BorderBrush>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" >
+                <GradientStop Color="#414042" Offset="0"/>
+                <GradientStop Color="#414042" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10"></DropShadowEffect>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FCFDFF" Offset="0"/>
+                <GradientStop Color="#FCFDFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border  CornerRadius="15" Background="Transparent"   BorderThickness="1" Margin="2">
+            <Viewbox Stretch="Fill">
+                <Grid VerticalAlignment="Top" Margin="10,10,0,0" >
+                <Grid  Height="35" Margin="0,0,20,0" VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1210" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBox Height="30" HorizontalAlignment="Left" Margin="10,2,0,0" Name="textBox1" FontFamily="Meiryo UI" Grid.Column="0" Grid.Row="0" FontWeight="Bold" FontSize="16"   Text="STAFF MANAGEMENT" VerticalAlignment="Top" Width="222"  BorderThickness="0" IsReadOnly="True"  />
+                    <Button Content="ADD" Height="30" HorizontalAlignment="Center"  Grid.Column="1" Name="btnAdd" VerticalAlignment="Center" Width="100" Click="btnAdd_Click"  />
+                        <Button Content="EDIT" Height="30" HorizontalAlignment="Center" Grid.Column="2" Name="btnEdit"  VerticalAlignment="Center" Width="100" Click="btnEdit_Click" />
+                        <Button Content="DELETE" Height="30" HorizontalAlignment="Center" Grid.Column="3" Name="btnDelete" VerticalAlignment="Center" Width="100" Click="btnDelete_Click" />
+                </Grid>
+                <Viewbox Stretch="UniformToFill">
+                <Grid Height="500" Margin="0,35,0,0" HorizontalAlignment="Left"  VerticalAlignment="Top" >
+                            <ListView Name="ListView1"  MouseDoubleClick="ListView1_MouseDoubleClick" Margin="0" SelectionChanged="ListView1_SelectionChanged"  ItemContainerStyle="{DynamicResource ListViewItemContainerStyle}">
+                        <ListView.View>
+                            <GridView  AllowsColumnReorder="False" ColumnHeaderToolTip="Staff List">
+                                <GridViewColumn Header="Id" Width="50"   DisplayMemberBinding="{Binding Path=Id }"></GridViewColumn>
+                                <GridViewColumn Header="Staff Id" Width="80"   DisplayMemberBinding="{Binding Path=Staff_Id }"></GridViewColumn>
+                                <GridViewColumn Header="Name" Width="150" DisplayMemberBinding="{Binding Path=Name }"></GridViewColumn>
+                                <GridViewColumn Header="Address1" Width="150" DisplayMemberBinding="{Binding Path=Address1 }"></GridViewColumn>
+                                <GridViewColumn Header="Address2" Width="150" DisplayMemberBinding="{Binding Path=Address2 }"></GridViewColumn>
+                                <GridViewColumn Header="City" Width="100" DisplayMemberBinding="{Binding Path=City }"></GridViewColumn>
+                                <GridViewColumn Header="Country" Width="150" DisplayMemberBinding="{Binding Path=Country }"></GridViewColumn>
+                                <GridViewColumn Header="State" Width="150" DisplayMemberBinding="{Binding Path=State }"></GridViewColumn> 
+                                <GridViewColumn Header="Post Code" Width="100" DisplayMemberBinding="{Binding Path=PostCode }"></GridViewColumn>
+                                <GridViewColumn Header="Phone Number" Width="100" DisplayMemberBinding="{Binding Path=TelNo }"></GridViewColumn>
+                                <GridViewColumn Header="Gender" Width="100" DisplayMemberBinding="{Binding Path=Sex }"></GridViewColumn>
+                                <GridViewColumn Header="User Name" Width="130" DisplayMemberBinding="{Binding Path=User_Name }"></GridViewColumn>
+                                <GridViewColumn Header="Email Id" Width="180" DisplayMemberBinding="{Binding Path=EmailId }"></GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+                </Viewbox>
+
+            </Grid>
+            </Viewbox>
+        </Border>
+    </Border>
+</UserControl>

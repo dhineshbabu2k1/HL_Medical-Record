@@ -1,0 +1,83 @@
+﻿<Window x:Class="MedicalRecord.ServerConfiguration"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         WindowStyle="None" 
+        ResizeMode="NoResize"
+        ShowInTaskbar="True" 
+        Topmost="True" 
+        AllowsTransparency="True"
+        Background="Transparent"
+        Title="Configure Server" Height="290" Width="454" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" VerticalAlignment="Center" HorizontalAlignment="Center" >
+    <Window.Resources>
+        <Storyboard x:Key="StoryboardEntrance">
+            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="{x:Null}" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
+                <SplineDoubleKeyFrame KeyTime="00:00:00" Value="500" KeySpline="1,0,0,1"/>
+                <SplineDoubleKeyFrame KeyTime="00:00:00.5000000" Value="-30" KeySpline="1,0,0,1"/>
+                <SplineDoubleKeyFrame KeyTime="00:00:00.7000000" Value="0" KeySpline="0,0,0,1"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </Window.Resources>
+    <Window.RenderTransform>
+        <TransformGroup>
+            <ScaleTransform ScaleX="1" ScaleY="1"/>
+            <SkewTransform AngleX="0" AngleY="0"/>
+            <RotateTransform Angle="0"/>
+            <TranslateTransform X="0" Y="0"/>
+        </TransformGroup>
+    </Window.RenderTransform>
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+            <BeginStoryboard Storyboard="{StaticResource StoryboardEntrance}"/>
+        </EventTrigger>
+    </Window.Triggers>
+    <Border x:Name="Top" BorderThickness="4,4,4,4" Margin="10" Grid.ColumnSpan="3">
+        <Border.BorderBrush>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" >
+                <GradientStop Color="#D0D1D6" Offset="0"/>
+                <GradientStop Color="#C1C1C9" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10"></DropShadowEffect>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#fff" Offset="0"/>
+                <GradientStop Color="#fff" Offset="1"/>
+
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid Width="422">
+            <TextBlock Height="30" HorizontalAlignment="Left" Margin="20,10,0,0" FontWeight="Bold" FontSize="15"  Name="textBlock1" Text="Configure Database" VerticalAlignment="Top" Width="157" />
+            <Grid Height="240" HorizontalAlignment="Left" Margin="14,8,0,0" Name="grid1" VerticalAlignment="Top" Width="400">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="250" />
+                    <ColumnDefinition Width="10*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40*" />
+                    <RowDefinition Height="40*" />
+                    <RowDefinition Height="40*" />
+                    <RowDefinition Height="40*" />
+                    <RowDefinition Height="40*" />
+                    <RowDefinition Height="60*" />
+                </Grid.RowDefinitions>
+
+
+                <Button Content="Ok" Grid.Row="5" Grid.Column="1" Height="35" HorizontalAlignment="Left" Name="BtnOk" VerticalAlignment="Top" Width="88" Style="{StaticResource NormalButtonStyle}" Click="BtnOk_Click"  KeyboardNavigation.TabIndex="4" />
+                <Button Content="Cancel" Height="35" Grid.Column="1" HorizontalAlignment="Right"  Name="BtnCncl" VerticalAlignment="Top" Width="86" Style="{StaticResource NormalButtonStyle}" Grid.Row="5" Click="BtnCncl_Click"  KeyboardNavigation.TabIndex="5"  Margin="0,0,52,0" />
+                <Label Content="Server Name : " Height="28" HorizontalAlignment="Right"   Grid.Column="0" Grid.Row="1" Name="label1"  />
+                <Label Content="User Id : " Height="28" HorizontalAlignment="Right" Name="label2" Grid.Row="3" Grid.Column="0" />
+                <Label Content="Password : " Height="28" HorizontalAlignment="Right" Name="label3" Grid.Row="4" Grid.Column="0" />
+                <Label Content="Database Name : " Height="28" HorizontalAlignment="Right"  Name="label4"  Grid.Row="2" Grid.Column="0"/>
+                <TextBox Grid.Row="3" Height="28" HorizontalAlignment="Left" Grid.Column="1" Name="TxtUserId"  Width="220"  KeyboardNavigation.TabIndex="2" />
+                <ComboBox Height="28" HorizontalAlignment="Left" Grid.Column="1" Name="ComboServers"  Width="220" IsEditable="True" Grid.Row="1" KeyboardNavigation.TabIndex="0" />
+                <PasswordBox Grid.Row="4" Grid.Column="1" Height="28" HorizontalAlignment="Left"  Name="TxtPwd"  Width="220"  KeyboardNavigation.TabIndex="3" />
+                <ComboBox Height="28" HorizontalAlignment="Left" IsEditable="True" KeyboardNavigation.TabIndex="0" Margin="0,4,0,5" Name="TxtDb" Width="220" Grid.Column="1" Grid.Row="2" />
+            </Grid>
+
+        </Grid>
+    </Border>
+</Window>

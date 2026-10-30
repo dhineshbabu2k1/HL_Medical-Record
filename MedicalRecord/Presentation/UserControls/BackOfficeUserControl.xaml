@@ -1,0 +1,109 @@
+﻿<UserControl x:Class="MedicalRecord.Presentation.UserControls.BackOfficeUserControl"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                mc:Ignorable="d" 
+                d:DesignHeight="{Binding SystemParameters.PrimaryScreenHeight}" d:DesignWidth="{Binding SystemParameters.PrimaryScreenWidth}" Loaded="UserControl_Loaded">
+    <Border x:Name="Top_Border" BorderThickness="5,5,5,5" Margin="10" Grid.ColumnSpan="3" CornerRadius="5">
+        <Border.BorderBrush>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#414042" Offset="0"/>
+                <GradientStop Color="#414042" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10"></DropShadowEffect>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FCFDFF" Offset="0"/>
+                <GradientStop Color="#C2C7D9" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border  CornerRadius="15" Background="Transparent"   BorderThickness="1" Margin="2">
+            <Grid VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0" >
+                <TextBox Height="30" HorizontalAlignment="Left" Margin="10,2,0,0" Name="textBox1" FontFamily="Meiryo UI" FontWeight="Bold" FontSize="16" Text="BACK OFFICE" VerticalAlignment="Top" Width="222"  BorderThickness="0" />
+                <Viewbox Stretch="UniformToFill" >
+                    <Grid Height="550" HorizontalAlignment="Left"  VerticalAlignment="Top"  Margin="0,40,0,0" >
+                        <ListView Height="550" HorizontalAlignment="Left"  Name="LstBackofc" VerticalAlignment="Top" SelectionMode="Single" SelectedIndex="-1" ItemContainerStyle="{DynamicResource ListViewItemContainerStyle}" SelectionChanged="LstBackofc_SelectionChanged" MouseMove="LstBackofc_MouseMove" MouseEnter="LstBackofc_MouseEnter" MouseDown="LstBackofc_MouseDown" PreviewMouseMove="LstBackofc_PreviewMouseMove">
+                            <ListView.View>
+                                <GridView  AllowsColumnReorder="False"   ColumnHeaderToolTip="Access Rights" x:Name="dgStaffAccess" >
+                                    <GridViewColumn Header="Id" Width="50"  DisplayMemberBinding="{Binding Path=Id}"  />
+                                    <GridViewColumn Header="Organization code" Width="120" DisplayMemberBinding="{Binding Path=OrgCode }" />
+                                    <GridViewColumn Header="Organization Name" Width="120" DisplayMemberBinding="{Binding Path=OrgName }" />
+                                    <GridViewColumn Header="Lipid Profile" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkLipidpro"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=LipPro}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Bio Chem Blood" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chBlood"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=biocheblood}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                    <GridViewColumn Header="Bio Chem Cholestrol" Width="130">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkChol"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=biochechol}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                        
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="LFT" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkLFT"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=LFT}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Urine" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkUrine"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=Urine}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Phy. Examine" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkPhy"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=phyex}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Che. Exmaine" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkChe"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=cheex}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Microscopic" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkmicex"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=micex}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Stool Routine" Width="100">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox  Name="chkStool"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=stool}"></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>                                   
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </Grid>
+                </Viewbox>
+                <Button Content="Save" Height="30" HorizontalAlignment="Right" Margin="0,6,15,0" Name="btnSave" VerticalAlignment="Top" Width="75" Click="btnSave_Click" />
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

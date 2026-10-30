@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <configSections>
+        <sectionGroup name="userSettings" type="System.Configuration.UserSettingsGroup, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" >
+            <section name="MedicalRecord.Properties.Settings" type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" allowExeDefinition="MachineToLocalUser" requirePermission="false" />
+        </sectionGroup>
+    </configSections>   
+    <connectionStrings>
+        <add name="MedicalRecord.Properties.Settings.AmararajaConnectionString"
+            connectionString="Data Source=HA-PC;Initial Catalog=Amararaja;User ID=sa"
+            providerName="System.Data.SqlClient" />
+        <add name="MedicalRecord.Properties.Settings.GamesaConnectionString"
+            connectionString="Data Source=WINDOWS;Initial Catalog=Gamesa;User ID=sa"
+            providerName="System.Data.SqlClient" />
+        <add name="MedicalRecord.Properties.Settings.GamesaConnectionString1"
+            connectionString="Data Source=DESKTOP-CSAIKEK;Initial Catalog=Gamesa;User ID=sa"
+            providerName="System.Data.SqlClient" />
+        <add name="MedicalRecord.Properties.Settings.Amaraja2016ConnectionString"
+            connectionString="Data Source=DESKTOP-CSAIKEK;Initial Catalog=Amaraja2016;User ID=sa"
+            providerName="System.Data.SqlClient" />
+        <add name="MedicalRecord.Properties.Settings.gamesa_2015ConnectionString"
+            connectionString="Data Source=DESKTOP-D7ENE3L;Initial Catalog=&quot;gamesa 2015&quot;;User ID=sa;Password=admin123"
+            providerName="System.Data.SqlClient" />
+        <add name="MedicalRecord.Properties.Settings.gamesa_2016ConnectionString"
+            connectionString="Data Source=DESKTOP-D7ENE3L;Initial Catalog=&quot;gamesa 2016&quot;;User ID=sa;Password=admin123"
+            providerName="System.Data.SqlClient" />
+    </connectionStrings>
+    <userSettings>
+        <MedicalRecord.Properties.Settings>
+            <setting name="MConnectionString" serializeAs="String">
+                <value>Data Source=DESKTOP-I9D3GU3\SQLEXPRESS;Initial Catalog=Gamesa2016;User ID=sa;Password=admin123</value>
+            </setting>
+            <setting name="SId" serializeAs="String">
+                <value>0</value>
+            </setting>
+            <setting name="CompCode" serializeAs="String">
+                <value />
+            </setting>
+            <setting name="CompName" serializeAs="String">
+                <value />
+            </setting>
+            <setting name="SelectMonth" serializeAs="String">
+                <value />
+            </setting>
+        </MedicalRecord.Properties.Settings>
+    </userSettings>
+</configuration>

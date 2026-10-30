@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSLabRpt6" targetNamespace="http://tempuri.org/DSLabRpt6.xsd" xmlns:mstns="http://tempuri.org/DSLabRpt6.xsd" xmlns="http://tempuri.org/DSLabRpt6.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="2" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="Amaraja2016ConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="Amaraja2016ConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MedicalRecord.Properties.Settings.GlobalReference.Default.Amaraja2016ConnectionString" Provider="System.Data.SqlClient" />
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="AmararajaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="AmararajaConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MedicalRecord.Properties.Settings.GlobalReference.Default.AmararajaConnectionString" Provider="System.Data.SqlClient" />
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="GamesaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="GamesaConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MedicalRecord.Properties.Settings.GlobalReference.Default.GamesaConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="DTLabRpt6TableAdapter" GeneratorDataComponentClassName="DTLabRpt6TableAdapter" Name="DTLabRpt6" UserDataComponentName="DTLabRpt6TableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="GamesaConnectionString (Settings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>select * from tbl_PersonalDetails</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Ref_No" DataSetColumn="Ref_No" />
+              <Mapping SourceColumn="CompanyName" DataSetColumn="CompanyName" />
+              <Mapping SourceColumn="CompanyCode" DataSetColumn="CompanyCode" />
+              <Mapping SourceColumn="Age" DataSetColumn="Age" />
+              <Mapping SourceColumn="Emp_ID" DataSetColumn="Emp_ID" />
+              <Mapping SourceColumn="Plant" DataSetColumn="Plant" />
+              <Mapping SourceColumn="Department" DataSetColumn="Department" />
+              <Mapping SourceColumn="Grade" DataSetColumn="Grade" />
+              <Mapping SourceColumn="LastName" DataSetColumn="LastName" />
+              <Mapping SourceColumn="Sex" DataSetColumn="Sex" />
+              <Mapping SourceColumn="Agent" DataSetColumn="Agent" />
+              <Mapping SourceColumn="Photo" DataSetColumn="Photo" />
+              <Mapping SourceColumn="experience" DataSetColumn="experience" />
+              <Mapping SourceColumn="Reportdate" DataSetColumn="Reportdate" />
+              <Mapping SourceColumn="BioTyphoid_Specimen" DataSetColumn="BioTyphoid_Specimen" />
+              <Mapping SourceColumn="BioTyphoid_Culture" DataSetColumn="BioTyphoid_Culture" />
+              <Mapping SourceColumn="BioTyphoid_OrganismIsolated" DataSetColumn="BioTyphoid_OrganismIsolated" />
+              <Mapping SourceColumn="BioTyphoid_Stain" DataSetColumn="BioTyphoid_Stain" />
+              <Mapping SourceColumn="BioTyphoid_BiochemicalId" DataSetColumn="BioTyphoid_BiochemicalId" />
+              <Mapping SourceColumn="BioTyphoid_Serotyping" DataSetColumn="BioTyphoid_Serotyping" />
+              <Mapping SourceColumn="BioTyphoid_AntibioticSusceptibility" DataSetColumn="BioTyphoid_AntibioticSusceptibility" />
+              <Mapping SourceColumn="BioTyphoid_FinalInterpretation" DataSetColumn="BioTyphoid_FinalInterpretation" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSLabRpt6" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DSLabRpt6" msprop:Generator_UserDataSetName="DSLabRpt6">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DTLabRpt6" msprop:Generator_TableClassName="DTLabRpt6DataTable" msprop:Generator_TableVarName="tableDTLabRpt6" msprop:Generator_TablePropName="DTLabRpt6" msprop:Generator_RowDeletingName="DTLabRpt6RowDeleting" msprop:Generator_RowDeletedName="DTLabRpt6RowDeleted" msprop:Generator_RowEvHandlerName="DTLabRpt6RowChangeEventHandler" msprop:Generator_RowEvArgName="DTLabRpt6RowChangeEvent" msprop:Generator_RowEventName="DTLabRpt6RowChange" msprop:Generator_RowClassName="DTLabRpt6Row" msprop:Generator_RowChangedName="DTLabRpt6RowChanged" msprop:Generator_RowChangingName="DTLabRpt6RowChanging" msprop:Generator_UserTableName="DTLabRpt6">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Ref_No" msprop:Generator_ColumnVarNameInTable="columnRef_No" msprop:Generator_ColumnPropNameInRow="Ref_No" msprop:Generator_ColumnPropNameInTable="Ref_NoColumn" msprop:Generator_UserColumnName="Ref_No" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CompanyName" msprop:Generator_ColumnVarNameInTable="columnCompanyName" msprop:Generator_ColumnPropNameInRow="CompanyName" msprop:Generator_ColumnPropNameInTable="CompanyNameColumn" msprop:Generator_UserColumnName="CompanyName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CompanyCode" msprop:Generator_ColumnVarNameInTable="columnCompanyCode" msprop:Generator_ColumnPropNameInRow="CompanyCode" msprop:Generator_ColumnPropNameInTable="CompanyCodeColumn" msprop:Generator_UserColumnName="CompanyCode" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Age" msprop:Generator_ColumnVarNameInTable="columnAge" msprop:Generator_ColumnPropNameInRow="Age" msprop:Generator_ColumnPropNameInTable="AgeColumn" msprop:Generator_UserColumnName="Age" type="xs:int" minOccurs="0" />
+              <xs:element name="Emp_ID" msprop:Generator_ColumnVarNameInTable="columnEmp_ID" msprop:Generator_ColumnPropNameInRow="Emp_ID" msprop:Generator_ColumnPropNameInTable="Emp_IDColumn" msprop:Generator_UserColumnName="Emp_ID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Plant" msprop:Generator_ColumnVarNameInTable="columnPlant" msprop:Generator_ColumnPropNameInRow="Plant" msprop:Generator_ColumnPropNameInTable="PlantColumn" msprop:Generator_UserColumnName="Plant" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Department" msprop:Generator_ColumnVarNameInTable="columnDepartment" msprop:Generator_ColumnPropNameInRow="Department" msprop:Generator_ColumnPropNameInTable="DepartmentColumn" msprop:Generator_UserColumnName="Department" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grade" msprop:Generator_ColumnVarNameInTable="columnGrade" msprop:Generator_ColumnPropNameInRow="Grade" msprop:Generator_ColumnPropNameInTable="GradeColumn" msprop:Generator_UserColumnName="Grade" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LastName" msprop:Generator_ColumnVarNameInTable="columnLastName" msprop:Generator_ColumnPropNameInRow="LastName" msprop:Generator_ColumnPropNameInTable="LastNameColumn" msprop:Generator_UserColumnName="LastName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Sex" msprop:Generator_ColumnVarNameInTable="columnSex" msprop:Generator_ColumnPropNameInRow="Sex" msprop:Generator_ColumnPropNameInTable="SexColumn" msprop:Generator_UserColumnName="Sex" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Agent" msprop:Generator_ColumnVarNameInTable="columnAgent" msprop:Generator_ColumnPropNameInRow="Agent" msprop:Generator_ColumnPropNameInTable="AgentColumn" msprop:Generator_UserColumnName="Agent" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Photo" msprop:Generator_ColumnVarNameInTable="columnPhoto" msprop:Generator_ColumnPropNameInRow="Photo" msprop:Generator_ColumnPropNameInTable="PhotoColumn" msprop:Generator_UserColumnName="Photo" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="experience" msprop:Generator_ColumnVarNameInTable="columnexperience" msprop:Generator_ColumnPropNameInRow="experience" msprop:Generator_ColumnPropNameInTable="experienceColumn" msprop:Generator_UserColumnName="experience" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Reportdate" msprop:Generator_ColumnVarNameInTable="columnReportdate" msprop:Generator_ColumnPropNameInRow="Reportdate" msprop:Generator_ColumnPropNameInTable="ReportdateColumn" msprop:Generator_UserColumnName="Reportdate" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_Specimen" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_Specimen" msprop:Generator_ColumnPropNameInRow="BioTyphoid_Specimen" msprop:Generator_ColumnPropNameInTable="BioTyphoid_SpecimenColumn" msprop:Generator_UserColumnName="BioTyphoid_Specimen" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_Culture" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_Culture" msprop:Generator_ColumnPropNameInRow="BioTyphoid_Culture" msprop:Generator_ColumnPropNameInTable="BioTyphoid_CultureColumn" msprop:Generator_UserColumnName="BioTyphoid_Culture" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_OrganismIsolated" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_OrganismIsolated" msprop:Generator_ColumnPropNameInRow="BioTyphoid_OrganismIsolated" msprop:Generator_ColumnPropNameInTable="BioTyphoid_OrganismIsolatedColumn" msprop:Generator_UserColumnName="BioTyphoid_OrganismIsolated" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_Stain" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_Stain" msprop:Generator_ColumnPropNameInRow="BioTyphoid_Stain" msprop:Generator_ColumnPropNameInTable="BioTyphoid_StainColumn" msprop:Generator_UserColumnName="BioTyphoid_Stain" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_BiochemicalId" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_BiochemicalId" msprop:Generator_ColumnPropNameInRow="BioTyphoid_BiochemicalId" msprop:Generator_ColumnPropNameInTable="BioTyphoid_BiochemicalIdColumn" msprop:Generator_UserColumnName="BioTyphoid_BiochemicalId" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_Serotyping" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_Serotyping" msprop:Generator_ColumnPropNameInRow="BioTyphoid_Serotyping" msprop:Generator_ColumnPropNameInTable="BioTyphoid_SerotypingColumn" msprop:Generator_UserColumnName="BioTyphoid_Serotyping" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_AntibioticSusceptibility" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_AntibioticSusceptibility" msprop:Generator_ColumnPropNameInRow="BioTyphoid_AntibioticSusceptibility" msprop:Generator_ColumnPropNameInTable="BioTyphoid_AntibioticSusceptibilityColumn" msprop:Generator_UserColumnName="BioTyphoid_AntibioticSusceptibility" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BioTyphoid_FinalInterpretation" msprop:Generator_ColumnVarNameInTable="columnBioTyphoid_FinalInterpretation" msprop:Generator_ColumnPropNameInRow="BioTyphoid_FinalInterpretation" msprop:Generator_ColumnPropNameInTable="BioTyphoid_FinalInterpretationColumn" msprop:Generator_UserColumnName="BioTyphoid_FinalInterpretation" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

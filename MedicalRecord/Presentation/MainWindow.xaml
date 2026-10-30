@@ -1,0 +1,76 @@
+﻿<Window x:Class="MedicalRecord.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+         Background="{DynamicResource MainBackgroundBrush}"
+        Title="MainWindow" WindowStartupLocation="CenterScreen" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        mc:Ignorable="d" Foreground="#C2CDAE" ResizeMode="CanResize" WindowStyle="None" Topmost="False" ShowInTaskbar="True">
+    <DockPanel>
+        <Grid  DockPanel.Dock="Top" Height="30">
+            <TextBlock Width="229" Height="30" Foreground="#fff" HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Meiryo UI" FontSize="16" FontWeight="Bold" Margin="11,0,0,0">HEARTLINE HEALTH CARE</TextBlock>
+            <TextBlock Width="243" Height="30" Foreground="#fff" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Meiryo UI" FontSize="16" FontWeight="Bold" Name="tbkwelcomename" Margin="385,0,292,0"> Welcome, Seenu</TextBlock>
+
+            <TextBlock HorizontalAlignment="Right" Foreground="#fff" VerticalAlignment="Center" Name="Tbkday" Text="30/12/2013" FontFamily="Meiryo UI" FontSize="16" FontWeight="Bold" Margin="0,0,150,0"></TextBlock>
+            <TextBlock HorizontalAlignment="Right" Foreground="#fff" VerticalAlignment="Center" Name="txttimer" Text="00:00:00" FontFamily="Meiryo UI" FontSize="16" FontWeight="Bold" Margin="0,0,60,0"></TextBlock>
+            <Button Content="-" Foreground="#fff" Background="Transparent" BorderThickness="0" FontSize="20" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0" Width="30" Height="30" Cursor="Hand" Click="Minimize_Click"/>
+        </Grid>
+        <Border x:Name="MenuBorder" VerticalAlignment="Top" DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#43A898" Offset="0"/> 
+                    <GradientStop Color="#43A898" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Menu VerticalAlignment="Bottom" Margin="25,0,0,0" Style="{DynamicResource MenuStyle}" FontFamily="Meiryo UI" FontSize="14" >
+                <MenuItem Visibility="Visible" Header="_Settings" x:Name="SettingsMenu" Style="{DynamicResource MenuItemStyle}" Foreground="#fff">
+                    <MenuItem Visibility="Visible" Header="_Company Settings" x:Name="CompanyMenuItem" Foreground="#fff" Click="CompanyMenuItem_Click"/>
+                    <MenuItem Visibility="Collapsed" Header="_Admin Settings" x:Name="AdminMenuItem" Foreground="#fff"/>
+                    <MenuItem Visibility="Visible" Header="_Range Settings" x:Name="RangeMenuItem" Foreground="#fff" Click="RangeMenuItem_Click"/>
+                    <MenuItem Visibility="Visible" Header="_Back Office Settings" x:Name="BackOfficeMenuItem" Foreground="#fff" Click="BackOfficeMenuItem_Click"/>
+                    <MenuItem Visibility="Visible" Header="R_eport Settings" x:Name="ReportSettingMenuItem" Foreground="#fff" Click="ReportSettingMenuItem_Click"/>
+                </MenuItem>
+                <MenuItem Visibility="Visible" Header="_Management" x:Name="ManagementMenu" Style="{DynamicResource MenuItemStyle}" Foreground="#fff">
+                    <MenuItem Visibility="Visible" Header="_Staff Management" x:Name="StaffManagement" Foreground="#fff" Click="StaffManagement_Click"/>
+                    <MenuItem Visibility="Visible" Header="S_taff Permission" x:Name="StaffPermission" Foreground="#fff" Click="StaffPermission_Click"/>
+                    <MenuItem Visibility="Visible" Header="_Organization Management" x:Name="organization" Foreground="#fff" Click="organization_Click"/>
+                    <MenuItem Visibility="Visible" Header="_Employee Management" x:Name="Employee" Foreground="#fff" Click="Employee_Click"/>
+                </MenuItem>
+                <MenuItem Visibility="Visible" Header="_Medical Master" x:Name="MedicalMasterMenu" Style="{DynamicResource MenuItemStyle}" Foreground="#fff">
+                    <MenuItem Visibility="Visible" Header="Part 1 - _General Examination" x:Name="MedicalMasterPart1Menu" Foreground="#fff" Click="MedicalMasterMenu_Click"/>
+                    <MenuItem Visibility="Visible" Header="Part 2 - _Bacteriological &amp; Biological Tests" x:Name="MedicalMasterContinuedMenu" Foreground="#fff" Click="MedicalMasterContinuedMenu_Click"/>
+                </MenuItem>
+                <MenuItem Visibility="Visible" Header="_Quality Management" x:Name="QCMenu" Style="{DynamicResource MenuItemStyle}" Foreground="#fff">
+                    <MenuItem Visibility="Visible" Header="Q_uality Check" x:Name="QualityCheckMenuItem" Foreground="#fff" Click="QualityCheckMenuItem_Click"/>
+                    <MenuItem Visibility="Visible" Header="_Correction" x:Name="CorrectionMenuItem" Foreground="#fff" Click="CorrectionMenuItem_Click"/>
+                    <MenuItem Visibility="Visible" Header="_Print Ready" x:Name="PrintReadyMenuItem" Foreground="#fff" Click="PrintReadyMenuItem_Click"/>
+                    <MenuItem Visibility="Visible" Header="_Missing Rand QC" x:Name="MissingRandQCMenuItem" Foreground="#fff" Click="MissingRandQCMenuItem_Click"/>
+                    <MenuItem Visibility="Visible" Header="_Search" x:Name="SearchMenuItem" Foreground="#fff" Click="SearchMenuItem_Click"/>
+                    
+                </MenuItem>
+                <MenuItem Visibility="Visible" Header="_WorkStatus" x:Name="WorkStatusMenu" Style="{DynamicResource MenuItemStyle}" Foreground="#fff" Click="WorkStatusMenu_Click">                   
+                </MenuItem>
+                <MenuItem Visibility="Visible" Header="_Reports" x:Name="ReportMenu" Style="{DynamicResource MenuItemStyle}" Foreground="#fff"  Click="ReportMenu_Click">   
+                </MenuItem>
+                <MenuItem Visibility="Visible" Header="_Backup"  Style="{DynamicResource MenuItemStyle}" Foreground="#fff" x:Name="BackupMenu" Click="BackupMenu_Click"/>
+                <MenuItem Visibility="Visible" Header="_Logout"  Style="{DynamicResource MenuItemStyle}" Foreground="#fff" x:Name="LogoutMenu" Click="LogoutMenu_Click"/>
+                <MenuItem Visibility="Visible" Header="_Exit"  Style="{DynamicResource MenuItemStyle}" Foreground="#fff" x:Name="ExitMenu" Click="ExitMenu_Click"/>
+            </Menu>
+        </Border>
+        <Grid x:Name="MainGrid" DockPanel.Dock="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <!-- Main Area -->
+            <Grid  x:Name="MainPane" Grid.Column="2" Margin="0,0,10,10" >
+                <Border  x:Name="MainBorder">
+                    <Grid x:Name="gridMainArea">
+                       
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

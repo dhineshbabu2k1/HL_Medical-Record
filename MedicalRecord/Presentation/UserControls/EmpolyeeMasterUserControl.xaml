@@ -1,0 +1,135 @@
+﻿<UserControl x:Class="MedicalRecord.Presentation.UserControls.EmpolyeeMasterUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             Height="{Binding SystemParameters.PrimaryScreenHeight}" Width="{Binding SystemParameters.PrimaryScreenWidth}" Loaded="UserControl_Loaded">
+    <Border x:Name="Top_Border" BorderThickness="5,5,5,5" Margin="10" Grid.ColumnSpan="3"  CornerRadius="5">
+        <Border.BorderBrush>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" >
+                <GradientStop Color="#414042" Offset="0"/>
+                <GradientStop Color="#414042" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10"></DropShadowEffect>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FCFDFF" Offset="0"/>
+                <GradientStop Color="#FCFDFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Viewbox Stretch="Fill">
+            <Border  CornerRadius="15" Background="Transparent"   BorderThickness="1" Margin="2">
+                <Grid VerticalAlignment="Top" Margin="10,10,10,0" >
+
+                    <TextBox BorderThickness="0" FontFamily="Meiryo UI" FontSize="16" FontWeight="Bold" Height="30" HorizontalAlignment="Left" IsReadOnly="True" Margin="10,10,0,0" Name="textBox1" Text="EMPLOYEE MANAGEMENT" VerticalAlignment="Top" Width="277" />
+                    <StackPanel Orientation="Horizontal">
+                        <Grid Width="240">
+                            <Label Content="Year :" FontSize="14" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,54,0,0" />
+                            <Calendar x:Name="_Calendar" DisplayMode="Year" DisplayModeChanged="_Calendar_DisplayModeChanged" DisplayDateChanged="_Calendar_DisplayDateChanged" PreviewMouseUp="_Calendar_PreviewMouseUp" Width="188" Height="168" FontSize="14" Margin="43,50,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" />
+                            <Label Content="Company Code : " FontSize="14" Margin="5,250,0,423" VerticalAlignment="Center" HorizontalAlignment="Left" Width="138" />
+                            <ComboBox Height="28" SelectedIndex="0" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="0" Margin="14,288,0,0" Width="210" VerticalAlignment="Top"  FontSize="14" IsEditable="True" Name="cmbCompanycode" KeyDown="Enter_Keydown" DropDownClosed="cmbCompanycode_DropDownClosed" PreviewLostKeyboardFocus="cmbCompanycode_PreviewLostKeyboardFocus"></ComboBox>
+                            <Label Content="Company Name : " FontSize="14" Margin="4,339,0,334" VerticalAlignment="Center" HorizontalAlignment="Left" Width="144" />
+                            <ComboBox FontSize="14" Height="28" HorizontalAlignment="Left" IsEditable="True" KeyboardNavigation.TabIndex="1" Margin="14,381,0,0" Name="cmbcompname" SelectedIndex="0" VerticalAlignment="Top" Width="210" KeyDown="Enter_Keydown" DropDownClosed="cmbcompname_DropDownClosed" />
+                        </Grid>
+                        <Line Height="650" HorizontalAlignment="Left" Margin="5,50,0,0" Name="line4" Stroke="#43A898" VerticalAlignment="Top" Width="2" Y1="5" Y2="640" Opacity="0.5" />
+
+                        <Grid Margin="5,50,0,0" Width="838">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135*" />
+                                <ColumnDefinition Width="225*" />
+                                <ColumnDefinition Width="28*" />
+                                <ColumnDefinition Width="124*" />
+                                <ColumnDefinition Width="238*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Label Content="Employee Details" FontWeight="Bold" FontSize="14" Margin="4,2,8,2" Height="31" VerticalAlignment="Center" />
+                            <Label Content="Ref.No : " FontSize="14"   Margin="15,2,8,2"  Grid.Row="2" Width="109" VerticalAlignment="Center" />
+                            <TextBox Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="1" Margin="2,2,0,0" Name="txtrefno"  Width="220" Grid.Row="2" KeyDown="txtrefno_KeyDown" Grid.Column="1" Text="{Binding SelectedItem.Ref_No, ElementName=lvStaffDetails}" VerticalAlignment="Center" FontSize="14" />
+
+                            <Label Content="Department : " FontSize="14"  Margin="15,2,8,2"  Grid.Row="3" Width="109" VerticalAlignment="Center" />
+                            <TextBox Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="3" Margin="2,2,0,0" Name="txtdept"  Width="220" Grid.Row="3"  KeyDown="textbox_Keydown" Grid.Column="1" Text="{Binding SelectedItem.Department, ElementName=lvStaffDetails}"  VerticalAlignment="Center" FontSize="14" />
+
+                            <Label Content="Name : " FontSize="14"  Margin="15,2,8,2"  Grid.Row="4" Width="109" VerticalAlignment="Center" />
+                            <TextBox Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="5" Margin="2,2,0,0" Name="txtname"  Width="220" Grid.Row="4" TextWrapping="Wrap" KeyDown="textbox_Keydown" Grid.Column="1" Text="{Binding SelectedItem.LastName, ElementName=lvStaffDetails}" VerticalAlignment="Center" FontSize="14" />
+
+                            <Label Content="Sex : " FontSize="14"  Margin="15,2,8,2"  Grid.Row="5" Width="109" VerticalAlignment="Center" />
+                            <Label Content="Emp Id : " FontSize="14" Grid.Row="2"  Margin="15,2,8,2"  Width="109" Grid.Column="3" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="2" Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="2" Name="txtempid" Margin="2,2,0,0" Width="220" Grid.Column="4" Text="{Binding SelectedItem.Emp_ID, ElementName=lvStaffDetails}" VerticalAlignment="Center" FontSize="14"  KeyDown="txtempid_KeyDown" />
+                            <Label Content="Grade : " FontSize="14" Grid.Row="3"  Margin="15,2,8,2"  Width="109" Grid.Column="3" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="3" Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="4" Name="txtgrade" Margin="2,2,0,0" Width="220" Grid.Column="4" Text="{Binding SelectedItem.Grade, ElementName=lvStaffDetails}" VerticalAlignment="Center" FontSize="14"  KeyDown="textbox_Keydown"/>
+                            <Label Content="Age : " FontSize="14" Grid.Row="4"  Margin="15,2,8,2"  Width="109" Grid.Column="3" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="4" Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="6" Name="txtage" Margin="2,2,0,0" TextWrapping="Wrap" Width="97" Grid.Column="4" Text="{Binding SelectedItem.Age, ElementName=lvStaffDetails}" VerticalAlignment="Center" FontSize="14"  KeyDown="textbox_Keydown"/>
+                            <Label Content="Agent : " FontSize="14" Grid.Row="5"  Margin="15,2,8,2"  Width="109" Grid.Column="3" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="5" Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="9" Name="txtagent" Margin="2,2,0,0" Width="220" Grid.Column="4" Text="{Binding SelectedItem.Agent, ElementName=lvStaffDetails}" VerticalAlignment="Center" FontSize="14"  KeyDown="textbox_Keydown"/>
+                            <Button Name="BtnAdd" Foreground="White" Margin="112,3,0,2"  Grid.Row="9" Background="#43A898" Content="Add"  HorizontalAlignment="Left" Padding=" 0,0,0,0" KeyboardNavigation.TabIndex="0" Width="95" Height="30" Grid.Column="1" Click="BtnAdd_Click">
+                            </Button>
+                            <Button Name="BtnSave" Foreground="White" Margin="241,3,0,2"  Grid.Row="9"  Background="#43A898"  Content="Save" Padding=" 0,0,0,0" KeyboardNavigation.TabIndex="16" HorizontalAlignment="Left" Width="95" Height="30" Grid.Column="1" Grid.ColumnSpan="3" Click="BtnSave_Click" />
+                            <Button Name="BtnDel" Foreground="White" Margin="89,3,0,2"  Grid.Row="9"  Background="#43A898"  Content="Delete" Padding=" 0,0,0,0" KeyboardNavigation.TabIndex="17" HorizontalAlignment="Left" Width="95" Height="30" Grid.Column="3" Grid.ColumnSpan="2" Click="BtnDel_Click" />
+
+                            <ListView Name="lvStaffDetails" Grid.Row="11" Grid.ColumnSpan="5" Height="280" SelectionChanged="lvStaffDetails_SelectionChanged" VerticalAlignment="Center" Margin="0,10" ItemContainerStyle="{DynamicResource ListViewItemContainerStyle}" PreviewMouseDown="lvStaffDetails_PreviewMouseDown">
+                                <ListView.View>
+                                    <GridView  AllowsColumnReorder="False" ColumnHeaderToolTip="Staff List">
+                                        <GridViewColumn Header="Id" Width="0" DisplayMemberBinding="{Binding Path=ID}"></GridViewColumn>
+                                        <GridViewColumn Header="Comp Name" Width="80"   DisplayMemberBinding="{Binding Path=CompanyName}"></GridViewColumn>
+                                        <GridViewColumn Header="Comp Code" Width="0" DisplayMemberBinding="{Binding Path=CompanyCode}"></GridViewColumn>
+                                        <GridViewColumn Header="Ref No" Width="50" DisplayMemberBinding="{Binding Path=Ref_No}"></GridViewColumn>
+                                        <GridViewColumn Header="Emp ID" Width="80" DisplayMemberBinding="{Binding Path=Emp_ID}"></GridViewColumn>
+                                        <GridViewColumn Header="Name" Width="100" DisplayMemberBinding="{Binding Path=LastName}"></GridViewColumn>
+                                        <GridViewColumn Header="Age" Width="80" DisplayMemberBinding="{Binding Path=Age}"></GridViewColumn>
+                                        <GridViewColumn Header="Gender" Width="80" DisplayMemberBinding="{Binding Path=Sex}"></GridViewColumn>
+                                        <GridViewColumn Header="Plant" Width="100" DisplayMemberBinding="{Binding Path=Plant}"></GridViewColumn>
+                                        <GridViewColumn Header="Department" Width="100" DisplayMemberBinding="{Binding Path=Department}"></GridViewColumn>
+                                        <GridViewColumn Header="Grade" Width="80" DisplayMemberBinding="{Binding Path=Grade}"></GridViewColumn>                                        
+                                        <GridViewColumn Header="Agent" Width="80" DisplayMemberBinding="{Binding Path=Agent}"></GridViewColumn>
+                                        <GridViewColumn Header="Photo" Width="0" DisplayMemberBinding="{Binding Path=Photo}"></GridViewColumn>
+                                        
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                            <RadioButton Content="Male" Height="20" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="7" Margin="9,8,0,3" Name="RdbMale" Width="52" Grid.Column="1" Grid.Row="5" FontSize="14" />
+                            <RadioButton Content="Female" Height="20" KeyboardNavigation.TabIndex="8" Margin="94,8,65,3" Name="RdbFemale" Grid.Column="1" Grid.Row="5" FontSize="14" />
+                            <Label Content="0" FontSize="13" Width="45" Height="25" Grid.Column="4" Margin="178,8,15,3"  Name="lblid" Visibility="Collapsed" />
+                            <Label Content="Plant : " FontSize="14" Margin="17,1,12,14" VerticalAlignment="Center" Width="109" Grid.Column="3" Grid.Row="6" />
+                            <ComboBox Height="25" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="10" IsEditable="True" Margin="2,4,0,14" Name="cmbplant" Text="{Binding Path=SelectedItem.Plant, ElementName=lvStaffDetails}" VerticalAlignment="Center" Width="220" Grid.Column="4" Grid.Row="6" FontSize="14" KeyDown="cmbplant_KeyDown"  />
+                        </Grid>
+                        <Grid Margin="5,50,0,0" Width="260">
+                            <Grid.RowDefinitions>
+
+                            </Grid.RowDefinitions>
+                            <Button Name="Btncapture" Foreground="White"  Background="#43A898" Content="Capture"  HorizontalAlignment="Center" VerticalAlignment="Top" Padding=" 0,0,0,0" KeyboardNavigation.TabIndex="12" Width="95" Height="30" Click="Btncapture_Click" Margin="85,293,81,0">
+                            </Button>
+                            <Button Name="Btnbrowse" Foreground="White" Margin="21,357,0,264" Background="#43A898"  Content="Browse" Padding=" 0,0,0,0" KeyboardNavigation.TabIndex="14" HorizontalAlignment="Left" Width="95" Height="30" Click="Btnbrowse_Click" />
+                            <Button Name="BtnClear" Foreground="White" Margin="154,356,0,265" Background="#43A898"  Content="Clear" Padding=" 0,0,0,0" KeyboardNavigation.TabIndex="15" HorizontalAlignment="Left" Width="95" Height="30" Click="BtnClear_Click" />
+                            <Border Height="166" BorderBrush="#43A898" BorderThickness="1" HorizontalAlignment="Center" Width="185" VerticalAlignment="Top" Margin="37,42,37,0">
+                                <Image  HorizontalAlignment="Left"  Name="imgemp" Stretch="Fill" VerticalAlignment="Top" Height="164" Width="183" />
+                            </Border>
+                            <Label Content="Photo Details" FontSize="14" FontWeight="Bold" Height="31" Margin="8,6,0,0" HorizontalAlignment="Left" Width="127" VerticalAlignment="Top" />
+                            <Button Background="#43A898" Content="Import" Foreground="White" Height="30" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="18" Margin="22,416,0,205" Name="btnimport" Padding=" 0,0,0,0" Width="95" Click="btnimport_Click" />
+                            <Button Background="#43A898" Content="Export" Foreground="White" Height="30" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="19" Margin="154,416,0,205" Name="btnexport" Padding=" 0,0,0,0" Width="95" Click="btnexport_Click" />
+                            <Button Background="#43A898" Content="Start" Foreground="White" Height="30" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="16,227,0,394" Name="btnstart" Padding=" 0,0,0,0" Width="95" Click="btnstart_Click" />
+                            <Button Background="#43A898" Content="Stop" Foreground="White" Height="30" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="13" Margin="149,226,0,395" Name="btnstop" Padding=" 0,0,0,0" Width="95" Click="btnstop_Click" />
+                            <Button Background="#43A898" Content="xxTempPhoto" Foreground="White" Height="30" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="19" Margin="73,476,0,145" Name="btnPhoto" Padding=" 0,0,0,0" Width="95" Click="btnPhoto_Click" Visibility="Visible" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Viewbox>
+    </Border>
+</UserControl>

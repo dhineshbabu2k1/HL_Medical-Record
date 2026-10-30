@@ -1,0 +1,1080 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSIdCard" targetNamespace="http://tempuri.org/DSIdCard.xsd" xmlns:mstns="http://tempuri.org/DSIdCard.xsd" xmlns="http://tempuri.org/DSIdCard.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="AmararajaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="AmararajaConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MedicalRecord.Properties.Settings.GlobalReference.Default.AmararajaConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="DsIDCARDTableAdapter" GeneratorDataComponentClassName="DsIDCARDTableAdapter" Name="DsIDCARD" UserDataComponentName="DsIDCARDTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="AmararajaConnectionString (Settings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>select a.Emp_Id,a.Ref_No,a.Marital_Status,a.Cigarettes,a.Bp_at_rest,a.Weight,a.Typhoid_Vaccination,a.Presenting_Complaints,a.AllergicTo,a.Defects_Disability,a.No_of_Childrens,a.Tobacco_snuff,a.Pulse_rate_at_rest,a.Blood_Group,a.TT_Injection,a.Present_Medications,a.Oral_Cavity,a.Lymph_Nodes,a.Diet,a.Alcohol,a.Height,a.BMI,a.De_Worming,a.Obstric_Menstrual_History,a.Tuning_Fork_Test,a.Pallor,a.FATHER_ASTHMA,a.FATHER_HYPERTENSION,a.FATHER_DIABETES,a.FATHER_HEART_DISEASE,a.FATHER_EPILEPSY,a.FATHER_CANCER,a.FATHER_STROKE,a.MOTHER_ASTHMA,a.MOTHER_HYPERTENSION,a.MOTHER_DIABETES,a.MOTHER_HEART_DISEASE,a.MOTHER_EPILEPSY,a.MOTHER_CANCER,a.MOTHER_STROKE,a.BROTHER_ASTHMA,a.BROTHER_HYPERTENSION,a.BROTHER_DIABETES,a.BROTHER_HEART_DISEASE,a.BROTHER_EPILEPSY,a.BROTHER_CANCER,a.BROTHER_STROKE,a.SISTER_ASTHMA,a.SISTER_HYPERTENSION,a.SISTER_DIABETES,a.SISTER_HEART_DISEASE,a.SISTER_EPILEPSY,a.SISTER_CANCER,a.SISTER_STROKE,a.Heamogram,a.Total_WBC,a.VDRL,a.Salmonella_typhi_O,a.Salmonella_typhi_H,a.Salmonella_typhi_AH,a.Salmonella_typhi_BH,a.Neutrophils,a.Lymphocytes,a.Eosinophils,a.Basiphil,a.Monocytes,a.Red_Blood_Cells,a.P_C_V,a.M_C_V,a.M_C_H,a.M_C_H_C,a.E_S_R_1hour,a.BLOOD_SUGAR_RANDOM,a.SerumCreatinine,a.Urea,a.BLOOD_SUGAR_FASTING,a.TOTAL_CHOLESTROL,a.HDL_CHOLESTROL,a.VLDL,a.LDH,a.TRIGLYCERIDERS,a.LDL_CHOLESTROL,a.CHOLESTROL_RATIO,a.S_BILIRUBIN,a.SGPT,a.TOTAL_PROTEIN,a.GLOBULIN,a.SGOT,a.SAP,a.LFT_ALBUMIN,a.AG_RATIO,a.RESPIRATORY_SYSTEM,a.CARDIO_VASCULAR_SYSTEM,a.CENTRAL_NERVOUS_SYSTEM,a.ABDOMEN,a.SKIN,a.ECG,a.PFT,a.AUDIO,a.XRAY,a.Refer_To_Eye_pecialist_of_DV_Correction,a.Decrease_Stress_With_Relaxation_Excercise,a.Avoid_Spicy_Oliy_Foods,a.Drink_Plenty_Of_Fluids,a.Stop_Smoking_and_Consuming_Too_Much_Of_Alcohol,a.Maintain_Healthy_Weight,a.Eat_Nutritious_And_Balanced_Diet,a.Advice_Specialist_Opinion,a.RIGHT_dv,a.RIGHT_NV,a.RIGHT_COLOUR_VISION,a.RIGHT_CORRECTION,a.LEFT_dv,a.LEFT_NV,a.LEFT_COLOUR_VISION,a.LEFT_CORRECTION,a.IMPRESSION_RECOMMENDATION,a.COLOUR_VISION,a.TYPE1,a.TYPE2,a.ACTIVITY1,a.ACTIVITY2,a.TOTAL_KCALS1,a.TOTAL_KCALS2,b.Ref_No,b.CompanyName,b.CompanyCode,b.Age,b.Emp_ID,b.Plant,b.Department,b.Grade,b.LastName,b.Sex +'/'+b.Age as SexAge,b.Agent,b.Photo,b.experience,convert(nvarchar(10),a.DiagonizeDate,103) as Reportdate from tbl_PersonalDetails a inner join tbl_EmployeeMaster b on a.Ref_No=b.Ref_No and a.Emp_id = b.Emp_ID and a.CompanyCode=b.CompanyCode and a.CompanyName=b.CompanyName </CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Emp_Id" DataSetColumn="Emp_Id" />
+              <Mapping SourceColumn="Ref_No" DataSetColumn="Ref_No" />
+              <Mapping SourceColumn="Marital_Status" DataSetColumn="Marital_Status" />
+              <Mapping SourceColumn="Cigarettes" DataSetColumn="Cigarettes" />
+              <Mapping SourceColumn="Bp_at_rest" DataSetColumn="Bp_at_rest" />
+              <Mapping SourceColumn="Weight" DataSetColumn="Weight" />
+              <Mapping SourceColumn="Typhoid_Vaccination" DataSetColumn="Typhoid_Vaccination" />
+              <Mapping SourceColumn="Presenting_Complaints" DataSetColumn="Presenting_Complaints" />
+              <Mapping SourceColumn="AllergicTo" DataSetColumn="AllergicTo" />
+              <Mapping SourceColumn="Defects_Disability" DataSetColumn="Defects_Disability" />
+              <Mapping SourceColumn="No_of_Childrens" DataSetColumn="No_of_Childrens" />
+              <Mapping SourceColumn="Tobacco_snuff" DataSetColumn="Tobacco_snuff" />
+              <Mapping SourceColumn="Pulse_rate_at_rest" DataSetColumn="Pulse_rate_at_rest" />
+              <Mapping SourceColumn="Blood_Group" DataSetColumn="Blood_Group" />
+              <Mapping SourceColumn="TT_Injection" DataSetColumn="TT_Injection" />
+              <Mapping SourceColumn="Present_Medications" DataSetColumn="Present_Medications" />
+              <Mapping SourceColumn="Oral_Cavity" DataSetColumn="Oral_Cavity" />
+              <Mapping SourceColumn="Lymph_Nodes" DataSetColumn="Lymph_Nodes" />
+              <Mapping SourceColumn="Diet" DataSetColumn="Diet" />
+              <Mapping SourceColumn="Alcohol" DataSetColumn="Alcohol" />
+              <Mapping SourceColumn="Height" DataSetColumn="Height" />
+              <Mapping SourceColumn="BMI" DataSetColumn="BMI" />
+              <Mapping SourceColumn="De_Worming" DataSetColumn="De_Worming" />
+              <Mapping SourceColumn="Obstric_Menstrual_History" DataSetColumn="Obstric_Menstrual_History" />
+              <Mapping SourceColumn="Tuning_Fork_Test" DataSetColumn="Tuning_Fork_Test" />
+              <Mapping SourceColumn="Pallor" DataSetColumn="Pallor" />
+              <Mapping SourceColumn="FATHER_ASTHMA" DataSetColumn="FATHER_ASTHMA" />
+              <Mapping SourceColumn="FATHER_HYPERTENSION" DataSetColumn="FATHER_HYPERTENSION" />
+              <Mapping SourceColumn="FATHER_DIABETES" DataSetColumn="FATHER_DIABETES" />
+              <Mapping SourceColumn="FATHER_HEART_DISEASE" DataSetColumn="FATHER_HEART_DISEASE" />
+              <Mapping SourceColumn="FATHER_EPILEPSY" DataSetColumn="FATHER_EPILEPSY" />
+              <Mapping SourceColumn="FATHER_CANCER" DataSetColumn="FATHER_CANCER" />
+              <Mapping SourceColumn="FATHER_STROKE" DataSetColumn="FATHER_STROKE" />
+              <Mapping SourceColumn="MOTHER_ASTHMA" DataSetColumn="MOTHER_ASTHMA" />
+              <Mapping SourceColumn="MOTHER_HYPERTENSION" DataSetColumn="MOTHER_HYPERTENSION" />
+              <Mapping SourceColumn="MOTHER_DIABETES" DataSetColumn="MOTHER_DIABETES" />
+              <Mapping SourceColumn="MOTHER_HEART_DISEASE" DataSetColumn="MOTHER_HEART_DISEASE" />
+              <Mapping SourceColumn="MOTHER_EPILEPSY" DataSetColumn="MOTHER_EPILEPSY" />
+              <Mapping SourceColumn="MOTHER_CANCER" DataSetColumn="MOTHER_CANCER" />
+              <Mapping SourceColumn="MOTHER_STROKE" DataSetColumn="MOTHER_STROKE" />
+              <Mapping SourceColumn="BROTHER_ASTHMA" DataSetColumn="BROTHER_ASTHMA" />
+              <Mapping SourceColumn="BROTHER_HYPERTENSION" DataSetColumn="BROTHER_HYPERTENSION" />
+              <Mapping SourceColumn="BROTHER_DIABETES" DataSetColumn="BROTHER_DIABETES" />
+              <Mapping SourceColumn="BROTHER_HEART_DISEASE" DataSetColumn="BROTHER_HEART_DISEASE" />
+              <Mapping SourceColumn="BROTHER_EPILEPSY" DataSetColumn="BROTHER_EPILEPSY" />
+              <Mapping SourceColumn="BROTHER_CANCER" DataSetColumn="BROTHER_CANCER" />
+              <Mapping SourceColumn="BROTHER_STROKE" DataSetColumn="BROTHER_STROKE" />
+              <Mapping SourceColumn="SISTER_ASTHMA" DataSetColumn="SISTER_ASTHMA" />
+              <Mapping SourceColumn="SISTER_HYPERTENSION" DataSetColumn="SISTER_HYPERTENSION" />
+              <Mapping SourceColumn="SISTER_DIABETES" DataSetColumn="SISTER_DIABETES" />
+              <Mapping SourceColumn="SISTER_HEART_DISEASE" DataSetColumn="SISTER_HEART_DISEASE" />
+              <Mapping SourceColumn="SISTER_EPILEPSY" DataSetColumn="SISTER_EPILEPSY" />
+              <Mapping SourceColumn="SISTER_CANCER" DataSetColumn="SISTER_CANCER" />
+              <Mapping SourceColumn="SISTER_STROKE" DataSetColumn="SISTER_STROKE" />
+              <Mapping SourceColumn="Ref_No1" DataSetColumn="Ref_No1" />
+              <Mapping SourceColumn="CompanyName" DataSetColumn="CompanyName" />
+              <Mapping SourceColumn="CompanyCode" DataSetColumn="CompanyCode" />
+              <Mapping SourceColumn="Age" DataSetColumn="Age" />
+              <Mapping SourceColumn="Emp_ID1" DataSetColumn="Emp_ID1" />
+              <Mapping SourceColumn="Plant" DataSetColumn="Plant" />
+              <Mapping SourceColumn="Department" DataSetColumn="Department" />
+              <Mapping SourceColumn="Grade" DataSetColumn="Grade" />
+              <Mapping SourceColumn="LastName" DataSetColumn="LastName" />
+              <Mapping SourceColumn="Agent" DataSetColumn="Agent" />
+              <Mapping SourceColumn="Photo" DataSetColumn="Photo" />
+              <Mapping SourceColumn="experience" DataSetColumn="experience" />
+              <Mapping SourceColumn="Reportdate" DataSetColumn="Reportdate" />
+              <Mapping SourceColumn="Heamogram" DataSetColumn="Heamogram" />
+              <Mapping SourceColumn="Total_WBC" DataSetColumn="Total_WBC" />
+              <Mapping SourceColumn="VDRL" DataSetColumn="VDRL" />
+              <Mapping SourceColumn="Salmonella_typhi_O" DataSetColumn="Salmonella_typhi_O" />
+              <Mapping SourceColumn="Salmonella_typhi_H" DataSetColumn="Salmonella_typhi_H" />
+              <Mapping SourceColumn="Salmonella_typhi_AH" DataSetColumn="Salmonella_typhi_AH" />
+              <Mapping SourceColumn="Salmonella_typhi_BH" DataSetColumn="Salmonella_typhi_BH" />
+              <Mapping SourceColumn="Neutrophils" DataSetColumn="Neutrophils" />
+              <Mapping SourceColumn="Lymphocytes" DataSetColumn="Lymphocytes" />
+              <Mapping SourceColumn="Eosinophils" DataSetColumn="Eosinophils" />
+              <Mapping SourceColumn="Basiphil" DataSetColumn="Basiphil" />
+              <Mapping SourceColumn="Monocytes" DataSetColumn="Monocytes" />
+              <Mapping SourceColumn="Red_Blood_Cells" DataSetColumn="Red_Blood_Cells" />
+              <Mapping SourceColumn="P_C_V" DataSetColumn="P_C_V" />
+              <Mapping SourceColumn="M_C_V" DataSetColumn="M_C_V" />
+              <Mapping SourceColumn="M_C_H" DataSetColumn="M_C_H" />
+              <Mapping SourceColumn="M_C_H_C" DataSetColumn="M_C_H_C" />
+              <Mapping SourceColumn="E_S_R_1hour" DataSetColumn="E_S_R_1hour" />
+              <Mapping SourceColumn="BLOOD_SUGAR_RANDOM" DataSetColumn="BLOOD_SUGAR_RANDOM" />
+              <Mapping SourceColumn="SerumCreatinine" DataSetColumn="SerumCreatinine" />
+              <Mapping SourceColumn="Urea" DataSetColumn="Urea" />
+              <Mapping SourceColumn="BLOOD_SUGAR_FASTING" DataSetColumn="BLOOD_SUGAR_FASTING" />
+              <Mapping SourceColumn="TOTAL_CHOLESTROL" DataSetColumn="TOTAL_CHOLESTROL" />
+              <Mapping SourceColumn="HDL_CHOLESTROL" DataSetColumn="HDL_CHOLESTROL" />
+              <Mapping SourceColumn="VLDL" DataSetColumn="VLDL" />
+              <Mapping SourceColumn="LDH" DataSetColumn="LDH" />
+              <Mapping SourceColumn="TRIGLYCERIDERS" DataSetColumn="TRIGLYCERIDERS" />
+              <Mapping SourceColumn="LDL_CHOLESTROL" DataSetColumn="LDL_CHOLESTROL" />
+              <Mapping SourceColumn="CHOLESTROL_RATIO" DataSetColumn="CHOLESTROL_RATIO" />
+              <Mapping SourceColumn="S_BILIRUBIN" DataSetColumn="S_BILIRUBIN" />
+              <Mapping SourceColumn="SGPT" DataSetColumn="SGPT" />
+              <Mapping SourceColumn="TOTAL_PROTEIN" DataSetColumn="TOTAL_PROTEIN" />
+              <Mapping SourceColumn="GLOBULIN" DataSetColumn="GLOBULIN" />
+              <Mapping SourceColumn="SGOT" DataSetColumn="SGOT" />
+              <Mapping SourceColumn="SAP" DataSetColumn="SAP" />
+              <Mapping SourceColumn="LFT_ALBUMIN" DataSetColumn="LFT_ALBUMIN" />
+              <Mapping SourceColumn="AG_RATIO" DataSetColumn="AG_RATIO" />
+              <Mapping SourceColumn="RESPIRATORY_SYSTEM" DataSetColumn="RESPIRATORY_SYSTEM" />
+              <Mapping SourceColumn="CARDIO_VASCULAR_SYSTEM" DataSetColumn="CARDIO_VASCULAR_SYSTEM" />
+              <Mapping SourceColumn="CENTRAL_NERVOUS_SYSTEM" DataSetColumn="CENTRAL_NERVOUS_SYSTEM" />
+              <Mapping SourceColumn="ABDOMEN" DataSetColumn="ABDOMEN" />
+              <Mapping SourceColumn="SKIN" DataSetColumn="SKIN" />
+              <Mapping SourceColumn="ECG" DataSetColumn="ECG" />
+              <Mapping SourceColumn="PFT" DataSetColumn="PFT" />
+              <Mapping SourceColumn="AUDIO" DataSetColumn="AUDIO" />
+              <Mapping SourceColumn="XRAY" DataSetColumn="XRAY" />
+              <Mapping SourceColumn="Refer_To_Eye_pecialist_of_DV_Correction" DataSetColumn="Refer_To_Eye_pecialist_of_DV_Correction" />
+              <Mapping SourceColumn="Decrease_Stress_With_Relaxation_Excercise" DataSetColumn="Decrease_Stress_With_Relaxation_Excercise" />
+              <Mapping SourceColumn="Avoid_Spicy_Oliy_Foods" DataSetColumn="Avoid_Spicy_Oliy_Foods" />
+              <Mapping SourceColumn="Drink_Plenty_Of_Fluids" DataSetColumn="Drink_Plenty_Of_Fluids" />
+              <Mapping SourceColumn="Stop_Smoking_and_Consuming_Too_Much_Of_Alcohol" DataSetColumn="Stop_Smoking_and_Consuming_Too_Much_Of_Alcohol" />
+              <Mapping SourceColumn="Maintain_Healthy_Weight" DataSetColumn="Maintain_Healthy_Weight" />
+              <Mapping SourceColumn="Eat_Nutritious_And_Balanced_Diet" DataSetColumn="Eat_Nutritious_And_Balanced_Diet" />
+              <Mapping SourceColumn="Advice_Specialist_Opinion" DataSetColumn="Advice_Specialist_Opinion" />
+              <Mapping SourceColumn="RIGHT_dv" DataSetColumn="RIGHT_dv" />
+              <Mapping SourceColumn="RIGHT_NV" DataSetColumn="RIGHT_NV" />
+              <Mapping SourceColumn="RIGHT_COLOUR_VISION" DataSetColumn="RIGHT_COLOUR_VISION" />
+              <Mapping SourceColumn="RIGHT_CORRECTION" DataSetColumn="RIGHT_CORRECTION" />
+              <Mapping SourceColumn="LEFT_dv" DataSetColumn="LEFT_dv" />
+              <Mapping SourceColumn="LEFT_NV" DataSetColumn="LEFT_NV" />
+              <Mapping SourceColumn="LEFT_COLOUR_VISION" DataSetColumn="LEFT_COLOUR_VISION" />
+              <Mapping SourceColumn="LEFT_CORRECTION" DataSetColumn="LEFT_CORRECTION" />
+              <Mapping SourceColumn="IMPRESSION_RECOMMENDATION" DataSetColumn="IMPRESSION_RECOMMENDATION" />
+              <Mapping SourceColumn="COLOUR_VISION" DataSetColumn="COLOUR_VISION" />
+              <Mapping SourceColumn="TYPE1" DataSetColumn="TYPE1" />
+              <Mapping SourceColumn="TYPE2" DataSetColumn="TYPE2" />
+              <Mapping SourceColumn="ACTIVITY1" DataSetColumn="ACTIVITY1" />
+              <Mapping SourceColumn="ACTIVITY2" DataSetColumn="ACTIVITY2" />
+              <Mapping SourceColumn="TOTAL_KCALS1" DataSetColumn="TOTAL_KCALS1" />
+              <Mapping SourceColumn="TOTAL_KCALS2" DataSetColumn="TOTAL_KCALS2" />
+              <Mapping SourceColumn="SexAge" DataSetColumn="SexAge" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSIdCard" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DSIdCard" msprop:Generator_UserDSName="DSIdCard">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DsIDCARD" msprop:Generator_TableClassName="DsIDCARDDataTable" msprop:Generator_TableVarName="tableDsIDCARD" msprop:Generator_TablePropName="DsIDCARD" msprop:Generator_RowDeletingName="DsIDCARDRowDeleting" msprop:Generator_UserTableName="DsIDCARD" msprop:Generator_RowChangingName="DsIDCARDRowChanging" msprop:Generator_RowEvHandlerName="DsIDCARDRowChangeEventHandler" msprop:Generator_RowDeletedName="DsIDCARDRowDeleted" msprop:Generator_RowEvArgName="DsIDCARDRowChangeEvent" msprop:Generator_RowChangedName="DsIDCARDRowChanged" msprop:Generator_RowClassName="DsIDCARDRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Emp_Id" msprop:Generator_ColumnVarNameInTable="columnEmp_Id" msprop:Generator_ColumnPropNameInRow="Emp_Id" msprop:Generator_ColumnPropNameInTable="Emp_IdColumn" msprop:Generator_UserColumnName="Emp_Id">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Ref_No" msprop:Generator_ColumnVarNameInTable="columnRef_No" msprop:Generator_ColumnPropNameInRow="Ref_No" msprop:Generator_ColumnPropNameInTable="Ref_NoColumn" msprop:Generator_UserColumnName="Ref_No">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Marital_Status" msprop:Generator_ColumnVarNameInTable="columnMarital_Status" msprop:Generator_ColumnPropNameInRow="Marital_Status" msprop:Generator_ColumnPropNameInTable="Marital_StatusColumn" msprop:Generator_UserColumnName="Marital_Status" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Cigarettes" msprop:Generator_ColumnVarNameInTable="columnCigarettes" msprop:Generator_ColumnPropNameInRow="Cigarettes" msprop:Generator_ColumnPropNameInTable="CigarettesColumn" msprop:Generator_UserColumnName="Cigarettes" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Bp_at_rest" msprop:Generator_ColumnVarNameInTable="columnBp_at_rest" msprop:Generator_ColumnPropNameInRow="Bp_at_rest" msprop:Generator_ColumnPropNameInTable="Bp_at_restColumn" msprop:Generator_UserColumnName="Bp_at_rest" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Weight" msprop:Generator_ColumnVarNameInTable="columnWeight" msprop:Generator_ColumnPropNameInRow="Weight" msprop:Generator_ColumnPropNameInTable="WeightColumn" msprop:Generator_UserColumnName="Weight" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Typhoid_Vaccination" msprop:Generator_ColumnVarNameInTable="columnTyphoid_Vaccination" msprop:Generator_ColumnPropNameInRow="Typhoid_Vaccination" msprop:Generator_ColumnPropNameInTable="Typhoid_VaccinationColumn" msprop:Generator_UserColumnName="Typhoid_Vaccination" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Presenting_Complaints" msprop:Generator_ColumnVarNameInTable="columnPresenting_Complaints" msprop:Generator_ColumnPropNameInRow="Presenting_Complaints" msprop:Generator_ColumnPropNameInTable="Presenting_ComplaintsColumn" msprop:Generator_UserColumnName="Presenting_Complaints" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="AllergicTo" msprop:Generator_ColumnVarNameInTable="columnAllergicTo" msprop:Generator_ColumnPropNameInRow="AllergicTo" msprop:Generator_ColumnPropNameInTable="AllergicToColumn" msprop:Generator_UserColumnName="AllergicTo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Defects_Disability" msprop:Generator_ColumnVarNameInTable="columnDefects_Disability" msprop:Generator_ColumnPropNameInRow="Defects_Disability" msprop:Generator_ColumnPropNameInTable="Defects_DisabilityColumn" msprop:Generator_UserColumnName="Defects_Disability" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="No_of_Childrens" msprop:Generator_ColumnVarNameInTable="columnNo_of_Childrens" msprop:Generator_ColumnPropNameInRow="No_of_Childrens" msprop:Generator_ColumnPropNameInTable="No_of_ChildrensColumn" msprop:Generator_UserColumnName="No_of_Childrens" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Tobacco_snuff" msprop:Generator_ColumnVarNameInTable="columnTobacco_snuff" msprop:Generator_ColumnPropNameInRow="Tobacco_snuff" msprop:Generator_ColumnPropNameInTable="Tobacco_snuffColumn" msprop:Generator_UserColumnName="Tobacco_snuff" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Pulse_rate_at_rest" msprop:Generator_ColumnVarNameInTable="columnPulse_rate_at_rest" msprop:Generator_ColumnPropNameInRow="Pulse_rate_at_rest" msprop:Generator_ColumnPropNameInTable="Pulse_rate_at_restColumn" msprop:Generator_UserColumnName="Pulse_rate_at_rest" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Blood_Group" msprop:Generator_ColumnVarNameInTable="columnBlood_Group" msprop:Generator_ColumnPropNameInRow="Blood_Group" msprop:Generator_ColumnPropNameInTable="Blood_GroupColumn" msprop:Generator_UserColumnName="Blood_Group" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TT_Injection" msprop:Generator_ColumnVarNameInTable="columnTT_Injection" msprop:Generator_ColumnPropNameInRow="TT_Injection" msprop:Generator_ColumnPropNameInTable="TT_InjectionColumn" msprop:Generator_UserColumnName="TT_Injection" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Present_Medications" msprop:Generator_ColumnVarNameInTable="columnPresent_Medications" msprop:Generator_ColumnPropNameInRow="Present_Medications" msprop:Generator_ColumnPropNameInTable="Present_MedicationsColumn" msprop:Generator_UserColumnName="Present_Medications" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Oral_Cavity" msprop:Generator_ColumnVarNameInTable="columnOral_Cavity" msprop:Generator_ColumnPropNameInRow="Oral_Cavity" msprop:Generator_ColumnPropNameInTable="Oral_CavityColumn" msprop:Generator_UserColumnName="Oral_Cavity" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Lymph_Nodes" msprop:Generator_ColumnVarNameInTable="columnLymph_Nodes" msprop:Generator_ColumnPropNameInRow="Lymph_Nodes" msprop:Generator_ColumnPropNameInTable="Lymph_NodesColumn" msprop:Generator_UserColumnName="Lymph_Nodes" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Diet" msprop:Generator_ColumnVarNameInTable="columnDiet" msprop:Generator_ColumnPropNameInRow="Diet" msprop:Generator_ColumnPropNameInTable="DietColumn" msprop:Generator_UserColumnName="Diet" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Alcohol" msprop:Generator_ColumnVarNameInTable="columnAlcohol" msprop:Generator_ColumnPropNameInRow="Alcohol" msprop:Generator_ColumnPropNameInTable="AlcoholColumn" msprop:Generator_UserColumnName="Alcohol" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Height" msprop:Generator_ColumnVarNameInTable="columnHeight" msprop:Generator_ColumnPropNameInRow="Height" msprop:Generator_ColumnPropNameInTable="HeightColumn" msprop:Generator_UserColumnName="Height" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BMI" msprop:Generator_ColumnVarNameInTable="columnBMI" msprop:Generator_ColumnPropNameInRow="BMI" msprop:Generator_ColumnPropNameInTable="BMIColumn" msprop:Generator_UserColumnName="BMI" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="De_Worming" msprop:Generator_ColumnVarNameInTable="columnDe_Worming" msprop:Generator_ColumnPropNameInRow="De_Worming" msprop:Generator_ColumnPropNameInTable="De_WormingColumn" msprop:Generator_UserColumnName="De_Worming" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Obstric_Menstrual_History" msprop:Generator_ColumnVarNameInTable="columnObstric_Menstrual_History" msprop:Generator_ColumnPropNameInRow="Obstric_Menstrual_History" msprop:Generator_ColumnPropNameInTable="Obstric_Menstrual_HistoryColumn" msprop:Generator_UserColumnName="Obstric_Menstrual_History" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Tuning_Fork_Test" msprop:Generator_ColumnVarNameInTable="columnTuning_Fork_Test" msprop:Generator_ColumnPropNameInRow="Tuning_Fork_Test" msprop:Generator_ColumnPropNameInTable="Tuning_Fork_TestColumn" msprop:Generator_UserColumnName="Tuning_Fork_Test" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Pallor" msprop:Generator_ColumnVarNameInTable="columnPallor" msprop:Generator_ColumnPropNameInRow="Pallor" msprop:Generator_ColumnPropNameInTable="PallorColumn" msprop:Generator_UserColumnName="Pallor" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FATHER_ASTHMA" msprop:Generator_ColumnVarNameInTable="columnFATHER_ASTHMA" msprop:Generator_ColumnPropNameInRow="FATHER_ASTHMA" msprop:Generator_ColumnPropNameInTable="FATHER_ASTHMAColumn" msprop:Generator_UserColumnName="FATHER_ASTHMA" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FATHER_HYPERTENSION" msprop:Generator_ColumnVarNameInTable="columnFATHER_HYPERTENSION" msprop:Generator_ColumnPropNameInRow="FATHER_HYPERTENSION" msprop:Generator_ColumnPropNameInTable="FATHER_HYPERTENSIONColumn" msprop:Generator_UserColumnName="FATHER_HYPERTENSION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FATHER_DIABETES" msprop:Generator_ColumnVarNameInTable="columnFATHER_DIABETES" msprop:Generator_ColumnPropNameInRow="FATHER_DIABETES" msprop:Generator_ColumnPropNameInTable="FATHER_DIABETESColumn" msprop:Generator_UserColumnName="FATHER_DIABETES" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FATHER_HEART_DISEASE" msprop:Generator_ColumnVarNameInTable="columnFATHER_HEART_DISEASE" msprop:Generator_ColumnPropNameInRow="FATHER_HEART_DISEASE" msprop:Generator_ColumnPropNameInTable="FATHER_HEART_DISEASEColumn" msprop:Generator_UserColumnName="FATHER_HEART_DISEASE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FATHER_EPILEPSY" msprop:Generator_ColumnVarNameInTable="columnFATHER_EPILEPSY" msprop:Generator_ColumnPropNameInRow="FATHER_EPILEPSY" msprop:Generator_ColumnPropNameInTable="FATHER_EPILEPSYColumn" msprop:Generator_UserColumnName="FATHER_EPILEPSY" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FATHER_CANCER" msprop:Generator_ColumnVarNameInTable="columnFATHER_CANCER" msprop:Generator_ColumnPropNameInRow="FATHER_CANCER" msprop:Generator_ColumnPropNameInTable="FATHER_CANCERColumn" msprop:Generator_UserColumnName="FATHER_CANCER" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FATHER_STROKE" msprop:Generator_ColumnVarNameInTable="columnFATHER_STROKE" msprop:Generator_ColumnPropNameInRow="FATHER_STROKE" msprop:Generator_ColumnPropNameInTable="FATHER_STROKEColumn" msprop:Generator_UserColumnName="FATHER_STROKE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MOTHER_ASTHMA" msprop:Generator_ColumnVarNameInTable="columnMOTHER_ASTHMA" msprop:Generator_ColumnPropNameInRow="MOTHER_ASTHMA" msprop:Generator_ColumnPropNameInTable="MOTHER_ASTHMAColumn" msprop:Generator_UserColumnName="MOTHER_ASTHMA" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MOTHER_HYPERTENSION" msprop:Generator_ColumnVarNameInTable="columnMOTHER_HYPERTENSION" msprop:Generator_ColumnPropNameInRow="MOTHER_HYPERTENSION" msprop:Generator_ColumnPropNameInTable="MOTHER_HYPERTENSIONColumn" msprop:Generator_UserColumnName="MOTHER_HYPERTENSION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MOTHER_DIABETES" msprop:Generator_ColumnVarNameInTable="columnMOTHER_DIABETES" msprop:Generator_ColumnPropNameInRow="MOTHER_DIABETES" msprop:Generator_ColumnPropNameInTable="MOTHER_DIABETESColumn" msprop:Generator_UserColumnName="MOTHER_DIABETES" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MOTHER_HEART_DISEASE" msprop:Generator_ColumnVarNameInTable="columnMOTHER_HEART_DISEASE" msprop:Generator_ColumnPropNameInRow="MOTHER_HEART_DISEASE" msprop:Generator_ColumnPropNameInTable="MOTHER_HEART_DISEASEColumn" msprop:Generator_UserColumnName="MOTHER_HEART_DISEASE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MOTHER_EPILEPSY" msprop:Generator_ColumnVarNameInTable="columnMOTHER_EPILEPSY" msprop:Generator_ColumnPropNameInRow="MOTHER_EPILEPSY" msprop:Generator_ColumnPropNameInTable="MOTHER_EPILEPSYColumn" msprop:Generator_UserColumnName="MOTHER_EPILEPSY" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MOTHER_CANCER" msprop:Generator_ColumnVarNameInTable="columnMOTHER_CANCER" msprop:Generator_ColumnPropNameInRow="MOTHER_CANCER" msprop:Generator_ColumnPropNameInTable="MOTHER_CANCERColumn" msprop:Generator_UserColumnName="MOTHER_CANCER" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MOTHER_STROKE" msprop:Generator_ColumnVarNameInTable="columnMOTHER_STROKE" msprop:Generator_ColumnPropNameInRow="MOTHER_STROKE" msprop:Generator_ColumnPropNameInTable="MOTHER_STROKEColumn" msprop:Generator_UserColumnName="MOTHER_STROKE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BROTHER_ASTHMA" msprop:Generator_ColumnVarNameInTable="columnBROTHER_ASTHMA" msprop:Generator_ColumnPropNameInRow="BROTHER_ASTHMA" msprop:Generator_ColumnPropNameInTable="BROTHER_ASTHMAColumn" msprop:Generator_UserColumnName="BROTHER_ASTHMA" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BROTHER_HYPERTENSION" msprop:Generator_ColumnVarNameInTable="columnBROTHER_HYPERTENSION" msprop:Generator_ColumnPropNameInRow="BROTHER_HYPERTENSION" msprop:Generator_ColumnPropNameInTable="BROTHER_HYPERTENSIONColumn" msprop:Generator_UserColumnName="BROTHER_HYPERTENSION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BROTHER_DIABETES" msprop:Generator_ColumnVarNameInTable="columnBROTHER_DIABETES" msprop:Generator_ColumnPropNameInRow="BROTHER_DIABETES" msprop:Generator_ColumnPropNameInTable="BROTHER_DIABETESColumn" msprop:Generator_UserColumnName="BROTHER_DIABETES" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BROTHER_HEART_DISEASE" msprop:Generator_ColumnVarNameInTable="columnBROTHER_HEART_DISEASE" msprop:Generator_ColumnPropNameInRow="BROTHER_HEART_DISEASE" msprop:Generator_ColumnPropNameInTable="BROTHER_HEART_DISEASEColumn" msprop:Generator_UserColumnName="BROTHER_HEART_DISEASE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BROTHER_EPILEPSY" msprop:Generator_ColumnVarNameInTable="columnBROTHER_EPILEPSY" msprop:Generator_ColumnPropNameInRow="BROTHER_EPILEPSY" msprop:Generator_ColumnPropNameInTable="BROTHER_EPILEPSYColumn" msprop:Generator_UserColumnName="BROTHER_EPILEPSY" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BROTHER_CANCER" msprop:Generator_ColumnVarNameInTable="columnBROTHER_CANCER" msprop:Generator_ColumnPropNameInRow="BROTHER_CANCER" msprop:Generator_ColumnPropNameInTable="BROTHER_CANCERColumn" msprop:Generator_UserColumnName="BROTHER_CANCER" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BROTHER_STROKE" msprop:Generator_ColumnVarNameInTable="columnBROTHER_STROKE" msprop:Generator_ColumnPropNameInRow="BROTHER_STROKE" msprop:Generator_ColumnPropNameInTable="BROTHER_STROKEColumn" msprop:Generator_UserColumnName="BROTHER_STROKE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SISTER_ASTHMA" msprop:Generator_ColumnVarNameInTable="columnSISTER_ASTHMA" msprop:Generator_ColumnPropNameInRow="SISTER_ASTHMA" msprop:Generator_ColumnPropNameInTable="SISTER_ASTHMAColumn" msprop:Generator_UserColumnName="SISTER_ASTHMA" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SISTER_HYPERTENSION" msprop:Generator_ColumnVarNameInTable="columnSISTER_HYPERTENSION" msprop:Generator_ColumnPropNameInRow="SISTER_HYPERTENSION" msprop:Generator_ColumnPropNameInTable="SISTER_HYPERTENSIONColumn" msprop:Generator_UserColumnName="SISTER_HYPERTENSION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SISTER_DIABETES" msprop:Generator_ColumnVarNameInTable="columnSISTER_DIABETES" msprop:Generator_ColumnPropNameInRow="SISTER_DIABETES" msprop:Generator_ColumnPropNameInTable="SISTER_DIABETESColumn" msprop:Generator_UserColumnName="SISTER_DIABETES" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SISTER_HEART_DISEASE" msprop:Generator_ColumnVarNameInTable="columnSISTER_HEART_DISEASE" msprop:Generator_ColumnPropNameInRow="SISTER_HEART_DISEASE" msprop:Generator_ColumnPropNameInTable="SISTER_HEART_DISEASEColumn" msprop:Generator_UserColumnName="SISTER_HEART_DISEASE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SISTER_EPILEPSY" msprop:Generator_ColumnVarNameInTable="columnSISTER_EPILEPSY" msprop:Generator_ColumnPropNameInRow="SISTER_EPILEPSY" msprop:Generator_ColumnPropNameInTable="SISTER_EPILEPSYColumn" msprop:Generator_UserColumnName="SISTER_EPILEPSY" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SISTER_CANCER" msprop:Generator_ColumnVarNameInTable="columnSISTER_CANCER" msprop:Generator_ColumnPropNameInRow="SISTER_CANCER" msprop:Generator_ColumnPropNameInTable="SISTER_CANCERColumn" msprop:Generator_UserColumnName="SISTER_CANCER" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SISTER_STROKE" msprop:Generator_ColumnVarNameInTable="columnSISTER_STROKE" msprop:Generator_ColumnPropNameInRow="SISTER_STROKE" msprop:Generator_ColumnPropNameInTable="SISTER_STROKEColumn" msprop:Generator_UserColumnName="SISTER_STROKE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Ref_No1" msprop:Generator_ColumnVarNameInTable="columnRef_No1" msprop:Generator_ColumnPropNameInRow="Ref_No1" msprop:Generator_ColumnPropNameInTable="Ref_No1Column" msprop:Generator_UserColumnName="Ref_No1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CompanyName" msprop:Generator_ColumnVarNameInTable="columnCompanyName" msprop:Generator_ColumnPropNameInRow="CompanyName" msprop:Generator_ColumnPropNameInTable="CompanyNameColumn" msprop:Generator_UserColumnName="CompanyName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CompanyCode" msprop:Generator_ColumnVarNameInTable="columnCompanyCode" msprop:Generator_ColumnPropNameInRow="CompanyCode" msprop:Generator_ColumnPropNameInTable="CompanyCodeColumn" msprop:Generator_UserColumnName="CompanyCode">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Age" msprop:Generator_ColumnVarNameInTable="columnAge" msprop:Generator_ColumnPropNameInRow="Age" msprop:Generator_ColumnPropNameInTable="AgeColumn" msprop:Generator_UserColumnName="Age" type="xs:int" minOccurs="0" />
+              <xs:element name="Emp_ID1" msprop:Generator_ColumnVarNameInTable="columnEmp_ID1" msprop:Generator_ColumnPropNameInRow="Emp_ID1" msprop:Generator_ColumnPropNameInTable="Emp_ID1Column" msprop:Generator_UserColumnName="Emp_ID1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Plant" msprop:Generator_ColumnVarNameInTable="columnPlant" msprop:Generator_ColumnPropNameInRow="Plant" msprop:Generator_ColumnPropNameInTable="PlantColumn" msprop:Generator_UserColumnName="Plant" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Department" msprop:Generator_ColumnVarNameInTable="columnDepartment" msprop:Generator_ColumnPropNameInRow="Department" msprop:Generator_ColumnPropNameInTable="DepartmentColumn" msprop:Generator_UserColumnName="Department" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grade" msprop:Generator_ColumnVarNameInTable="columnGrade" msprop:Generator_ColumnPropNameInRow="Grade" msprop:Generator_ColumnPropNameInTable="GradeColumn" msprop:Generator_UserColumnName="Grade" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LastName" msprop:Generator_ColumnVarNameInTable="columnLastName" msprop:Generator_ColumnPropNameInRow="LastName" msprop:Generator_ColumnPropNameInTable="LastNameColumn" msprop:Generator_UserColumnName="LastName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Agent" msprop:Generator_ColumnVarNameInTable="columnAgent" msprop:Generator_ColumnPropNameInRow="Agent" msprop:Generator_ColumnPropNameInTable="AgentColumn" msprop:Generator_UserColumnName="Agent" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Photo" msprop:Generator_ColumnVarNameInTable="columnPhoto" msprop:Generator_ColumnPropNameInRow="Photo" msprop:Generator_ColumnPropNameInTable="PhotoColumn" msprop:Generator_UserColumnName="Photo" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="experience" msprop:Generator_ColumnVarNameInTable="columnexperience" msprop:Generator_ColumnPropNameInRow="experience" msprop:Generator_ColumnPropNameInTable="experienceColumn" msprop:Generator_UserColumnName="experience" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Reportdate" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnReportdate" msprop:Generator_ColumnPropNameInRow="Reportdate" msprop:Generator_ColumnPropNameInTable="ReportdateColumn" msprop:Generator_UserColumnName="Reportdate" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Heamogram" msprop:Generator_ColumnVarNameInTable="columnHeamogram" msprop:Generator_ColumnPropNameInRow="Heamogram" msprop:Generator_ColumnPropNameInTable="HeamogramColumn" msprop:Generator_UserColumnName="Heamogram" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Total_WBC" msprop:Generator_ColumnVarNameInTable="columnTotal_WBC" msprop:Generator_ColumnPropNameInRow="Total_WBC" msprop:Generator_ColumnPropNameInTable="Total_WBCColumn" msprop:Generator_UserColumnName="Total_WBC" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="VDRL" msprop:Generator_ColumnVarNameInTable="columnVDRL" msprop:Generator_ColumnPropNameInRow="VDRL" msprop:Generator_ColumnPropNameInTable="VDRLColumn" msprop:Generator_UserColumnName="VDRL" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Salmonella_typhi_O" msprop:Generator_ColumnVarNameInTable="columnSalmonella_typhi_O" msprop:Generator_ColumnPropNameInRow="Salmonella_typhi_O" msprop:Generator_ColumnPropNameInTable="Salmonella_typhi_OColumn" msprop:Generator_UserColumnName="Salmonella_typhi_O" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Salmonella_typhi_H" msprop:Generator_ColumnVarNameInTable="columnSalmonella_typhi_H" msprop:Generator_ColumnPropNameInRow="Salmonella_typhi_H" msprop:Generator_ColumnPropNameInTable="Salmonella_typhi_HColumn" msprop:Generator_UserColumnName="Salmonella_typhi_H" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Salmonella_typhi_AH" msprop:Generator_ColumnVarNameInTable="columnSalmonella_typhi_AH" msprop:Generator_ColumnPropNameInRow="Salmonella_typhi_AH" msprop:Generator_ColumnPropNameInTable="Salmonella_typhi_AHColumn" msprop:Generator_UserColumnName="Salmonella_typhi_AH" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Salmonella_typhi_BH" msprop:Generator_ColumnVarNameInTable="columnSalmonella_typhi_BH" msprop:Generator_ColumnPropNameInRow="Salmonella_typhi_BH" msprop:Generator_ColumnPropNameInTable="Salmonella_typhi_BHColumn" msprop:Generator_UserColumnName="Salmonella_typhi_BH" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Neutrophils" msprop:Generator_ColumnVarNameInTable="columnNeutrophils" msprop:Generator_ColumnPropNameInRow="Neutrophils" msprop:Generator_ColumnPropNameInTable="NeutrophilsColumn" msprop:Generator_UserColumnName="Neutrophils" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Lymphocytes" msprop:Generator_ColumnVarNameInTable="columnLymphocytes" msprop:Generator_ColumnPropNameInRow="Lymphocytes" msprop:Generator_ColumnPropNameInTable="LymphocytesColumn" msprop:Generator_UserColumnName="Lymphocytes" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Eosinophils" msprop:Generator_ColumnVarNameInTable="columnEosinophils" msprop:Generator_ColumnPropNameInRow="Eosinophils" msprop:Generator_ColumnPropNameInTable="EosinophilsColumn" msprop:Generator_UserColumnName="Eosinophils" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Basiphil" msprop:Generator_ColumnVarNameInTable="columnBasiphil" msprop:Generator_ColumnPropNameInRow="Basiphil" msprop:Generator_ColumnPropNameInTable="BasiphilColumn" msprop:Generator_UserColumnName="Basiphil" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Monocytes" msprop:Generator_ColumnVarNameInTable="columnMonocytes" msprop:Generator_ColumnPropNameInRow="Monocytes" msprop:Generator_ColumnPropNameInTable="MonocytesColumn" msprop:Generator_UserColumnName="Monocytes" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Red_Blood_Cells" msprop:Generator_ColumnVarNameInTable="columnRed_Blood_Cells" msprop:Generator_ColumnPropNameInRow="Red_Blood_Cells" msprop:Generator_ColumnPropNameInTable="Red_Blood_CellsColumn" msprop:Generator_UserColumnName="Red_Blood_Cells" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="P_C_V" msprop:Generator_ColumnVarNameInTable="columnP_C_V" msprop:Generator_ColumnPropNameInRow="P_C_V" msprop:Generator_ColumnPropNameInTable="P_C_VColumn" msprop:Generator_UserColumnName="P_C_V" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="M_C_V" msprop:Generator_ColumnVarNameInTable="columnM_C_V" msprop:Generator_ColumnPropNameInRow="M_C_V" msprop:Generator_ColumnPropNameInTable="M_C_VColumn" msprop:Generator_UserColumnName="M_C_V" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="M_C_H" msprop:Generator_ColumnVarNameInTable="columnM_C_H" msprop:Generator_ColumnPropNameInRow="M_C_H" msprop:Generator_ColumnPropNameInTable="M_C_HColumn" msprop:Generator_UserColumnName="M_C_H" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="M_C_H_C" msprop:Generator_ColumnVarNameInTable="columnM_C_H_C" msprop:Generator_ColumnPropNameInRow="M_C_H_C" msprop:Generator_ColumnPropNameInTable="M_C_H_CColumn" msprop:Generator_UserColumnName="M_C_H_C" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="E_S_R_1hour" msprop:Generator_ColumnVarNameInTable="columnE_S_R_1hour" msprop:Generator_ColumnPropNameInRow="E_S_R_1hour" msprop:Generator_ColumnPropNameInTable="E_S_R_1hourColumn" msprop:Generator_UserColumnName="E_S_R_1hour" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BLOOD_SUGAR_RANDOM" msprop:Generator_ColumnVarNameInTable="columnBLOOD_SUGAR_RANDOM" msprop:Generator_ColumnPropNameInRow="BLOOD_SUGAR_RANDOM" msprop:Generator_ColumnPropNameInTable="BLOOD_SUGAR_RANDOMColumn" msprop:Generator_UserColumnName="BLOOD_SUGAR_RANDOM" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SerumCreatinine" msprop:Generator_ColumnVarNameInTable="columnSerumCreatinine" msprop:Generator_ColumnPropNameInRow="SerumCreatinine" msprop:Generator_ColumnPropNameInTable="SerumCreatinineColumn" msprop:Generator_UserColumnName="SerumCreatinine" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Urea" msprop:Generator_ColumnVarNameInTable="columnUrea" msprop:Generator_ColumnPropNameInRow="Urea" msprop:Generator_ColumnPropNameInTable="UreaColumn" msprop:Generator_UserColumnName="Urea" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="BLOOD_SUGAR_FASTING" msprop:Generator_ColumnVarNameInTable="columnBLOOD_SUGAR_FASTING" msprop:Generator_ColumnPropNameInRow="BLOOD_SUGAR_FASTING" msprop:Generator_ColumnPropNameInTable="BLOOD_SUGAR_FASTINGColumn" msprop:Generator_UserColumnName="BLOOD_SUGAR_FASTING" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TOTAL_CHOLESTROL" msprop:Generator_ColumnVarNameInTable="columnTOTAL_CHOLESTROL" msprop:Generator_ColumnPropNameInRow="TOTAL_CHOLESTROL" msprop:Generator_ColumnPropNameInTable="TOTAL_CHOLESTROLColumn" msprop:Generator_UserColumnName="TOTAL_CHOLESTROL" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="HDL_CHOLESTROL" msprop:Generator_ColumnVarNameInTable="columnHDL_CHOLESTROL" msprop:Generator_ColumnPropNameInRow="HDL_CHOLESTROL" msprop:Generator_ColumnPropNameInTable="HDL_CHOLESTROLColumn" msprop:Generator_UserColumnName="HDL_CHOLESTROL" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="VLDL" msprop:Generator_ColumnVarNameInTable="columnVLDL" msprop:Generator_ColumnPropNameInRow="VLDL" msprop:Generator_ColumnPropNameInTable="VLDLColumn" msprop:Generator_UserColumnName="VLDL" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LDH" msprop:Generator_ColumnVarNameInTable="columnLDH" msprop:Generator_ColumnPropNameInRow="LDH" msprop:Generator_ColumnPropNameInTable="LDHColumn" msprop:Generator_UserColumnName="LDH" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TRIGLYCERIDERS" msprop:Generator_ColumnVarNameInTable="columnTRIGLYCERIDERS" msprop:Generator_ColumnPropNameInRow="TRIGLYCERIDERS" msprop:Generator_ColumnPropNameInTable="TRIGLYCERIDERSColumn" msprop:Generator_UserColumnName="TRIGLYCERIDERS" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LDL_CHOLESTROL" msprop:Generator_ColumnVarNameInTable="columnLDL_CHOLESTROL" msprop:Generator_ColumnPropNameInRow="LDL_CHOLESTROL" msprop:Generator_ColumnPropNameInTable="LDL_CHOLESTROLColumn" msprop:Generator_UserColumnName="LDL_CHOLESTROL" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CHOLESTROL_RATIO" msprop:Generator_ColumnVarNameInTable="columnCHOLESTROL_RATIO" msprop:Generator_ColumnPropNameInRow="CHOLESTROL_RATIO" msprop:Generator_ColumnPropNameInTable="CHOLESTROL_RATIOColumn" msprop:Generator_UserColumnName="CHOLESTROL_RATIO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="S_BILIRUBIN" msprop:Generator_ColumnVarNameInTable="columnS_BILIRUBIN" msprop:Generator_ColumnPropNameInRow="S_BILIRUBIN" msprop:Generator_ColumnPropNameInTable="S_BILIRUBINColumn" msprop:Generator_UserColumnName="S_BILIRUBIN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SGPT" msprop:Generator_ColumnVarNameInTable="columnSGPT" msprop:Generator_ColumnPropNameInRow="SGPT" msprop:Generator_ColumnPropNameInTable="SGPTColumn" msprop:Generator_UserColumnName="SGPT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TOTAL_PROTEIN" msprop:Generator_ColumnVarNameInTable="columnTOTAL_PROTEIN" msprop:Generator_ColumnPropNameInRow="TOTAL_PROTEIN" msprop:Generator_ColumnPropNameInTable="TOTAL_PROTEINColumn" msprop:Generator_UserColumnName="TOTAL_PROTEIN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="GLOBULIN" msprop:Generator_ColumnVarNameInTable="columnGLOBULIN" msprop:Generator_ColumnPropNameInRow="GLOBULIN" msprop:Generator_ColumnPropNameInTable="GLOBULINColumn" msprop:Generator_UserColumnName="GLOBULIN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SGOT" msprop:Generator_ColumnVarNameInTable="columnSGOT" msprop:Generator_ColumnPropNameInRow="SGOT" msprop:Generator_ColumnPropNameInTable="SGOTColumn" msprop:Generator_UserColumnName="SGOT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SAP" msprop:Generator_ColumnVarNameInTable="columnSAP" msprop:Generator_ColumnPropNameInRow="SAP" msprop:Generator_ColumnPropNameInTable="SAPColumn" msprop:Generator_UserColumnName="SAP" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LFT_ALBUMIN" msprop:Generator_ColumnVarNameInTable="columnLFT_ALBUMIN" msprop:Generator_ColumnPropNameInRow="LFT_ALBUMIN" msprop:Generator_ColumnPropNameInTable="LFT_ALBUMINColumn" msprop:Generator_UserColumnName="LFT_ALBUMIN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="AG_RATIO" msprop:Generator_ColumnVarNameInTable="columnAG_RATIO" msprop:Generator_ColumnPropNameInRow="AG_RATIO" msprop:Generator_ColumnPropNameInTable="AG_RATIOColumn" msprop:Generator_UserColumnName="AG_RATIO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="RESPIRATORY_SYSTEM" msprop:Generator_ColumnVarNameInTable="columnRESPIRATORY_SYSTEM" msprop:Generator_ColumnPropNameInRow="RESPIRATORY_SYSTEM" msprop:Generator_ColumnPropNameInTable="RESPIRATORY_SYSTEMColumn" msprop:Generator_UserColumnName="RESPIRATORY_SYSTEM" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CARDIO_VASCULAR_SYSTEM" msprop:Generator_ColumnVarNameInTable="columnCARDIO_VASCULAR_SYSTEM" msprop:Generator_ColumnPropNameInRow="CARDIO_VASCULAR_SYSTEM" msprop:Generator_ColumnPropNameInTable="CARDIO_VASCULAR_SYSTEMColumn" msprop:Generator_UserColumnName="CARDIO_VASCULAR_SYSTEM" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CENTRAL_NERVOUS_SYSTEM" msprop:Generator_ColumnVarNameInTable="columnCENTRAL_NERVOUS_SYSTEM" msprop:Generator_ColumnPropNameInRow="CENTRAL_NERVOUS_SYSTEM" msprop:Generator_ColumnPropNameInTable="CENTRAL_NERVOUS_SYSTEMColumn" msprop:Generator_UserColumnName="CENTRAL_NERVOUS_SYSTEM" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ABDOMEN" msprop:Generator_ColumnVarNameInTable="columnABDOMEN" msprop:Generator_ColumnPropNameInRow="ABDOMEN" msprop:Generator_ColumnPropNameInTable="ABDOMENColumn" msprop:Generator_UserColumnName="ABDOMEN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SKIN" msprop:Generator_ColumnVarNameInTable="columnSKIN" msprop:Generator_ColumnPropNameInRow="SKIN" msprop:Generator_ColumnPropNameInTable="SKINColumn" msprop:Generator_UserColumnName="SKIN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ECG" msprop:Generator_ColumnVarNameInTable="columnECG" msprop:Generator_ColumnPropNameInRow="ECG" msprop:Generator_ColumnPropNameInTable="ECGColumn" msprop:Generator_UserColumnName="ECG" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PFT" msprop:Generator_ColumnVarNameInTable="columnPFT" msprop:Generator_ColumnPropNameInRow="PFT" msprop:Generator_ColumnPropNameInTable="PFTColumn" msprop:Generator_UserColumnName="PFT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="AUDIO" msprop:Generator_ColumnVarNameInTable="columnAUDIO" msprop:Generator_ColumnPropNameInRow="AUDIO" msprop:Generator_ColumnPropNameInTable="AUDIOColumn" msprop:Generator_UserColumnName="AUDIO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="XRAY" msprop:Generator_ColumnVarNameInTable="columnXRAY" msprop:Generator_ColumnPropNameInRow="XRAY" msprop:Generator_ColumnPropNameInTable="XRAYColumn" msprop:Generator_UserColumnName="XRAY" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Refer_To_Eye_pecialist_of_DV_Correction" msprop:Generator_ColumnVarNameInTable="columnRefer_To_Eye_pecialist_of_DV_Correction" msprop:Generator_ColumnPropNameInRow="Refer_To_Eye_pecialist_of_DV_Correction" msprop:Generator_ColumnPropNameInTable="Refer_To_Eye_pecialist_of_DV_CorrectionColumn" msprop:Generator_UserColumnName="Refer_To_Eye_pecialist_of_DV_Correction" type="xs:boolean" />
+              <xs:element name="Decrease_Stress_With_Relaxation_Excercise" msprop:Generator_ColumnVarNameInTable="columnDecrease_Stress_With_Relaxation_Excercise" msprop:Generator_ColumnPropNameInRow="Decrease_Stress_With_Relaxation_Excercise" msprop:Generator_ColumnPropNameInTable="Decrease_Stress_With_Relaxation_ExcerciseColumn" msprop:Generator_UserColumnName="Decrease_Stress_With_Relaxation_Excercise" type="xs:boolean" />
+              <xs:element name="Avoid_Spicy_Oliy_Foods" msprop:Generator_ColumnVarNameInTable="columnAvoid_Spicy_Oliy_Foods" msprop:Generator_ColumnPropNameInRow="Avoid_Spicy_Oliy_Foods" msprop:Generator_ColumnPropNameInTable="Avoid_Spicy_Oliy_FoodsColumn" msprop:Generator_UserColumnName="Avoid_Spicy_Oliy_Foods" type="xs:boolean" />
+              <xs:element name="Drink_Plenty_Of_Fluids" msprop:Generator_ColumnVarNameInTable="columnDrink_Plenty_Of_Fluids" msprop:Generator_ColumnPropNameInRow="Drink_Plenty_Of_Fluids" msprop:Generator_ColumnPropNameInTable="Drink_Plenty_Of_FluidsColumn" msprop:Generator_UserColumnName="Drink_Plenty_Of_Fluids" type="xs:boolean" />
+              <xs:element name="Stop_Smoking_and_Consuming_Too_Much_Of_Alcohol" msprop:Generator_ColumnVarNameInTable="columnStop_Smoking_and_Consuming_Too_Much_Of_Alcohol" msprop:Generator_ColumnPropNameInRow="Stop_Smoking_and_Consuming_Too_Much_Of_Alcohol" msprop:Generator_ColumnPropNameInTable="Stop_Smoking_and_Consuming_Too_Much_Of_AlcoholColumn" msprop:Generator_UserColumnName="Stop_Smoking_and_Consuming_Too_Much_Of_Alcohol" type="xs:boolean" />
+              <xs:element name="Maintain_Healthy_Weight" msprop:Generator_ColumnVarNameInTable="columnMaintain_Healthy_Weight" msprop:Generator_ColumnPropNameInRow="Maintain_Healthy_Weight" msprop:Generator_ColumnPropNameInTable="Maintain_Healthy_WeightColumn" msprop:Generator_UserColumnName="Maintain_Healthy_Weight" type="xs:boolean" />
+              <xs:element name="Eat_Nutritious_And_Balanced_Diet" msprop:Generator_ColumnVarNameInTable="columnEat_Nutritious_And_Balanced_Diet" msprop:Generator_ColumnPropNameInRow="Eat_Nutritious_And_Balanced_Diet" msprop:Generator_ColumnPropNameInTable="Eat_Nutritious_And_Balanced_DietColumn" msprop:Generator_UserColumnName="Eat_Nutritious_And_Balanced_Diet" type="xs:boolean" />
+              <xs:element name="Advice_Specialist_Opinion" msprop:Generator_ColumnVarNameInTable="columnAdvice_Specialist_Opinion" msprop:Generator_ColumnPropNameInRow="Advice_Specialist_Opinion" msprop:Generator_ColumnPropNameInTable="Advice_Specialist_OpinionColumn" msprop:Generator_UserColumnName="Advice_Specialist_Opinion" type="xs:boolean" />
+              <xs:element name="RIGHT_dv" msprop:Generator_ColumnVarNameInTable="columnRIGHT_dv" msprop:Generator_ColumnPropNameInRow="RIGHT_dv" msprop:Generator_ColumnPropNameInTable="RIGHT_dvColumn" msprop:Generator_UserColumnName="RIGHT_dv" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="RIGHT_NV" msprop:Generator_ColumnVarNameInTable="columnRIGHT_NV" msprop:Generator_ColumnPropNameInRow="RIGHT_NV" msprop:Generator_ColumnPropNameInTable="RIGHT_NVColumn" msprop:Generator_UserColumnName="RIGHT_NV" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="RIGHT_COLOUR_VISION" msprop:Generator_ColumnVarNameInTable="columnRIGHT_COLOUR_VISION" msprop:Generator_ColumnPropNameInRow="RIGHT_COLOUR_VISION" msprop:Generator_ColumnPropNameInTable="RIGHT_COLOUR_VISIONColumn" msprop:Generator_UserColumnName="RIGHT_COLOUR_VISION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="RIGHT_CORRECTION" msprop:Generator_ColumnVarNameInTable="columnRIGHT_CORRECTION" msprop:Generator_ColumnPropNameInRow="RIGHT_CORRECTION" msprop:Generator_ColumnPropNameInTable="RIGHT_CORRECTIONColumn" msprop:Generator_UserColumnName="RIGHT_CORRECTION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LEFT_dv" msprop:Generator_ColumnVarNameInTable="columnLEFT_dv" msprop:Generator_ColumnPropNameInRow="LEFT_dv" msprop:Generator_ColumnPropNameInTable="LEFT_dvColumn" msprop:Generator_UserColumnName="LEFT_dv" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LEFT_NV" msprop:Generator_ColumnVarNameInTable="columnLEFT_NV" msprop:Generator_ColumnPropNameInRow="LEFT_NV" msprop:Generator_ColumnPropNameInTable="LEFT_NVColumn" msprop:Generator_UserColumnName="LEFT_NV" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LEFT_COLOUR_VISION" msprop:Generator_ColumnVarNameInTable="columnLEFT_COLOUR_VISION" msprop:Generator_ColumnPropNameInRow="LEFT_COLOUR_VISION" msprop:Generator_ColumnPropNameInTable="LEFT_COLOUR_VISIONColumn" msprop:Generator_UserColumnName="LEFT_COLOUR_VISION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="LEFT_CORRECTION" msprop:Generator_ColumnVarNameInTable="columnLEFT_CORRECTION" msprop:Generator_ColumnPropNameInRow="LEFT_CORRECTION" msprop:Generator_ColumnPropNameInTable="LEFT_CORRECTIONColumn" msprop:Generator_UserColumnName="LEFT_CORRECTION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IMPRESSION_RECOMMENDATION" msprop:Generator_ColumnVarNameInTable="columnIMPRESSION_RECOMMENDATION" msprop:Generator_ColumnPropNameInRow="IMPRESSION_RECOMMENDATION" msprop:Generator_ColumnPropNameInTable="IMPRESSION_RECOMMENDATIONColumn" msprop:Generator_UserColumnName="IMPRESSION_RECOMMENDATION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="COLOUR_VISION" msprop:Generator_ColumnVarNameInTable="columnCOLOUR_VISION" msprop:Generator_ColumnPropNameInRow="COLOUR_VISION" msprop:Generator_ColumnPropNameInTable="COLOUR_VISIONColumn" msprop:Generator_UserColumnName="COLOUR_VISION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TYPE1" msprop:Generator_ColumnVarNameInTable="columnTYPE1" msprop:Generator_ColumnPropNameInRow="TYPE1" msprop:Generator_ColumnPropNameInTable="TYPE1Column" msprop:Generator_UserColumnName="TYPE1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TYPE2" msprop:Generator_ColumnVarNameInTable="columnTYPE2" msprop:Generator_ColumnPropNameInRow="TYPE2" msprop:Generator_ColumnPropNameInTable="TYPE2Column" msprop:Generator_UserColumnName="TYPE2" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ACTIVITY1" msprop:Generator_ColumnVarNameInTable="columnACTIVITY1" msprop:Generator_ColumnPropNameInRow="ACTIVITY1" msprop:Generator_ColumnPropNameInTable="ACTIVITY1Column" msprop:Generator_UserColumnName="ACTIVITY1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ACTIVITY2" msprop:Generator_ColumnVarNameInTable="columnACTIVITY2" msprop:Generator_ColumnPropNameInRow="ACTIVITY2" msprop:Generator_ColumnPropNameInTable="ACTIVITY2Column" msprop:Generator_UserColumnName="ACTIVITY2" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TOTAL_KCALS1" msprop:Generator_ColumnVarNameInTable="columnTOTAL_KCALS1" msprop:Generator_ColumnPropNameInRow="TOTAL_KCALS1" msprop:Generator_ColumnPropNameInTable="TOTAL_KCALS1Column" msprop:Generator_UserColumnName="TOTAL_KCALS1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TOTAL_KCALS2" msprop:Generator_ColumnVarNameInTable="columnTOTAL_KCALS2" msprop:Generator_ColumnPropNameInRow="TOTAL_KCALS2" msprop:Generator_ColumnPropNameInTable="TOTAL_KCALS2Column" msprop:Generator_UserColumnName="TOTAL_KCALS2" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SexAge" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnSexAge" msprop:Generator_ColumnPropNameInRow="SexAge" msprop:Generator_ColumnPropNameInTable="SexAgeColumn" msprop:Generator_UserColumnName="SexAge" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

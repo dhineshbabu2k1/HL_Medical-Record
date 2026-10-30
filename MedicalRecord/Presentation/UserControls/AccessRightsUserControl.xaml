@@ -1,0 +1,122 @@
+﻿<UserControl x:Class="MedicalRecord.Presentation.UserControls.AccessRightsUserControl"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+              d:DesignHeight="{Binding SystemParameters.PrimaryScreenHeight}" d:DesignWidth="{Binding SystemParameters.PrimaryScreenWidth}" Loaded="UserControl_Loaded">
+    <Border x:Name="Top_Border" BorderThickness="5,5,5,5" Margin="10" Grid.ColumnSpan="3"  CornerRadius="5">
+        <Border.BorderBrush>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" >
+                <GradientStop Color="#414042" Offset="0"/>
+                <GradientStop Color="#414042" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10"></DropShadowEffect>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FCFDFF" Offset="0"/>
+                <GradientStop Color="#C2C7D9" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border  CornerRadius="15" Background="Transparent"   BorderThickness="1" Margin="2">
+           
+                <Grid VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0" >
+                    <TextBox Height="30" HorizontalAlignment="Left" Margin="10,2,0,0" Name="textBox1" FontFamily="Meiryo UI" FontWeight="Bold" FontSize="16" Text="STAFF ACCESS RIGHTS" VerticalAlignment="Top" Width="222"  BorderThickness="0" />
+                    <Viewbox Stretch="UniformToFill" >
+                        <Grid Height="550" HorizontalAlignment="Left"  VerticalAlignment="Top"  Margin="0,40,0,0" >
+                        <ListView Height="550" HorizontalAlignment="Left"  Name="LstStaff" VerticalAlignment="Top" SelectionMode="Single" SelectedIndex="-1" ItemContainerStyle="{DynamicResource ListViewItemContainerStyle}"  SelectionChanged="LstStaff_SelectionChanged" MouseMove="LstStaff_MouseMove" MouseEnter="LstStaff_MouseEnter" MouseDown="LstStaff_MouseDown" PreviewMouseMove="LstStaff_PreviewMouseMove">
+                                <ListView.View>
+                                    <GridView  AllowsColumnReorder="False"   ColumnHeaderToolTip="Access Rights" x:Name="dgStaffAccess" >
+                                        <GridViewColumn Header="Id" Width="50"  DisplayMemberBinding="{Binding Path=Id}"  />
+                                        <GridViewColumn Header="Name" Width="120" DisplayMemberBinding="{Binding Path=FName }" />
+                                        <GridViewColumn Header="Settings" Width="80">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                <CheckBox  Name="chkSettings"  HorizontalAlignment="Center" Margin="10,5,0,0" IsChecked="{Binding Path=settings}"></CheckBox>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="Staff Mgmt" Width=" 80">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=staffmngmt}" HorizontalAlignment="Center" Margin="10,5,0,0" Name="chkStaffmgmt" ></CheckBox>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="Staff Access" Width="80">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=staffaccess}" HorizontalAlignment="Center" Margin="10,5,0,0" Name="chkStaffaccess" ></CheckBox>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="Org. Mgmt" Width=" 80">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=orgmngmt}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkOrgmgmt" ></CheckBox>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    <GridViewColumn Header="Emp. Mgmt" Width=" 80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=empmngmt}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkEmpmgmt" ></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Med master" Width=" 80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=medmaster}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkMedmaster" ></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="QC Mgmt" Width=" 80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=qcmngmt}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkqcmgmt" ></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Correction" Width=" 80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=correction}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkcorrection" ></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="PrintMgmt" Width=" 80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=printmngmt}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkprint" ></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Workstatus" Width=" 80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=workstatus}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkworkstatus" ></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="Reports" Width=" 80">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding Path=reports}" HorizontalAlignment="Center" Margin="15,5,0,0" Name="chkreports" ></CheckBox>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </Grid>
+                    </Viewbox>
+                    <Button Content="Save" Height="30" HorizontalAlignment="Right" Margin="0,6,15,0" Name="btnSave" VerticalAlignment="Top" Width="75" Click="btnSave_Click" />
+                </Grid>
+      
+        </Border>
+    </Border>
+</UserControl>

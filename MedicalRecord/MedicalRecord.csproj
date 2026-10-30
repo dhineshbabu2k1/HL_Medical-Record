@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{466D979D-ACBF-4156-83CB-136739F89937}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MedicalRecord</RootNamespace>
+    <AssemblyName>MedicalRecord</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>vector_hand_heart_logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AForge">
+      <HintPath>DLL_Files\AForge.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Controls">
+      <HintPath>DLL_Files\AForge.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Imaging">
+      <HintPath>DLL_Files\AForge.Imaging.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Math">
+      <HintPath>DLL_Files\AForge.Math.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video">
+      <HintPath>DLL_Files\AForge.Video.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video.DirectShow">
+      <HintPath>DLL_Files\AForge.Video.DirectShow.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=4.0.3.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>DLL_Files\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="PresentationFramework.Aero" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="WebCam_Capture, Version=1.0.2395.24959, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>DLL_Files\WebCam_Capture.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Bussiness Logic\AbnormalReportBO.cs" />
+    <Compile Include="Bussiness Logic\accessrightsBO.cs" />
+    <Compile Include="Bussiness Logic\BackOfcBO.cs" />
+    <Compile Include="Bussiness Logic\CategoryBO.cs" />
+    <Compile Include="Bussiness Logic\CompanySettingsBO.cs" />
+    <Compile Include="Bussiness Logic\CorrectionManagementBO.cs" />
+    <Compile Include="Bussiness Logic\EmployeeMasterBO.cs" />
+    <Compile Include="Bussiness Logic\OrganizationDetailBO.cs" />
+    <Compile Include="Bussiness Logic\QCManageBO.cs" />
+    <Compile Include="Bussiness Logic\RangeSettingsBO.cs" />
+    <Compile Include="Bussiness Logic\ReportSettingBO.cs" />
+    <Compile Include="Bussiness Logic\StaffDetailsBO.cs" />
+    <Compile Include="clsPrint.cs" />
+    <Compile Include="Data Access\AbnormalReportDA.cs" />
+    <Compile Include="Data Access\accessrightsDA.cs" />
+    <Compile Include="Data Access\BackOfcDA.cs" />
+    <Compile Include="Data Access\CategoryDA.cs" />
+    <Compile Include="Data Access\CompanySettingsDA.cs" />
+    <Compile Include="Data Access\CorrectionManagementDA.cs" />
+    <Compile Include="Data Access\EmployeeMasterDA.cs" />
+    <Compile Include="Data Access\OrganizationDetailDA.cs" />
+    <Compile Include="Data Access\QCManageDA.cs" />
+    <Compile Include="Data Access\RangeSettingsDA.cs" />
+    <Compile Include="Data Access\ReportSettingDA.cs" />
+    <Compile Include="Data Access\StaffDetailsDA.cs" />
+    <Compile Include="DsAudiogram.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsAudiogram.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DsCategory.cs">
+      <DependentUpon>DsCategory.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DsCategory.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsCategory.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DSIdCard.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DSIdCard.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DSIDCARDDETAILS.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DSIDCARDDETAILS.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DSLabReport1.cs">
+      <DependentUpon>DSLabReport1.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DSLabReport1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DSLabReport1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DSLabReport2.cs">
+      <DependentUpon>DSLabReport2.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DSLabReport2.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DSLabReport2.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DSLabRpt2.cs">
+      <DependentUpon>DSLabRpt2.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DSLabRpt2.Designer.cs">
+      <DependentUpon>DSLabRpt2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DSPFT.cs">
+      <DependentUpon>DSPFT.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DSSysRpt.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DSSysRpt.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Helper.cs" />
+    <Compile Include="Presentation\UserControls\AbnormalReportsUserControl.xaml.cs">
+      <DependentUpon>AbnormalReportsUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\BackOfficeUserControl.xaml.cs">
+      <DependentUpon>BackOfficeUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\DynamicRangeSettingUserControl.xaml.cs">
+      <DependentUpon>DynamicRangeSettingUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\IdCardUserControl.xaml.cs">
+      <DependentUpon>IdCardUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\PrintByRefNoUserControl.xaml.cs">
+      <DependentUpon>PrintByRefNoUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\ReportSettingUserControl.xaml.cs">
+      <DependentUpon>ReportSettingUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\SearchUserControl.xaml.cs">
+      <DependentUpon>SearchUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\WPF\ConfirmMessage.xaml.cs">
+      <DependentUpon>ConfirmMessage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\WPF\Message.xaml.cs">
+      <DependentUpon>Message.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\WPF\MissingDetailsRandomQC.xaml.cs">
+      <DependentUpon>MissingDetailsRandomQC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ServerConfiguration.xaml.cs">
+      <DependentUpon>ServerConfiguration.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities.cs" />
+    <Compile Include="WebCam.cs" />
+    <Page Include="Brush.CheckBoxStyle.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MainDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\Login.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Bussiness Logic\MedicalMasterBO.cs" />
+    <Compile Include="Data Access\MedicalMasterDA.cs" />
+    <Compile Include="Presentation\Login.xaml.cs">
+      <DependentUpon>Login.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Presentation\UserControls\AbnormalReportsUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\AccessRightsUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\BackOfficeUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\CompanySettingsUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\CorrectionManagementUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\DynamicRangeSettingUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\EmpolyeeMasterUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\IdCardUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\MedicalMasterUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\MedicalMasterUserControl2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\OrgSettingsUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\PrintByRefNoUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\PrintReadyUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\QCManagementUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\ReportSettingUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\SearchUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\StaffManagementUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\UserControls\WorkStatusbyStaffUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\WPF\ConfirmMessage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\WPF\Message.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\WPF\MissingDetailsRandomQC.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Presentation\WPF\StaffDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ServerConfiguration.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Presentation\UserControls\AccessRightsUserControl.xaml.cs">
+      <DependentUpon>AccessRightsUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\CompanySettingsUserControl.xaml.cs">
+      <DependentUpon>CompanySettingsUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\CorrectionManagementUserControl.xaml.cs">
+      <DependentUpon>CorrectionManagementUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\EmpolyeeMasterUserControl.xaml.cs">
+      <DependentUpon>EmpolyeeMasterUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\MedicalMasterUserControl.xaml.cs">
+      <DependentUpon>MedicalMasterUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\MedicalMasterUserControl2.xaml.cs">
+      <DependentUpon>MedicalMasterUserControl2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\OrgSettingsUserControl.xaml.cs">
+      <DependentUpon>OrgSettingsUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\PrintReadyUserControl.xaml.cs">
+      <DependentUpon>PrintReadyUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\QCManagementUserControl.xaml.cs">
+      <DependentUpon>QCManagementUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\StaffManagementUserControl.xaml.cs">
+      <DependentUpon>StaffManagementUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\UserControls\WorkStatusbyStaffUserControl.xaml.cs">
+      <DependentUpon>WorkStatusbyStaffUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\WPF\StaffDetails.xaml.cs">
+      <DependentUpon>StaffDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Presentation\Report\RptSystemicReport_4.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGenDet_HL_Logo_Zam.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGenDet_HL_Zam.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabRep1_SH_Logo_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_PWD_SH_Logo_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_SH_PWDLogo_2.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabRep1_Sodexo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_BRC_SH_Logo_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Plain_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_SH_Plain_2.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptXRay_SH_Logo_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptPFT_SH_Logo_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptAud_SH_Logo_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGenDet_SH_Logo_F.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabRep1_Mobis.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabRep1_Logo_4.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSysRep_6.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptFitness_withoutlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptFitness_Logo_Stand-Health.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabRep1logo_HCL_Sod_Nar.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGeneralDet_HCL_Sodexo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSysRep_5.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_HCL_Sodexo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabRep1_SH_Logo_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_BMW.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptXRay_Tir.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Tir.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabRep1_Tir.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGeneralDet_Tir.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptFit_Logo_Tiru.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSysRep_4.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptFitness_Logo_SowDiag.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_Logo_SowDiag.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptPFT_Logo_SowDiag.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptAud_Logo_SowDiag.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_SowDiag.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo_SowDiag.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSysRep_WOutSeal.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGenDet_Logo_SowDiag.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_SH_Logo_2.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabReport3_SH_Logo_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport4_SH_Logo_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport5_SH_Logo_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport6_SH_Logo_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport3withlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport4withlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport5withlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport6withlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport4.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport5.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport6.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_PowerMech2.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_GreenKo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrine_Ingeteam.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Ingeteam_Below30.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Ingeteam_Above30.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Ingeteam_Below30.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Ingeteam_Above30.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGenDet_Ingeteam_F.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_PowerMech_Cook.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_Zigma.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptSystemicReport_PowerMech.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_Logo_PowerMech.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_PowerMech.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGeneralDetail_Logo_PowerMech.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_PowerMech.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptFitness_withlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2withlogo_Senvion.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo_Senvion.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSystemicReport_3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo_GreenKo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo_Symbiosis.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_United.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_United.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2withlogo_2.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool_Zuka.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSystemicReport_Zuka.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSystemicReport.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGenDetLogoAAVIN.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptChemicalAllergywithlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2withlogoV.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogoV.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptChemicalAllergy.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptDrugScreening.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGeneralDetailHCL.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGeneralDetailwithlogoHCL.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1V.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2V.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptPFTwithlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptAudiogramwithlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2withlogo.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGeneralDetailwithlogo.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptAudiogram.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGeneralDetail.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptIdCard.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptIDcardWithImage.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Report\RptPFT.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptRearIDCARD.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSystemicReport_2.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptUrineStool.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptXRaywithlogo.rdlc" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="ClassDiagram1.cd" />
+    <None Include="DsAudiogram.xsc">
+      <DependentUpon>DsAudiogram.xsd</DependentUpon>
+    </None>
+    <None Include="DsAudiogram.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsAudiogram.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DsAudiogram.xss">
+      <DependentUpon>DsAudiogram.xsd</DependentUpon>
+    </None>
+    <None Include="DsCategory.xsc">
+      <DependentUpon>DsCategory.xsd</DependentUpon>
+    </None>
+    <None Include="DsCategory.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsCategory.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DsCategory.xss">
+      <DependentUpon>DsCategory.xsd</DependentUpon>
+    </None>
+    <None Include="DSIdCard.xsc">
+      <DependentUpon>DSIdCard.xsd</DependentUpon>
+    </None>
+    <None Include="DSIdCard.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DSIdCard.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DSIdCard.xss">
+      <DependentUpon>DSIdCard.xsd</DependentUpon>
+    </None>
+    <None Include="DSIDCARDDETAILS.xsc">
+      <DependentUpon>DSIDCARDDETAILS.xsd</DependentUpon>
+    </None>
+    <None Include="DSIDCARDDETAILS.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DSIDCARDDETAILS.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DSIDCARDDETAILS.xss">
+      <DependentUpon>DSIDCARDDETAILS.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabReport1.xsc">
+      <DependentUpon>DSLabReport1.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabReport1.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DSLabReport1.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DSLabReport1.xss">
+      <DependentUpon>DSLabReport1.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabReport2.xsc">
+      <DependentUpon>DSLabReport2.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabReport2.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DSLabReport2.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DSLabReport2.xss">
+      <DependentUpon>DSLabReport2.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabReport3.xsc">
+      <DependentUpon>DSLabReport3.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabReport3.xss">
+      <DependentUpon>DSLabReport3.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabRpt2.xsc">
+      <DependentUpon>DSLabRpt2.xsd</DependentUpon>
+    </None>
+    <None Include="DSLabRpt2.xsd" />
+    <None Include="DSLabReport3.xsd" />
+    <None Include="DSLabReport4.xsd" />
+    <None Include="DSLabReport5.xsd" />
+    <None Include="DSLabReport6.xsd" />
+    <None Include="DSLabRpt2.xss">
+      <DependentUpon>DSLabRpt2.xsd</DependentUpon>
+    </None>
+    <None Include="DSPFT.xsc">
+      <DependentUpon>DSPFT.xsd</DependentUpon>
+    </None>
+    <None Include="DSPFT.xsd" />
+    <None Include="DSPFT.xss">
+      <DependentUpon>DSPFT.xsd</DependentUpon>
+    </None>
+    <None Include="DSSysRpt.xsc">
+      <DependentUpon>DSSysRpt.xsd</DependentUpon>
+    </None>
+    <None Include="DSSysRpt.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DSSysRpt.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DSSysRpt.xss">
+      <DependentUpon>DSSysRpt.xsd</DependentUpon>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Bussiness Logic\Report\" />
+    <Folder Include="Data Access\Report\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0,Profile=Client">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 Client Profile %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="vector_hand_heart_logo.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

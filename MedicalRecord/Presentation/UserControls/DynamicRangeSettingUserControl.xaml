@@ -1,0 +1,264 @@
+<UserControl x:Class="MedicalRecord.Presentation.UserControls.DynamicRangeSettingUserControl"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="{Binding SystemParameters.PrimaryScreenHeight}" d:DesignWidth="{Binding SystemParameters.PrimaryScreenWidth}" >
+    <Border x:Name="Top_Border" BorderThickness="5,5,5,5" Margin="10" Grid.ColumnSpan="3"  CornerRadius="5">
+        <Border.BorderBrush>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#414042" Offset="0"/>
+                <GradientStop Color="#414042" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10"></DropShadowEffect>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FCFDFF" Offset="0"/>
+                <GradientStop Color="#FCFDFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border  CornerRadius="15" Background="Transparent"   BorderThickness="1" Margin="2">
+            <Viewbox Stretch="Fill">
+            <Grid VerticalAlignment="Top" Margin="10,10,10,10" >                
+                    <Grid HorizontalAlignment="Left" Width="1200">
+                    <Grid.RowDefinitions>                        
+                        <RowDefinition Height="40"></RowDefinition>
+                        <RowDefinition></RowDefinition>
+                    </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="314*" />
+                            <ColumnDefinition Width="780*" />
+                        <ColumnDefinition Width="106*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Height="39" HorizontalAlignment="Left" Margin="10,2,0,0" Name="textBox1" FontFamily="Meiryo UI" FontWeight="Bold" FontSize="20" Text="RANGE SETTING" VerticalAlignment="Top" Width="222"  BorderThickness="0" Grid.RowSpan="2" />
+
+                        <GroupBox Header="Heamogram" Width="310" Margin="4,12,0,0" FontFamily="Segoe UI" FontSize="14" Grid.Row="1" Height="700" VerticalAlignment="Top" HorizontalAlignment="Center">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                 <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    
+                                  
+                                <RowDefinition />
+                                    <RowDefinition />
+                                </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200*" />
+                                <ColumnDefinition Width="100*" />
+                            </Grid.ColumnDefinitions>
+                            <Label Content="HB MALE BELOW 28 START :" FontSize="14" Height="28" Grid.Row="0" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txthbmalebelow28start" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="0" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="HB MALE BELOW 28 END :" FontSize="14" Height="28" Grid.Row="1" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txthbmalebelow28end" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="1" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="HB MALE ABOVE 28 START :" FontSize="14" Height="28" Grid.Row="2" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txthbmaleabv28start" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="2" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="HB MALE ABOVE 28 END :" FontSize="14" Height="28" Grid.Row="3" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txthbmaleabv28end" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="3" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="HB FEMALE START :" FontSize="14" Height="28" Grid.Row="4" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txthbfemalestart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="4" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="HB FEMALE END :" FontSize="14" Height="28" Grid.Row="5" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txthbfemaleend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="5" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="WBC START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="6" VerticalAlignment="Top" />
+                            <TextBox Name="txtwbcstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="6" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="WBC END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="7" VerticalAlignment="Top" />
+                            <TextBox Name="txtwbcend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="7" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="NEUTRO START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="8" VerticalAlignment="Top" />
+                            <TextBox Name="txtneutrostart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="8" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="NEUTRO END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="9" VerticalAlignment="Top" />
+                            <TextBox Name="txtneutroend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="9" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="EOSINO START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="10" VerticalAlignment="Top" />
+                            <TextBox Name="txteosinostart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="10" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="EOSINO END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="11" VerticalAlignment="Top" />
+                            <TextBox Name="txtesoinoend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="11" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="MONOCYTE START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="12" VerticalAlignment="Top" />
+                            <TextBox Name="txtmonocytestart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="12" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="MONOCYTE END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="13" VerticalAlignment="Top" />
+                            <TextBox Name="txtmonocyteend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="13" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="MCHC START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="14" VerticalAlignment="Top" />
+                            <TextBox Name="txtmchcstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="14" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label  Content="MCHC END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="15" VerticalAlignment="Top" />
+                            <TextBox Name="txtmchcend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="15" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="ESR START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="16" VerticalAlignment="Top" />
+                            <TextBox Name="txtesrstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="16" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="ESR END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="17" VerticalAlignment="Top" />
+                            <TextBox Name="txtesrend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="17" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            
+
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Header="Lipid" Width="650" Margin="5,12,125,0" Grid.Column="1" FontFamily="Segoe UI" FontSize="14" Grid.Row="1" Height="900" VerticalAlignment="Top">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="213*" />
+                                <ColumnDefinition Width="88*" />
+                                <ColumnDefinition Width="193*" />
+                                <ColumnDefinition Width="88*" />
+                                    <ColumnDefinition Width="56*" />
+                                </Grid.ColumnDefinitions>
+                            <Label Content="BLOOD SUGAR RANDOM START :" FontSize="14" Height="28" Grid.Row="0" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txtbloodsugarrandomstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="BLOOD SUGAR RANDOM END   :" FontSize="14" Height="28" Grid.Row="1" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txtbloodsugarrandomend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="1" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SERUM START  :" FontSize="14" Height="28" Grid.Row="2" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txtserumstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="2" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SERUM END  :" FontSize="14" Height="28" Grid.Row="3" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txtserumend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="3" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="UREA START  :" FontSize="14" Height="28" Grid.Row="4" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txtureastart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="4" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="UREA END  :" FontSize="14" Height="28" Grid.Row="5" Margin="0,6,0,0" VerticalAlignment="Top" />
+                            <TextBox Name="txtureaend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="5" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="TOTAL CHOLESTROL START  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="6" VerticalAlignment="Top" />
+                            <TextBox Name="txttotcholstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="6" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="TOTAL CHOLESTROL END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="7" VerticalAlignment="Top" />
+                            <TextBox Name="txttotcholend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="7" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="TGL START   :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="8" VerticalAlignment="Top" />
+                            <TextBox Name="txttglstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="8" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="TGL END  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="9" VerticalAlignment="Top" />
+                            <TextBox Name="txttglend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="9" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="HDL START  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="10" VerticalAlignment="Top" />
+                            <TextBox Name="txthdlstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="10" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="HDL END  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="11" VerticalAlignment="Top" />
+                            <TextBox Name="txthdlend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="11" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SBILIRUBIN START  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="12" VerticalAlignment="Top" />
+                            <TextBox Name="txtsbilirubinstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="12" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SBILIRUBIN END  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="13" VerticalAlignment="Top" />
+                            <TextBox Name="txtsbilirubinend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="13" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SGOT START  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="14" VerticalAlignment="Top" />
+                            <TextBox Name="txtsgotstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="14" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SGOT END  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="15" VerticalAlignment="Top" />
+                            <TextBox Name="txtsgotend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="15" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SGPT START  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="16" VerticalAlignment="Top" />
+                            <TextBox Name="txtsgptstart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="16" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SGPT END  :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="17" VerticalAlignment="Top" />
+                            <TextBox Name="txtsgptend" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="17" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="SAP START  :" FontSize="14" Height="28" Margin="18,6,50,0" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtsapstart" Height="28" KeyboardNavigation.TabIndex="9" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" Grid.Column="3" />
+                            <Label Content="SAP END   :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="1" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtsapend" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="1" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="TOTAL PROTEIN START   :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="2" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txttotprostart" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="2" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="TOTAL PROTEIN END   :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="3" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txttotproend" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="3" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="ALBUMIN START   :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="4" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtalbuminstart" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="4" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="ALBUMIN END   :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="5" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtalbuminend" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="5" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="GLOBUMIN START   :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="6" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtglobuminstart" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="6" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="GLOBUMIN END   :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="7" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtglobuminend" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="7" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="A/G RATIO START  :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="8" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtagratiostart" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="8" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                            <Label Content="A/G RATIO END  :" FontSize="14" Height="28" Margin="18,6,50,0" Grid.Row="9" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                            <TextBox Name="txtagratioend" Grid.Column="3" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="9" HorizontalAlignment="Left" Margin="5,6,0,0" VerticalAlignment="Top" Width="75" />
+                                <Label Content="LDH START  :" FontSize="14" Height="28" Margin="17,3,51,0" VerticalAlignment="Top" Grid.Column="2" Grid.Row="10" Grid.ColumnSpan="2" />
+                                <TextBox Grid.Column="3" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="10" Margin="4,3,0,0" Name="txtLDHStart" VerticalAlignment="Top" Width="75" Grid.Row="10" />
+                                <Label Content="LDH END  :" FontSize="14" Grid.Row="11" Height="28" Margin="17,3,51,0" VerticalAlignment="Top" Grid.Column="2" Grid.ColumnSpan="2" />
+                                <TextBox Grid.Column="3" Grid.Row="11" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtLDHEnd" VerticalAlignment="Top" Width="75" />
+
+                                <Label Content="PLATELET START  :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="12" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="12" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtPlateStart" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="PLATELET END  :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="13" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="13" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtPlateEnd" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                <Label Content="URIC ACID START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="18" VerticalAlignment="Top" />
+                                <TextBox Name="txturicacidStart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="18" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="URIC ACID END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="19" VerticalAlignment="Top" />
+                                <TextBox Name="txturicacidEnd" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="19" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                                                                                            
+                                <Label Content="GAMMA GT START  :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="14" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="14" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtGammaGtStart" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="GAMMA GT END  :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="15" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="15" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtGammaGtEnd" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                <Label Content="PSA START  :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="16" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="16" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtpsaStart" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="PSA END  :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="17" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="17" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtpsaEnd" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                <Label Content="TSH START :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="18" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="18" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtthyroidprofileStart" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="TSH END  :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="19" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="19" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtthyroidprofileEnd" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+
+                                <Label Content="SERUM SODIUM START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="20" VerticalAlignment="Top" />
+                                <TextBox Name="txtSerumSodiumStart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="20" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="SERUM SODIUM END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="21" VerticalAlignment="Top" />
+                                <TextBox Name="txtSerumSodiumEnd" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="21" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                <Label Content="SERUM CHLORIDE START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="22" VerticalAlignment="Top" />
+                                <TextBox Name="txtSerumChlorideStart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="22" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="SERUM CHLORIDE END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="23" VerticalAlignment="Top" />
+                                <TextBox Name="txtSerumChlorideEnd" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="23" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                <Label Content="SERUM POTASSIUM START :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="20" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="20" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtSerumPotassiumStart" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="SERUM POTASSIUM END :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="21" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="21" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtSerumPotassiumEnd" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                <Label Content="SERUM CALCIUM START :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="22" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="22" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtSerumCalciumStart" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="SERUM CALCIUM END :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="23" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
+                                <TextBox Grid.Column="3" Grid.Row="23" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtSerumCalciumEnd" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                            </Grid>
+                    </GroupBox>
+                    <StackPanel Margin="6,0,0,5" Visibility="Visible" Height="242" x:Name="Stkpnlbtncntrl" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="95" Grid.Column="2" Grid.Row="1">
+                        <Button Margin="10" Width="75" Height="75" Content="Save" Name="btnsave" Click="btnsave_Click" />
+                        <Button Margin="10" Width="75" Height="75" Content="Clear" Name="btnClear" Click="btnClear_Click" />
+                    </StackPanel>
+                    <Label Content="0" FontSize="14" Name="lblrangeid" Height="28" Margin="581,6,0,0" VerticalAlignment="Top" Grid.Column="1" Visibility="Collapsed"/>
+                </Grid>
+            </Grid>
+            </Viewbox>
+        </Border>
+    </Border>
+</UserControl>
