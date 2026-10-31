@@ -406,9 +406,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptLabRep1_Sodexo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_2.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport2_SH_Plain_2.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptXRay_SH_Logo_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptPFT_SH_Logo_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptAud_SH_Logo_1.rdlc" />
@@ -452,16 +449,6 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport4withlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport5withlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport6withlogo.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport1_GreenKo.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_1.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptUrine_Ingeteam.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Ingeteam_Above30.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Ingeteam_Above30.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptGenDet_Ingeteam_F.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_PowerMech_Cook.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_Zigma.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_Logo_PowerMech.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_PowerMech.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetail_Logo_PowerMech.rdlc" />
@@ -496,10 +483,6 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogoV.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptDrugScreening.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetailwithlogoHCL.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport1V.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport2V.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptPFTwithlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptAudiogramwithlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2withlogo.rdlc">

@@ -998,7 +998,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1V.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogoV.rdlc";
 
                     }
 
@@ -1006,7 +1006,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1V.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogoV.rdlc";
 
                     }
 
@@ -1014,7 +1014,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1V.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogoV.rdlc";
 
                     }
 
@@ -1046,7 +1046,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1V.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogoV.rdlc";
 
                     }
 
@@ -1062,7 +1062,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_GreenKo.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogo_GreenKo.rdlc";
 
                     }
 
@@ -1078,7 +1078,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1V.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogoV.rdlc";
 
                     }
 
@@ -1109,6 +1109,14 @@ namespace MedicalRecord.Presentation.UserControls
                     //}
 
 
+
+                    try
+                    {
+                        ReportParameter[] pHeader = new ReportParameter[1];
+                        pHeader[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        reportViewer.LocalReport.SetParameters(pHeader);
+                    }
+                    catch { }
 
                     reportViewer.RefreshReport();
 
@@ -1196,7 +1204,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2V.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2withlogoV.rdlc";
 
                     }
 
@@ -1240,7 +1248,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_SH_Plain_2.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_SH_Logo_2.rdlc";
 
                     }
 
@@ -1280,7 +1288,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                    if (company.ToUpper().Contains("INGETEAM") || isZigma)
+                    if (company.ToUpper().Contains("INGETEAM") || isZigma || company.StartsWith("V") || company.StartsWith("-"))
 
                     {
 

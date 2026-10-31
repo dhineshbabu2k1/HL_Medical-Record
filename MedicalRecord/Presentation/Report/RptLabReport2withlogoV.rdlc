@@ -5742,7 +5742,7 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
+      <Visibility><Hidden>=Parameters!HeaderHidden.Value</Hidden></Visibility></Tablix>
       <Image Name="Image5">
         <Source>Embedded</Source>
         <Value>pi3</Value>
@@ -5757,7 +5757,7 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Image>
+      <Visibility><Hidden>=Parameters!HeaderHidden.Value</Hidden></Visibility></Image>
       <Image Name="Image6">
         <Source>Embedded</Source>
         <Value>HLCert</Value>
@@ -5824,7 +5824,7 @@
     <Height>9.20081in</Height>
     <Style />
   </Body>
-  <ReportParameters>
+  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter>
     <ReportParameter Name="BloodSugar">
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>

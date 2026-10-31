@@ -187,7 +187,7 @@
       </rd:DataSetInfo>
     </DataSet>
   </DataSets>
-  <Body>
+  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters><Body>
     <ReportItems>
       <Image Name="Image5">
         <Source>Embedded</Source>
@@ -201,7 +201,7 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Image>
+      <Visibility><Hidden>=Parameters!HeaderHidden.Value</Hidden></Visibility></Image>
       <Tablix Name="Tablix2">
         <TablixBody>
           <TablixColumns>
@@ -4764,7 +4764,7 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
+      <Visibility><Hidden>=Parameters!HeaderHidden.Value</Hidden></Visibility></Tablix>
       <Image Name="Image6">
         <Source>Embedded</Source>
         <Value>Selva</Value>
