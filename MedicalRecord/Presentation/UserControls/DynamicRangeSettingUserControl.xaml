@@ -61,7 +61,9 @@
                                   
                                 <RowDefinition />
                                     <RowDefinition />
-                                </Grid.RowDefinitions>
+                                                                    <RowDefinition />
+                                    <RowDefinition />
+</Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="200*" />
                                 <ColumnDefinition Width="100*" />
@@ -107,7 +109,7 @@
                         </Grid>
                     </GroupBox>
 
-                    <GroupBox Header="Lipid" Width="650" Margin="5,12,125,0" Grid.Column="1" FontFamily="Segoe UI" FontSize="14" Grid.Row="1" Height="900" VerticalAlignment="Top">
+                    <GroupBox Header="Lipid" Width="650" Margin="5,12,125,0" Grid.Column="1" FontFamily="Segoe UI" FontSize="14" Grid.Row="1" Height="960" VerticalAlignment="Top">
                         <Grid>
                             <Grid.RowDefinitions>
                                     <RowDefinition />
@@ -249,6 +251,11 @@
                                 <TextBox Grid.Column="3" Grid.Row="22" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtSerumCalciumStart" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
                                 <Label Content="SERUM CALCIUM END :" FontSize="14" Grid.ColumnSpan="2" Grid.Row="23" Height="28" Margin="105,3,1,0" VerticalAlignment="Top" Grid.Column="1" />
                                 <TextBox Grid.Column="3" Grid.Row="23" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="11" Margin="4,3,0,0" Name="txtSerumCalciumEnd" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+
+                                <Label Content="BUN START :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="24" VerticalAlignment="Top" />
+                                <TextBox Name="txtBUNStart" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="24" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
+                                <Label Content="BUN END :" FontSize="14" Height="28" Margin="0,6,0,0" Grid.Row="25" VerticalAlignment="Top" />
+                                <TextBox Name="txtBUNEnd" Grid.Column="1" Height="28" KeyboardNavigation.TabIndex="9" Grid.Row="25" HorizontalAlignment="Left" Margin="2,6,0,0" VerticalAlignment="Top" Width="75" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" />
                             </Grid>
                     </GroupBox>
                     <StackPanel Margin="6,0,0,5" Visibility="Visible" Height="242" x:Name="Stkpnlbtncntrl" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="95" Grid.Column="2" Grid.Row="1">

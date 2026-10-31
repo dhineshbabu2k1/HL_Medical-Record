@@ -215,8 +215,13 @@ namespace MedicalRecord.Presentation.UserControls
                     Utilities.Message("Please check the Serum Calcium End value");
                     return;
                 }
+                if (decimal.Parse(txtBUNStart.Text) > decimal.Parse(txtBUNEnd.Text))
+                {
+                    Utilities.Message("Please check the BUN End value");
+                    return;
+                }
 
-                ObjRangeSettingsBO.UpdateBA(lblrangeid.Content.ToString(), txthbmalebelow28start.Text, txthbmalebelow28end.Text, txthbmaleabv28start.Text, txthbmaleabv28end.Text, txthbfemalestart.Text, txthbfemaleend.Text, txtwbcstart.Text, txtwbcend.Text, txtneutrostart.Text, txtneutroend.Text, txteosinostart.Text, txtesoinoend.Text, txtmonocytestart.Text, txtmonocyteend.Text, txtmchcstart.Text, txtmchcend.Text, txtesrstart.Text, txtesrend.Text, txtbloodsugarrandomstart.Text, txtbloodsugarrandomend.Text, txtserumstart.Text, txtserumend.Text, txtureastart.Text, txtureaend.Text, txttotcholstart.Text, txttotcholend.Text, txttglstart.Text, txttglend.Text, txthdlstart.Text, txthdlend.Text, txtsbilirubinstart.Text, txtsbilirubinend.Text, txtsgotstart.Text, txtsgotend.Text, txtsgptstart.Text, txtsgptend.Text, txtsapstart.Text, txtsapend.Text, txttotprostart.Text, txttotproend.Text, txtalbuminstart.Text, txtalbuminend.Text, txtglobuminstart.Text, txtglobuminend.Text, txtagratiostart.Text, txtagratioend.Text,txtLDHStart.Text,txtLDHEnd.Text,txtGammaGtStart.Text,txtGammaGtEnd.Text,txtPlateStart.Text,txtPlateEnd.Text,txtthyroidprofileStart.Text,txtthyroidprofileEnd.Text,txturicacidStart.Text,txturicacidEnd.Text,txtpsaStart.Text,txtpsaEnd.Text, txtSerumSodiumStart.Text, txtSerumSodiumEnd.Text, txtSerumPotassiumStart.Text, txtSerumPotassiumEnd.Text, txtSerumChlorideStart.Text, txtSerumChlorideEnd.Text, txtSerumCalciumStart.Text, txtSerumCalciumEnd.Text);
+                ObjRangeSettingsBO.UpdateBA(lblrangeid.Content.ToString(), txthbmalebelow28start.Text, txthbmalebelow28end.Text, txthbmaleabv28start.Text, txthbmaleabv28end.Text, txthbfemalestart.Text, txthbfemaleend.Text, txtwbcstart.Text, txtwbcend.Text, txtneutrostart.Text, txtneutroend.Text, txteosinostart.Text, txtesoinoend.Text, txtmonocytestart.Text, txtmonocyteend.Text, txtmchcstart.Text, txtmchcend.Text, txtesrstart.Text, txtesrend.Text, txtbloodsugarrandomstart.Text, txtbloodsugarrandomend.Text, txtserumstart.Text, txtserumend.Text, txtureastart.Text, txtureaend.Text, txttotcholstart.Text, txttotcholend.Text, txttglstart.Text, txttglend.Text, txthdlstart.Text, txthdlend.Text, txtsbilirubinstart.Text, txtsbilirubinend.Text, txtsgotstart.Text, txtsgotend.Text, txtsgptstart.Text, txtsgptend.Text, txtsapstart.Text, txtsapend.Text, txttotprostart.Text, txttotproend.Text, txtalbuminstart.Text, txtalbuminend.Text, txtglobuminstart.Text, txtglobuminend.Text, txtagratiostart.Text, txtagratioend.Text,txtLDHStart.Text,txtLDHEnd.Text,txtGammaGtStart.Text,txtGammaGtEnd.Text,txtPlateStart.Text,txtPlateEnd.Text,txtthyroidprofileStart.Text,txtthyroidprofileEnd.Text,txturicacidStart.Text,txturicacidEnd.Text,txtpsaStart.Text,txtpsaEnd.Text, txtSerumSodiumStart.Text, txtSerumSodiumEnd.Text, txtSerumPotassiumStart.Text, txtSerumPotassiumEnd.Text, txtSerumChlorideStart.Text, txtSerumChlorideEnd.Text, txtSerumCalciumStart.Text, txtSerumCalciumEnd.Text, txtBUNStart.Text, txtBUNEnd.Text);
                // Bind();
                 Objuti.Bind();
                 Utilities.Message("Saved Successfully");
@@ -320,6 +325,12 @@ namespace MedicalRecord.Presentation.UserControls
                         txtSerumCalciumStart.Text = dt.Rows[0]["SerumCalciumStart"].ToString();
                         txtSerumCalciumEnd.Text = dt.Rows[0]["SerumCalciumEnd"].ToString();
                     }
+
+                    if (dt.Columns.Contains("BUNStart") && dt.Rows[0]["BUNStart"] != DBNull.Value)
+                    {
+                        txtBUNStart.Text = dt.Rows[0]["BUNStart"].ToString();
+                        txtBUNEnd.Text = dt.Rows[0]["BUNEnd"].ToString();
+                    }
                 }               
             }
             catch (Exception ex)
@@ -400,6 +411,8 @@ namespace MedicalRecord.Presentation.UserControls
                 txtSerumChlorideEnd.Text = "0";
                 txtSerumCalciumStart.Text = "0";
                 txtSerumCalciumEnd.Text = "0";
+                txtBUNStart.Text = "0";
+                txtBUNEnd.Text = "0";
             }
             catch (Exception ex)
             {

@@ -106,6 +106,8 @@ namespace MedicalRecord
         public static double SerumChlorideEnd = 107.0;
         public static double SerumCalciumStart = 8.8;
         public static double SerumCalciumEnd = 10.6;
+        public static double GBUNStart = 8.10;
+        public static double GBUNEnd = 19.87;
         
 
 
@@ -281,6 +283,12 @@ namespace MedicalRecord
                         SerumChlorideEnd = double.Parse(dt.Rows[0]["SerumChlorideEnd"].ToString());
                         SerumCalciumStart = double.Parse(dt.Rows[0]["SerumCalciumStart"].ToString());
                         SerumCalciumEnd = double.Parse(dt.Rows[0]["SerumCalciumEnd"].ToString());
+                    }
+
+                    if (dt.Columns.Contains("BUNStart") && dt.Rows[0]["BUNStart"] != DBNull.Value)
+                    {
+                        GBUNStart = double.Parse(dt.Rows[0]["BUNStart"].ToString());
+                        GBUNEnd = double.Parse(dt.Rows[0]["BUNEnd"].ToString());
                     }
 
                 }              

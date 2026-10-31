@@ -453,6 +453,10 @@ namespace MedicalRecord.Presentation.UserControls
                     txtbloodsugarrandom.Text = dt.Rows[0]["BLOOD_SUGAR_RANDOM"].ToString();
                     txtserumcreatinine.Text = dt.Rows[0]["SerumCreatinine"].ToString();
                     txturea.Text = dt.Rows[0]["Urea"].ToString();
+                    if (dt.Columns.Contains("BUN") && dt.Rows[0]["BUN"] != DBNull.Value)
+                    {
+                        txtbun.Text = dt.Rows[0]["BUN"].ToString();
+                    }
                     txtbloodsugarfasting.Text = dt.Rows[0]["BLOOD_SUGAR_FASTING"].ToString();
                     txttotcholestrol.Text = dt.Rows[0]["TOTAL_CHOLESTROL"].ToString();
                     txthdlcholestrol.Text = dt.Rows[0]["HDL_CHOLESTROL"].ToString();
@@ -883,6 +887,10 @@ namespace MedicalRecord.Presentation.UserControls
                     txtbloodsugarrandom.Text = dt.Rows[0]["BLOOD_SUGAR_RANDOM"].ToString();
                     txtserumcreatinine.Text = dt.Rows[0]["SerumCreatinine"].ToString();
                     txturea.Text = dt.Rows[0]["Urea"].ToString();
+                    if (dt.Columns.Contains("BUN") && dt.Rows[0]["BUN"] != DBNull.Value)
+                    {
+                        txtbun.Text = dt.Rows[0]["BUN"].ToString();
+                    }
                     txtbloodsugarfasting.Text = dt.Rows[0]["BLOOD_SUGAR_FASTING"].ToString();
                     txttotcholestrol.Text = dt.Rows[0]["TOTAL_CHOLESTROL"].ToString();
                     txthdlcholestrol.Text = dt.Rows[0]["HDL_CHOLESTROL"].ToString();
@@ -1431,7 +1439,8 @@ namespace MedicalRecord.Presentation.UserControls
                 /*Lipid*/
                 txtbloodsugarrandom.Text = "";
                 txtserumcreatinine.Text = "";
-                txturea.Text = "";
+                txturea.Text = "";
+                txtbun.Text = "";
                 txtbloodsugarfasting.Text = "";
                 txttotcholestrol.Text = "";
                 txthdlcholestrol.Text = "";
@@ -1807,7 +1816,11 @@ namespace MedicalRecord.Presentation.UserControls
                 txtserumcreatinine.Text = Math.Round((Utilities.Gserumstart + rand.NextDouble()*(Utilities.Gserumend-Utilities.Gserumstart)),1).ToString();
 
                 rand = new Random();
-                txturea.Text = rand.Next(Utilities.GUREAstart, Utilities.GUREAend).ToString();
+                txturea.Text = rand.Next(Utilities.GUREAstart, Utilities.GUREAend + 1).ToString();
+
+                rand = new Random();
+                double bunVal = Utilities.GBUNStart + rand.NextDouble() * (Utilities.GBUNEnd - Utilities.GBUNStart);
+                txtbun.Text = Math.Round(bunVal, 2).ToString("0.00");
 
                 rand = new Random();
                 txttotcholestrol.Text = rand.Next(Utilities.Gtotalcholestrolstart, Utilities.Gtotalcholestrolend).ToString();
@@ -1923,7 +1936,8 @@ namespace MedicalRecord.Presentation.UserControls
             {
                 txtbloodsugarrandom.Text = "";
                 txtserumcreatinine.Text = "";
-                txturea.Text = "";
+                txturea.Text = "";
+                txtbun.Text = "";
                 txtbloodsugarfasting.Text = "";
                 txttotcholestrol.Text = "";
                 txthdlcholestrol.Text = "";
@@ -2013,7 +2027,8 @@ namespace MedicalRecord.Presentation.UserControls
             {
                 txtbloodsugarrandom.Text = "";
                 txtserumcreatinine.Text = "";
-                txturea.Text = "";
+                txturea.Text = "";
+                txtbun.Text = "";
                 txtbloodsugarfasting.Text = "";
                 txttotcholestrol.Text = "";
                 txthdlcholestrol.Text = "";
@@ -2839,7 +2854,7 @@ namespace MedicalRecord.Presentation.UserControls
                        GetLoadedVal("BacUrine_YeastCells"), GetLoadedVal("BacUrine_Culture"), GetLoadedVal("BacUrine_CultureSensitivity"),
                        cmbStoolColour.Text, cmbStoolFormConsistency.Text, cmbStoolVisibleBlood.Text, cmbStoolOccultBlood.Text, cmbStoolReaction.Text, cmbStoolReducingSubstances.Text,
                        GetLoadedVal("BacDysentery_Specimen"), GetLoadedVal("BacDysentery_Consistency"), GetLoadedVal("BacDysentery_Mucus"), GetLoadedVal("BacDysentery_Culture"), GetLoadedVal("BacDysentery_GramStain"), GetLoadedVal("BacDysentery_BiochemicalId"), GetLoadedVal("BacDysentery_AntibioticSusceptibility"), GetLoadedVal("BacDysentery_FinalReport"),
-                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text);
+                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text, txtbun.Text);
 
 
                     if (result == true)
@@ -2875,7 +2890,7 @@ namespace MedicalRecord.Presentation.UserControls
                        GetLoadedVal("BacUrine_YeastCells"), GetLoadedVal("BacUrine_Culture"), GetLoadedVal("BacUrine_CultureSensitivity"),
                        cmbStoolColour.Text, cmbStoolFormConsistency.Text, cmbStoolVisibleBlood.Text, cmbStoolOccultBlood.Text, cmbStoolReaction.Text, cmbStoolReducingSubstances.Text,
                        GetLoadedVal("BacDysentery_Specimen"), GetLoadedVal("BacDysentery_Consistency"), GetLoadedVal("BacDysentery_Mucus"), GetLoadedVal("BacDysentery_Culture"), GetLoadedVal("BacDysentery_GramStain"), GetLoadedVal("BacDysentery_BiochemicalId"), GetLoadedVal("BacDysentery_AntibioticSusceptibility"), GetLoadedVal("BacDysentery_FinalReport"),
-                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text);
+                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text, txtbun.Text);
                     if (result == true)
                     {
                         clear();
