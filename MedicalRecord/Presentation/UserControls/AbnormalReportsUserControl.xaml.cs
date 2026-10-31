@@ -1176,15 +1176,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = (age <= 30)
-
-
-
-                            ? "MedicalRecord.Presentation.Report.RptLabReport2_Ingeteam_Below30.rdlc"
-
-
-
-                            : "MedicalRecord.Presentation.Report.RptLabReport2_Ingeteam_Above30.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_Ingeteam_Above30.rdlc";
 
                     }
 

@@ -456,7 +456,6 @@
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrine_Ingeteam.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Ingeteam_Above30.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Ingeteam_Below30.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Ingeteam_Above30.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGenDet_Ingeteam_F.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_PowerMech_Cook.rdlc" />
