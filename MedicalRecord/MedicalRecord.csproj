@@ -420,7 +420,6 @@
     <EmbeddedResource Include="Presentation\Report\RptLabRep1_Mobis.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabRep1_Logo_4.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptSysRep_6.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptFitness_withoutlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptFitness_Logo_Stand-Health.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabRep1logo_HCL_Sod_Nar.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDet_HCL_Sodexo.rdlc" />
@@ -430,7 +429,6 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_BMW.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Report\RptXRay_Tir.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Tir.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabRep1_Tir.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDet_Tir.rdlc" />
@@ -459,13 +457,6 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport4withlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport5withlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport6withlogo.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport3.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport4.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport5.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport6.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport2_PowerMech2.rdlc">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_GreenKo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrine_Ingeteam.rdlc" />
@@ -512,7 +503,6 @@
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogoV.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptChemicalAllergy.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptDrugScreening.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetailHCL.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetailwithlogoHCL.rdlc" />
@@ -527,7 +517,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetailwithlogo.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptAudiogram.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetail.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptIdCard.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptIDcardWithImage.rdlc" />
@@ -535,7 +524,6 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport2.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Report\RptPFT.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptRearIDCARD.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptSystemicReport_2.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool.rdlc" />

@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+<?xml version='1.0' encoding='utf-8'?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:ns1="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DSPFT">
       <ConnectionProperties>
         <DataProvider>System.Data.DataSet</DataProvider>
         <ConnectString>/* Local Connection */</ConnectString>
       </ConnectionProperties>
-      <rd:DataSourceID>207b24c4-b5d6-471f-ad6b-85d91934a693</rd:DataSourceID>
+      <ns1:DataSourceID>207b24c4-b5d6-471f-ad6b-85d91934a693</ns1:DataSourceID>
     </DataSource>
   </DataSources>
   <DataSets>
@@ -14,85 +14,85 @@
       <Fields>
         <Field Name="Emp_Id">
           <DataField>Emp_Id</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Ref_No">
           <DataField>Ref_No</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="CompanyName">
           <DataField>CompanyName</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="CompanyCode">
           <DataField>CompanyCode</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Age">
           <DataField>Age</DataField>
-          <rd:TypeName>System.Int32</rd:TypeName>
+          <ns1:TypeName>System.Int32</ns1:TypeName>
         </Field>
         <Field Name="Plant">
           <DataField>Plant</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Department">
           <DataField>Department</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Grade">
           <DataField>Grade</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="LastName">
           <DataField>LastName</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Sex">
           <DataField>Sex</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Photo">
           <DataField>Photo</DataField>
-          <rd:TypeName>System.Byte[]</rd:TypeName>
+          <ns1:TypeName>System.Byte[]</ns1:TypeName>
         </Field>
         <Field Name="experience">
           <DataField>experience</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Reportdate">
           <DataField>Reportdate</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="height">
           <DataField>height</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="Cigarettes">
           <DataField>Cigarettes</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="weight">
           <DataField>weight</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
         <Field Name="PFT">
           <DataField>PFT</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
+          <ns1:TypeName>System.String</ns1:TypeName>
         </Field>
       </Fields>
       <Query>
         <DataSourceName>DSPFT</DataSourceName>
         <CommandText>/* Local Query */</CommandText>
       </Query>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DSPFT</rd:DataSetName>
-        <rd:SchemaPath>D:\Dhinesh SSB\Gamesa\Gamesa_2021APR16\MedicalRecord\DSPFT.xsd</rd:SchemaPath>
-        <rd:TableName>DTPFT</rd:TableName>
-        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
-        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
-        <rd:TableAdapterName>DTPFTTableAdapter</rd:TableAdapterName>
-      </rd:DataSetInfo>
+      <ns1:DataSetInfo>
+        <ns1:DataSetName>DSPFT</ns1:DataSetName>
+        <ns1:SchemaPath>D:\Dhinesh SSB\Gamesa\Gamesa_2021APR16\MedicalRecord\DSPFT.xsd</ns1:SchemaPath>
+        <ns1:TableName>DTPFT</ns1:TableName>
+        <ns1:TableAdapterFillMethod>Fill</ns1:TableAdapterFillMethod>
+        <ns1:TableAdapterGetDataMethod>GetData</ns1:TableAdapterGetDataMethod>
+        <ns1:TableAdapterName>DTPFTTableAdapter</ns1:TableAdapterName>
+      </ns1:DataSetInfo>
     </DataSet>
   </DataSets>
   <Body>
@@ -178,7 +178,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox7</rd:DefaultName>
+                      <ns1:DefaultName>Textbox7</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -208,7 +208,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>VDRL</rd:DefaultName>
+                      <ns1:DefaultName>VDRL</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -240,7 +240,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>LastName</rd:DefaultName>
+                      <ns1:DefaultName>LastName</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -272,7 +272,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox12</rd:DefaultName>
+                      <ns1:DefaultName>Textbox12</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -302,7 +302,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox28</rd:DefaultName>
+                      <ns1:DefaultName>Textbox28</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -336,7 +336,7 @@
                           </Style>
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Age</rd:DefaultName>
+                      <ns1:DefaultName>Age</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -368,7 +368,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox15</rd:DefaultName>
+                      <ns1:DefaultName>Textbox15</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -398,7 +398,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox31</rd:DefaultName>
+                      <ns1:DefaultName>Textbox31</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -430,7 +430,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Sex</rd:DefaultName>
+                      <ns1:DefaultName>Sex</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -467,7 +467,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox76</rd:DefaultName>
+                      <ns1:DefaultName>Textbox76</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -497,7 +497,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox77</rd:DefaultName>
+                      <ns1:DefaultName>Textbox77</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -531,7 +531,7 @@
                           </Style>
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox78</rd:DefaultName>
+                      <ns1:DefaultName>Textbox78</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -563,7 +563,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox123</rd:DefaultName>
+                      <ns1:DefaultName>Textbox123</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -593,7 +593,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox124</rd:DefaultName>
+                      <ns1:DefaultName>Textbox124</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -625,7 +625,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>height</rd:DefaultName>
+                      <ns1:DefaultName>height</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -658,7 +658,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox112</rd:DefaultName>
+                      <ns1:DefaultName>Textbox112</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -691,7 +691,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox116</rd:DefaultName>
+                      <ns1:DefaultName>Textbox116</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -724,7 +724,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Cigarettes</rd:DefaultName>
+                      <ns1:DefaultName>Cigarettes</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -761,7 +761,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox39</rd:DefaultName>
+                      <ns1:DefaultName>Textbox39</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -791,7 +791,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox40</rd:DefaultName>
+                      <ns1:DefaultName>Textbox40</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -823,7 +823,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>CompanyName</rd:DefaultName>
+                      <ns1:DefaultName>CompanyName</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -855,7 +855,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox166</rd:DefaultName>
+                      <ns1:DefaultName>Textbox166</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -885,7 +885,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox167</rd:DefaultName>
+                      <ns1:DefaultName>Textbox167</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -917,7 +917,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>weight</rd:DefaultName>
+                      <ns1:DefaultName>weight</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -950,7 +950,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox113</rd:DefaultName>
+                      <ns1:DefaultName>Textbox113</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -983,7 +983,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox117</rd:DefaultName>
+                      <ns1:DefaultName>Textbox117</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1016,7 +1016,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox121</rd:DefaultName>
+                      <ns1:DefaultName>Textbox121</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1053,7 +1053,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox10</rd:DefaultName>
+                      <ns1:DefaultName>Textbox10</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1083,7 +1083,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox30</rd:DefaultName>
+                      <ns1:DefaultName>Textbox30</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1115,7 +1115,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Reportdate</rd:DefaultName>
+                      <ns1:DefaultName>Reportdate</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1147,7 +1147,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox20</rd:DefaultName>
+                      <ns1:DefaultName>Textbox20</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1177,7 +1177,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox32</rd:DefaultName>
+                      <ns1:DefaultName>Textbox32</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1209,7 +1209,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Emp_Id</rd:DefaultName>
+                      <ns1:DefaultName>Emp_Id</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1242,7 +1242,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox114</rd:DefaultName>
+                      <ns1:DefaultName>Textbox114</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1275,7 +1275,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox118</rd:DefaultName>
+                      <ns1:DefaultName>Textbox118</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1308,7 +1308,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox122</rd:DefaultName>
+                      <ns1:DefaultName>Textbox122</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1426,7 +1426,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>Textbox36</rd:DefaultName>
+                      <ns1:DefaultName>Textbox36</ns1:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -1478,7 +1478,7 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
+      <Visibility><Hidden>=Parameters!HeaderHidden.Value</Hidden></Visibility></Tablix>
       <Image Name="Image7">
         <Source>Embedded</Source>
         <Value>Spirometrytestinginchild300x2061</Value>
@@ -1514,7 +1514,7 @@
             </Style>
           </Paragraph>
         </Paragraphs>
-        <rd:DefaultName>Textbox38</rd:DefaultName>
+        <ns1:DefaultName>Textbox38</ns1:DefaultName>
         <Top>1.57097in</Top>
         <Left>1.69059in</Left>
         <Height>0.33333in</Height>
@@ -1547,7 +1547,7 @@
             <Style />
           </Paragraph>
         </Paragraphs>
-        <rd:DefaultName>Textbox2</rd:DefaultName>
+        <ns1:DefaultName>Textbox2</ns1:DefaultName>
         <Top>9.42639in</Top>
         <Left>0.93483in</Left>
         <Height>0.25in</Height>
@@ -1595,7 +1595,7 @@
             <Style />
           </Paragraph>
         </Paragraphs>
-        <rd:DefaultName>Textbox16</rd:DefaultName>
+        <ns1:DefaultName>Textbox16</ns1:DefaultName>
         <Top>10.16696in</Top>
         <Left>5.29354in</Left>
         <Height>0.25in</Height>
@@ -1635,7 +1635,7 @@
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
-  </ReportParameters>
+  <ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters>
   <Width>7.30368in</Width>
   <Page>
     <ColumnSpacing>0.05118in</ColumnSpacing>
@@ -2218,6 +2218,6 @@ g3+/jGbargViGSWRbrJm9vkmqn9QhviYDF+RDmEo+xgAwe4fgwAIfkA8YzQkdNAiSaDRoimiUpUSJIFT
 x96r/Sn/AIN/v4xj71X+lP8Awb/fxjKi4VUT+Xy+mJXDMo/Apf8AmRVymmoQ31AP/wATEES+5fiYPcfYwD7CDGf/2Q==</ImageData>
     </EmbeddedImage>
   </EmbeddedImages>
-  <rd:ReportID>18e2df6f-0a65-4b5f-b38e-9f29dd3e9c72</rd:ReportID>
-  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <ns1:ReportID>18e2df6f-0a65-4b5f-b38e-9f29dd3e9c72</ns1:ReportID>
+  <ns1:ReportUnitType>Inch</ns1:ReportUnitType>
 </Report>
