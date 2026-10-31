@@ -8,7 +8,7 @@ class Program
         try
         {
             LocalReport report = new LocalReport();
-            report.ReportPath = @"E:\I_DRIVE\Dhinesh_SSB\Heart Line\Gamesa\Medical_Record\MedicalRecord\Presentation\Report\RptGenDet_HL_Zam.rdlc";
+            report.ReportPath = @"E:\I_DRIVE\Dhinesh_SSB\Heart Line\Gamesa\Medical_Record\MedicalRecord\Presentation\Report\RptGenDet_HL_Logo_Zam.rdlc";
             
             ReportParameter[] paramZam = new ReportParameter[2];
             paramZam[0] = new ReportParameter("HideZamilItems", "true");

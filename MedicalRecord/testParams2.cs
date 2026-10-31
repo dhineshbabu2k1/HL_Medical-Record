@@ -17,7 +17,7 @@ class Program
             report.SetParameters(param);
             
             // Change report
-            report.ReportPath = @"E:\I_DRIVE\Dhinesh_SSB\Heart Line\Gamesa\Medical_Record\MedicalRecord\Presentation\Report\RptGenDet_HL_Zam.rdlc";
+            report.ReportPath = @"E:\I_DRIVE\Dhinesh_SSB\Heart Line\Gamesa\Medical_Record\MedicalRecord\Presentation\Report\RptGenDet_HL_Logo_Zam.rdlc";
             
             // Force reload?
             var p = report.GetParameters();

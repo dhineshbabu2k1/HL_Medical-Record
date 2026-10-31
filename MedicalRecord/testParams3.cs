@@ -21,7 +21,7 @@ class Program
             report.SetParameters(param);
             
             // Change report
-            report.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDet_HL_Zam.rdlc";
+            report.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDet_HL_Logo_Zam.rdlc";
             
             ReportParameter[] paramZam = new ReportParameter[2];
             paramZam[0] = new ReportParameter("HideZamilItems", "true");

@@ -400,16 +400,12 @@
     </Compile>
     <EmbeddedResource Include="Presentation\Report\RptSystemicReport_4.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGenDet_HL_Logo_Zam.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptGenDet_HL_Zam.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabRep1_SH_Logo_2.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptUrineStool_PWD_SH_Logo_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_SH_PWDLogo_2.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptLabRep1_Sodexo.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptUrineStool_BRC_SH_Logo_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_2.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Plain_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_SH_Plain_2.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
@@ -444,7 +440,6 @@
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo_SowDiag.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptSysRep_WOutSeal.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGenDet_Logo_SowDiag.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_SH_Logo_2.rdlc">
       <SubType>Designer</SubType>
@@ -460,7 +455,6 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_GreenKo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_SH_Logo_1.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrine_Ingeteam.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Ingeteam_Below30.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Ingeteam_Above30.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Ingeteam_Below30.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Ingeteam_Above30.rdlc" />
@@ -469,14 +463,12 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_Zigma.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Report\RptSystemicReport_PowerMech.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_Logo_PowerMech.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_PowerMech.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetail_Logo_PowerMech.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_PowerMech.rdlc">
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Report\RptUrineStool3.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptFitness_withlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2withlogo_Senvion.rdlc">
       <SubType>Designer</SubType>
@@ -504,7 +496,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogoV.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptDrugScreening.rdlc" />
-    <EmbeddedResource Include="Presentation\Report\RptGeneralDetailHCL.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGeneralDetailwithlogoHCL.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1V.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2V.rdlc">
