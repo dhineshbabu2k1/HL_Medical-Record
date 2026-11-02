@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 using System.Windows;
 
@@ -101,6 +102,10 @@ namespace MedicalRecord.Presentation.UserControls
             cmbDrive.Text = "D:";
 
             bindcomboplant();
+
+            if (cmbHeaderOption != null) cmbHeaderOption.SelectedIndex = 0;
+            if (cmbPdfType != null) cmbPdfType.SelectedIndex = 0;
+            if (cmbFolderLayout != null) cmbFolderLayout.SelectedIndex = 0;
 
 
 
@@ -268,6 +273,189 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
+        private void cmbHeaderOption_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ChkHeader != null && cmbHeaderOption != null)
+            {
+                ChkHeader.IsChecked = (cmbHeaderOption.SelectedIndex == 0);
+            }
+        }
+
+        private void cmbPdfType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (lblFolderLayout != null && cmbFolderLayout != null && cmbPdfType != null)
+            {
+                bool isMerged = (cmbPdfType.SelectedIndex == 0);
+                lblFolderLayout.Visibility = isMerged ? Visibility.Visible : Visibility.Collapsed;
+                cmbFolderLayout.Visibility = isMerged ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+        private void ExportEmployeeReports(DataRow drr, string basePlantPath)
+        {
+            try
+            {
+                refno = drr["Ref_No"].ToString();
+                empid = drr["emp_ID"].ToString();
+                string rawLastName = drr["LastName"] != null ? drr["LastName"].ToString() : "";
+                string safeLastName = string.Join("_", rawLastName.Split(System.IO.Path.GetInvalidFileNameChars()));
+                string empBaseName = refno.Trim() + "_" + safeLastName.Trim() + "_" + empid.Trim();
+
+                bool anySelected = (ChkGen1.IsChecked == true || ChkGen2.IsChecked == true ||
+                                    ChkL1.IsChecked == true || ChkL2.IsChecked == true ||
+                                    ChkL3.IsChecked == true || ChkL4.IsChecked == true ||
+                                    ChkL5.IsChecked == true || ChkL6.IsChecked == true ||
+                                    ChkUri.IsChecked == true || ChkAud.IsChecked == true ||
+                                    ChkPFT.IsChecked == true || ChkXRay.IsChecked == true ||
+                                    ChkFit.IsChecked == true);
+
+                bool isMerged = (cmbPdfType != null && cmbPdfType.SelectedIndex == 0);
+                bool isSingleFolder = (cmbFolderLayout != null && cmbFolderLayout.SelectedIndex == 0);
+
+                string empSubfolder = System.IO.Path.Combine(basePlantPath, empBaseName);
+
+                if (isMerged)
+                {
+                    string tempDir = System.IO.Path.Combine(basePlantPath, "_temp_" + empBaseName);
+                    if (Directory.Exists(tempDir))
+                    {
+                        try { Directory.Delete(tempDir, true); } catch { }
+                    }
+                    Directory.CreateDirectory(tempDir);
+                    filepath = tempDir;
+
+                    if (anySelected)
+                    {
+                        if (ChkGen1.IsChecked == true) PrintReport(GeneralDetbind);
+                        if (ChkGen2.IsChecked == true) PrintReport(SystemicDetbind);
+                        if (ChkL1.IsChecked == true) PrintReport(Lab1Detbind);
+                        if (ChkL2.IsChecked == true) PrintReport(Lab2Detbind);
+                        if (ChkL3.IsChecked == true) PrintReport(Lab3Detbind);
+                        if (ChkL4.IsChecked == true) PrintReport(Lab4Detbind);
+                        if (ChkL5.IsChecked == true) PrintReport(Lab5Detbind);
+                        if (ChkL6.IsChecked == true) PrintReport(Lab6Detbind);
+                        if (ChkUri.IsChecked == true) PrintReport(UrineStoolbind);
+                        if (ChkAud.IsChecked == true) PrintReport(AudiogramDetbind);
+                        if (ChkPFT.IsChecked == true) PrintReport(PFTDetbind);
+                        if (ChkXRay.IsChecked == true) PrintReport(XRayRepbind);
+                        if (ChkFit.IsChecked == true) PrintReport(Fitnessbind);
+                    }
+                    else
+                    {
+                        PrintReport(GeneralDetbind);
+                        PrintReport(SystemicDetbind);
+                        PrintReport(Lab1Detbind);
+                        PrintReport(Lab2Detbind);
+                        PrintReport(UrineStoolbind);
+                        PrintReport(AudiogramDetbind);
+                        PrintReport(PFTDetbind);
+                        PrintReport(XRayRepbind);
+                        PrintReport(Fitnessbind);
+                    }
+
+                    List<string> filesToMerge = new List<string>();
+                    string[] priorityNames = new string[] {
+                        "General_1.pdf", empid + ".pdf",
+                        "General_2.pdf", "REPORT_SHEET_1.pdf", "Systemic.pdf",
+                        "Lab_1.pdf", "Lab_2.pdf", "REPORT_SHEET_2.pdf",
+                        "Lab_3.pdf", "Lab_4.pdf", "Lab_5.pdf", "Lab_6.pdf",
+                        "UrineStool.pdf",
+                        "AUDIO.pdf",
+                        "PFT.pdf",
+                        "X-Ray-Report.pdf",
+                        "Fitness.pdf"
+                    };
+
+                    foreach (string name in priorityNames)
+                    {
+                        string p = System.IO.Path.Combine(tempDir, name);
+                        if (File.Exists(p) && !filesToMerge.Contains(p))
+                        {
+                            filesToMerge.Add(p);
+                        }
+                    }
+
+                    if (Directory.Exists(tempDir))
+                    {
+                        foreach (string otherPdf in Directory.GetFiles(tempDir, "*.pdf"))
+                        {
+                            if (!filesToMerge.Contains(otherPdf))
+                            {
+                                filesToMerge.Add(otherPdf);
+                            }
+                        }
+                    }
+
+                    string finalPdfPath;
+                    if (isSingleFolder)
+                    {
+                        if (!Directory.Exists(basePlantPath))
+                            Directory.CreateDirectory(basePlantPath);
+                        finalPdfPath = System.IO.Path.Combine(basePlantPath, empBaseName + ".pdf");
+                    }
+                    else
+                    {
+                        if (!Directory.Exists(empSubfolder))
+                            Directory.CreateDirectory(empSubfolder);
+                        finalPdfPath = System.IO.Path.Combine(empSubfolder, empBaseName + ".pdf");
+                    }
+
+                    if (filesToMerge.Count > 0)
+                    {
+                        MedicalRecord.Bussiness_Logic.PdfMergeUtil.MergeFiles(filesToMerge, finalPdfPath);
+                    }
+
+                    try
+                    {
+                        if (Directory.Exists(tempDir))
+                            Directory.Delete(tempDir, true);
+                    }
+                    catch { }
+                }
+                else
+                {
+                    if (!Directory.Exists(empSubfolder))
+                    {
+                        Directory.CreateDirectory(empSubfolder);
+                    }
+                    filepath = empSubfolder;
+
+                    if (anySelected)
+                    {
+                        if (ChkGen1.IsChecked == true) PrintReport(GeneralDetbind);
+                        if (ChkGen2.IsChecked == true) PrintReport(SystemicDetbind);
+                        if (ChkL1.IsChecked == true) PrintReport(Lab1Detbind);
+                        if (ChkL2.IsChecked == true) PrintReport(Lab2Detbind);
+                        if (ChkL3.IsChecked == true) PrintReport(Lab3Detbind);
+                        if (ChkL4.IsChecked == true) PrintReport(Lab4Detbind);
+                        if (ChkL5.IsChecked == true) PrintReport(Lab5Detbind);
+                        if (ChkL6.IsChecked == true) PrintReport(Lab6Detbind);
+                        if (ChkUri.IsChecked == true) PrintReport(UrineStoolbind);
+                        if (ChkAud.IsChecked == true) PrintReport(AudiogramDetbind);
+                        if (ChkPFT.IsChecked == true) PrintReport(PFTDetbind);
+                        if (ChkXRay.IsChecked == true) PrintReport(XRayRepbind);
+                        if (ChkFit.IsChecked == true) PrintReport(Fitnessbind);
+                    }
+                    else
+                    {
+                        PrintReport(GeneralDetbind);
+                        PrintReport(SystemicDetbind);
+                        PrintReport(Lab1Detbind);
+                        PrintReport(Lab2Detbind);
+                        PrintReport(UrineStoolbind);
+                        PrintReport(AudiogramDetbind);
+                        PrintReport(PFTDetbind);
+                        PrintReport(XRayRepbind);
+                        PrintReport(Fitnessbind);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Utilities.WriteLog("ExportEmployeeReports error: " + ex.Message + "\r\n" + ex.StackTrace);
+            }
+        }
+
         private void btnExportpdreport_Click(object sender, RoutedEventArgs e)
 
         {
@@ -330,43 +518,8 @@ namespace MedicalRecord.Presentation.UserControls
 
                                 {
 
-                                    filepath = "";
-
-                                    filepath = cmbDrive.Text + "\\" + cmbcompname.Text + " " + _Calendar.DisplayDate.Month + " " + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + plantdr["plant"].ToString() + "\\" + drr["Ref_No"].ToString() + "_" + drr["LastName"].ToString() + "_" + drr["emp_ID"].ToString();
-
-
-
-                                    if (!Directory.Exists(filepath))
-
-                                    {
-
-                                        System.IO.Directory.CreateDirectory(filepath);
-
-                                        empid = drr["emp_ID"].ToString();
-
-                                        GeneralDetbind();
-
-                                        Thread.Sleep(1000);
-
-                                        Lab1Detbind();
-
-                                        Thread.Sleep(1000);
-
-                                        Lab2Detbind();
-
-                                        Thread.Sleep(1000);
-
-                                        SystemicDetbind();
-
-                                        Thread.Sleep(2000);
-
-                                        AudiogramDetbind();
-
-                                        Thread.Sleep(2000);
-
-                                        PFTDetbind();
-
-                                    }
+                                    string basePlantPath = cmbDrive.Text + "\\" + cmbcompname.Text + " " + _Calendar.DisplayDate.Month + " " + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + plantdr["plant"].ToString();
+                                    ExportEmployeeReports(drr, basePlantPath);
 
                                 }
 
@@ -388,7 +541,8 @@ namespace MedicalRecord.Presentation.UserControls
 
                     tbkstatus.Visibility = Visibility.Collapsed;
 
-                    Utilities.Message("PDF Exported Successfully");
+                    bool isMergedMsg = (cmbPdfType != null && cmbPdfType.SelectedIndex == 0);
+                    Utilities.Message(isMergedMsg ? "Merged PDF Exported Successfully" : "PDF Exported Successfully");
 
                 }
 
@@ -7785,93 +7939,8 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                             {
 
-                                filepath = "";
-
-                                filepath = cmbDrive.Text + "\\" + cmbcompname.Text + "_" + _Calendar.DisplayDate.Month + "_" + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + plantdr["plant"].ToString() + "\\" + drr["Ref_No"].ToString() + "_" + drr["LastName"].ToString() + "_" + drr["emp_ID"].ToString();
-
-
-
-                                if (!Directory.Exists(filepath))
-
-                                {
-
-                                    System.IO.Directory.CreateDirectory(filepath);
-
-                                    //tbkstatus.Text = filepath;
-
-                                    empid = drr["emp_ID"].ToString();
-
-                                    if (ChkGen1.IsChecked == true) PrintReport(GeneralDetbind);
-
-                                    if (ChkGen2.IsChecked == true) PrintReport(SystemicDetbind);
-
-                                    if (ChkL1.IsChecked == true) PrintReport(Lab1Detbind);
-
-                                    if (ChkL2.IsChecked == true) PrintReport(Lab2Detbind);
-
-                                    if (ChkL3.IsChecked == true) PrintReport(Lab3Detbind);
-
-                                    if (ChkL4.IsChecked == true) PrintReport(Lab4Detbind);
-
-                                    if (ChkL5.IsChecked == true) PrintReport(Lab5Detbind);
-
-                                    if (ChkL6.IsChecked == true) PrintReport(Lab6Detbind);
-
-                                    if (ChkUri.IsChecked == true) PrintReport(UrineStoolbind);
-
-                                    if (ChkAud.IsChecked == true) PrintReport(AudiogramDetbind);
-
-                                    if (ChkPFT.IsChecked == true) PrintReport(PFTDetbind);
-
-                                    if (ChkXRay.IsChecked == true) PrintReport(XRayRepbind);
-
-                                    if (ChkFit.IsChecked == true) PrintReport(Fitnessbind);
-
-                                    //GeneralDetbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    //SystemicDetbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    //Lab1Detbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    ////if (cmbcompname.Text.Substring(0, 5) == "EVERRENEW")
-
-
-
-                                    ////{
-
-                                    //Lab2Detbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    //PFTDetbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    ////}
-
-
-
-                                    //AudiogramDetbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    //UrineStoolbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    //Fitnessbind();
-
-                                    //Thread.Sleep(1000);
-
-                                    //XRayRepbind();
-
-                                }
+                                string basePlantPath = cmbDrive.Text + "\\" + cmbcompname.Text + "_" + _Calendar.DisplayDate.Month + "_" + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + plantdr["plant"].ToString();
+                                ExportEmployeeReports(drr, basePlantPath);
 
                             }
 
@@ -7891,7 +7960,8 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 tbkstatus.Visibility = Visibility.Collapsed;
 
-                Utilities.Message("Company Code Wise PDF Exported Successfully");
+                bool isMergedMsg = (cmbPdfType != null && cmbPdfType.SelectedIndex == 0);
+                Utilities.Message(isMergedMsg ? "Company Code Wise Merged PDF Exported Successfully" : "Company Code Wise PDF Exported Successfully");
 
             }
 
@@ -7975,49 +8045,8 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                         //{
 
-                        filepath = "";
-
-                        //System.Windows.Forms.MessageBox.Show(drr["Ref_No"].ToString());
-
-                            filepath = cmbDrive.Text + "\\" + cmbcompname.Text + "_" + _Calendar.DisplayDate.Month + "_" + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + cmbplant.Text + "\\" + drr["Ref_No"].ToString() + "_" + drr["LastName"].ToString() + "_" + drr["emp_ID"].ToString();
-
-
-
-                            if (!Directory.Exists(filepath))
-
-                            {
-
-                                System.IO.Directory.CreateDirectory(filepath);
-
-                                empid = drr["emp_ID"].ToString();
-
-                                GeneralDetbind();
-
-                                Thread.Sleep(1000);
-
-                                SystemicDetbind();
-
-                                Thread.Sleep(1000);
-
-                                Lab1Detbind();
-
-                                Thread.Sleep(1000);
-
-                                //Lab2Detbind();
-
-                                //Thread.Sleep(1000);
-
-                                //PFTDetbind();
-
-                                //Thread.Sleep(1000);
-
-                                AudiogramDetbind();
-
-                                Thread.Sleep(1000);
-
-                                UrineStoolbind();
-
-                            }
+                        string basePlantPath = cmbDrive.Text + "\\" + cmbcompname.Text + "_" + _Calendar.DisplayDate.Month + "_" + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + cmbplant.Text;
+                        ExportEmployeeReports(drr, basePlantPath);
 
 
 
@@ -8037,7 +8066,8 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 tbkstatus.Visibility = Visibility.Collapsed;
 
-                Utilities.Message("Plant Wise PDF Exported Successfully");
+                bool isMergedMsg = (cmbPdfType != null && cmbPdfType.SelectedIndex == 0);
+                Utilities.Message(isMergedMsg ? "Plant Wise Merged PDF Exported Successfully" : "Plant Wise PDF Exported Successfully");
 
             }
 
