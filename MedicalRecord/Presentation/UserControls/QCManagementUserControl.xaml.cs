@@ -846,7 +846,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                         {
 
-                            reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDet_HL_Zam.rdlc";
+                            reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDet_HL_Logo_Zam.rdlc";
 
                         }
 

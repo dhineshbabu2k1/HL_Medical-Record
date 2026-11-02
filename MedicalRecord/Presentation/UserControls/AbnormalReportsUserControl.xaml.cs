@@ -1034,7 +1034,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabRep1logo_HCL_Sodexo.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabRep1_Sodexo.rdlc";
 
                     }
 
