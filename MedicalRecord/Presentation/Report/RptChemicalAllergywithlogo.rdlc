@@ -249,9 +249,7 @@
         <Left>1.12261in</Left>
         <Height>0.59375in</Height>
         <Width>1.1875in</Width>
-        <Visibility>
-          <Hidden>true</Hidden>
-        </Visibility>
+        
         <Style>
           <Border>
             <Style>None</Style>

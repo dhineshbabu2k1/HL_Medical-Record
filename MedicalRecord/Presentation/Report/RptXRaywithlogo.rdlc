@@ -1104,6 +1104,17 @@ Consultant Radiologist</Value>
           <PaddingBottom>2pt</PaddingBottom>
         </Style>
       </Textbox>
+            <Rectangle Name="RectHeaderPlaceholder">
+        <Top>0.54024in</Top>
+        <Left>0.63428in</Left>
+        <Height>1.38542in</Height>
+        <Width>6.40375in</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Rectangle>
       <Tablix Name="Tablix3">
         <TablixBody>
           <TablixColumns>

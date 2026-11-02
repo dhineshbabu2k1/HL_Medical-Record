@@ -5556,9 +5556,7 @@
         <Height>0.6643in</Height>
         <Width>1.76458in</Width>
         <ZIndex>5</ZIndex>
-        <Visibility>
-          <Hidden>true</Hidden>
-        </Visibility>
+        
         <Style>
           <Border>
             <Style>None</Style>
@@ -5574,9 +5572,7 @@
         <Height>0.6617in</Height>
         <Width>0.96622in</Width>
         <ZIndex>6</ZIndex>
-        <Visibility>
-          <Hidden>true</Hidden>
-        </Visibility>
+        
         <Style>
           <Border>
             <Style>None</Style>
