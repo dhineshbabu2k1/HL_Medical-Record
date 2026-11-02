@@ -744,7 +744,39 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-        private void GeneralDetbind()
+        
+        public static void SetReportResource(LocalReport report, string resourceName)
+        {
+            try
+            {
+                var asm = typeof(QCManagementUserControl).Assembly;
+                System.Reflection.MethodInfo mi = typeof(LocalReport).GetMethod("SetEmbeddedResourceAsReportDefinition", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                if (mi != null)
+                {
+                    mi.Invoke(report, new object[] { resourceName, asm });
+                    return;
+                }
+            }
+            catch { }
+
+            try
+            {
+                var asm = typeof(QCManagementUserControl).Assembly;
+                using (System.IO.Stream s = asm.GetManifestResourceStream(resourceName))
+                {
+                    if (s != null)
+                    {
+                        report.LoadReportDefinition(s);
+                        return;
+                    }
+                }
+            }
+            catch { }
+
+            report.ReportEmbeddedResource = resourceName;
+        }
+
+private void GeneralDetbind()
 
         {
 
@@ -762,7 +794,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 1 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -792,7 +824,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                    if (ds1.Tables[0].Rows.Count > 0)
+                    if (ds1 != null && ds1.Tables.Count > 0 && ds1.Tables[0].Rows.Count > 0)
 
                     {
 
@@ -806,7 +838,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                         {
 
-                            reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDet_Ingeteam_F.rdlc";
+                            SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_Ingeteam_F.rdlc");
 
                         }
 
@@ -932,7 +964,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1152,7 +1184,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1358,7 +1390,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1430,7 +1462,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1502,7 +1534,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1574,7 +1606,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1646,7 +1678,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1696,7 +1728,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1818,7 +1850,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1876,7 +1908,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1954,7 +1986,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2012,7 +2044,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2148,7 +2180,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2340,7 +2372,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 

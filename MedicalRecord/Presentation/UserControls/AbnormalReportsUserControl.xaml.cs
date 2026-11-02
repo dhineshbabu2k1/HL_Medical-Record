@@ -103,7 +103,6 @@ namespace MedicalRecord.Presentation.UserControls
 
             bindcomboplant();
 
-            if (cmbHeaderOption != null) cmbHeaderOption.SelectedIndex = 0;
             if (cmbPdfType != null) cmbPdfType.SelectedIndex = 0;
             if (cmbFolderLayout != null) cmbFolderLayout.SelectedIndex = 0;
 
@@ -275,10 +274,6 @@ namespace MedicalRecord.Presentation.UserControls
 
         private void cmbHeaderOption_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (ChkHeader != null && cmbHeaderOption != null)
-            {
-                ChkHeader.IsChecked = (cmbHeaderOption.SelectedIndex == 0);
-            }
         }
 
         private void cmbPdfType_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -291,15 +286,47 @@ namespace MedicalRecord.Presentation.UserControls
             }
         }
 
-        private void ExportEmployeeReports(DataRow drr, string basePlantPath)
+                public static void SetReportResource(LocalReport report, string resourceName)
         {
             try
             {
-                refno = drr["Ref_No"].ToString();
-                empid = drr["emp_ID"].ToString();
+                var asm = typeof(AbnormalReportsUserControl).Assembly;
+                System.Reflection.MethodInfo mi = typeof(LocalReport).GetMethod("SetEmbeddedResourceAsReportDefinition", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                if (mi != null)
+                {
+                    mi.Invoke(report, new object[] { resourceName, asm });
+                    return;
+                }
+            }
+            catch { }
+
+            try
+            {
+                var asm = typeof(AbnormalReportsUserControl).Assembly;
+                using (System.IO.Stream s = asm.GetManifestResourceStream(resourceName))
+                {
+                    if (s != null)
+                    {
+                        report.LoadReportDefinition(s);
+                        return;
+                    }
+                }
+            }
+            catch { }
+
+            report.ReportEmbeddedResource = resourceName;
+        }
+
+private void ExportEmployeeReports(DataRow drr, string basePlantPath)
+        {
+            try
+            {
+                string refNum = drr["Ref_No"] != null ? drr["Ref_No"].ToString().Trim() : "";
+                empid = drr["emp_ID"] != null ? drr["emp_ID"].ToString().Trim() : "";
+                refno = ""; // Legacy SP relies on empty refno to query by empid
                 string rawLastName = drr["LastName"] != null ? drr["LastName"].ToString() : "";
                 string safeLastName = string.Join("_", rawLastName.Split(System.IO.Path.GetInvalidFileNameChars()));
-                string empBaseName = refno.Trim() + "_" + safeLastName.Trim() + "_" + empid.Trim();
+                string empBaseName = refNum + "_" + safeLastName.Trim() + "_" + empid.Trim();
 
                 bool anySelected = (ChkGen1.IsChecked == true || ChkGen2.IsChecked == true ||
                                     ChkL1.IsChecked == true || ChkL2.IsChecked == true ||
@@ -343,14 +370,17 @@ namespace MedicalRecord.Presentation.UserControls
                     else
                     {
                         PrintReport(GeneralDetbind);
-                        PrintReport(SystemicDetbind);
+                        Thread.Sleep(500);
                         PrintReport(Lab1Detbind);
+                        Thread.Sleep(500);
                         PrintReport(Lab2Detbind);
-                        PrintReport(UrineStoolbind);
+                        Thread.Sleep(500);
+                        PrintReport(SystemicDetbind);
+                        Thread.Sleep(500);
                         PrintReport(AudiogramDetbind);
+                        Thread.Sleep(500);
                         PrintReport(PFTDetbind);
-                        PrintReport(XRayRepbind);
-                        PrintReport(Fitnessbind);
+                        Thread.Sleep(500);
                     }
 
                     List<string> filesToMerge = new List<string>();
@@ -439,14 +469,17 @@ namespace MedicalRecord.Presentation.UserControls
                     else
                     {
                         PrintReport(GeneralDetbind);
-                        PrintReport(SystemicDetbind);
+                        Thread.Sleep(500);
                         PrintReport(Lab1Detbind);
+                        Thread.Sleep(500);
                         PrintReport(Lab2Detbind);
-                        PrintReport(UrineStoolbind);
+                        Thread.Sleep(500);
+                        PrintReport(SystemicDetbind);
+                        Thread.Sleep(500);
                         PrintReport(AudiogramDetbind);
+                        Thread.Sleep(500);
                         PrintReport(PFTDetbind);
-                        PrintReport(XRayRepbind);
-                        PrintReport(Fitnessbind);
+                        Thread.Sleep(500);
                     }
                 }
             }
@@ -658,7 +691,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 1 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -724,7 +757,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDet_SH_Logo_F.rdlc";
+                        SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_SH_Logo_F.rdlc");
 
                         ReportParameter[] param = new ReportParameter[1];
 
@@ -740,7 +773,7 @@ namespace MedicalRecord.Presentation.UserControls
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDet_SH_Logo_F.rdlc";
+                        SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_SH_Logo_F.rdlc");
 
                     }
 
@@ -926,7 +959,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1016,7 +1049,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1294,7 +1327,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1582,7 +1615,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1688,7 +1721,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1794,7 +1827,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -1900,7 +1933,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2006,7 +2039,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2154,7 +2187,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2284,7 +2317,7 @@ namespace MedicalRecord.Presentation.UserControls
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2459,7 +2492,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -2647,7 +2680,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -7057,7 +7090,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -7113,7 +7146,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -7281,7 +7314,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
@@ -8099,7 +8132,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                if (ds.Tables[0].Rows.Count > 0)
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
 
                 {
 
