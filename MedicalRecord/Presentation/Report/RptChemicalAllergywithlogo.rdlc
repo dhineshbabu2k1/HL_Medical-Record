@@ -239,7 +239,12 @@
       </ns1:DataSetInfo>
     </DataSet>
   </DataSets>
-  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters><Body>
+  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt>
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter></ReportParameters><Body>
     <ReportItems>
       <Image Name="Image4">
         <Source>Embedded</Source>

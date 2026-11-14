@@ -379,14 +379,11 @@ namespace MedicalRecord.Presentation.UserControls
                     empid = "";
 
                     GeneralDetbind();
-
                     bind("GetDetailsRef");
-
                     btnNext.IsEnabled = true;
-
                     btnPrevious.IsEnabled = false;
-
                     clickcount = 1;
+                    SetDropdownIndex(0);
 
                 }
 
@@ -435,14 +432,11 @@ namespace MedicalRecord.Presentation.UserControls
                     refno = "";
 
                     GeneralDetbind();
-
                     bind("GetDetailsEmp");
-
                     btnNext.IsEnabled = true;
-
                     btnPrevious.IsEnabled = false;
-
                     clickcount = 1;
+                    SetDropdownIndex(0);
 
                 }
 
@@ -773,7 +767,45 @@ namespace MedicalRecord.Presentation.UserControls
             }
             catch { }
 
-            report.ReportEmbeddedResource = resourceName;
+            try
+            {
+                string rdlcName = resourceName;
+                int lastDot = rdlcName.LastIndexOf(".rdlc", StringComparison.OrdinalIgnoreCase);
+                if (lastDot > 0)
+                {
+                    int prevDot = rdlcName.LastIndexOf('.', lastDot - 1);
+                    if (prevDot >= 0)
+                        rdlcName = rdlcName.Substring(prevDot + 1);
+                }
+
+                string diskPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Presentation", "Report", rdlcName);
+                if (!System.IO.File.Exists(diskPath))
+                {
+                    diskPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Presentation", "Report", rdlcName);
+                }
+                if (System.IO.File.Exists(diskPath))
+                {
+                    using (var fs = System.IO.File.OpenRead(diskPath))
+                    {
+                        report.LoadReportDefinition(fs);
+                        return;
+                    }
+                }
+            }
+            catch { }
+
+            try
+            {
+                report.ReportEmbeddedResource = resourceName;
+            }
+            catch
+            {
+                try
+                {
+                    report.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGeneralDetail.rdlc";
+                }
+                catch { }
+            }
         }
 
 private void GeneralDetbind()
@@ -832,9 +864,17 @@ private void GeneralDetbind()
 
                         string company = cmbcompname.Text;
 
+                        bool isCBRE = company.ToUpper().Contains("CBRE");
 
+                        if (isCBRE)
 
-                        if (company.ToUpper().Contains("INGETEAM"))
+                        {
+
+                            SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_CBRE_F.rdlc");
+
+                        }
+
+                        else if (company.ToUpper().Contains("INGETEAM") || company.ToUpper().StartsWith("ABCD"))
 
                         {
 
@@ -986,7 +1026,16 @@ private void GeneralDetbind()
 
 
 
-                    if (company.Contains("INGETEAM"))
+                    bool isABCD_L1 = company.StartsWith("ABCD");
+                    bool isCBRE_L1 = company.ToUpper().Contains("CBRE");
+                    if (isCBRE_L1)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_CBRE.rdlc";
+                        ReportParameter[] param = new ReportParameter[1];
+                        param[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
+                    }
+                    else if (company.Contains("INGETEAM") || isABCD_L1)
 
                     {
 
@@ -1200,7 +1249,13 @@ private void GeneralDetbind()
 
 
 
-                    if (company.ToUpper().Contains("INGETEAM"))
+                    bool isABCD_L2 = company.ToUpper().StartsWith("ABCD");
+                    bool isCBRE_L2 = company.ToUpper().Contains("CBRE");
+                    if (isCBRE_L2)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_SH_Logo_2.rdlc";
+                    }
+                    else if (company.ToUpper().Contains("INGETEAM") || isABCD_L2)
 
                     {
 
@@ -1310,53 +1365,34 @@ private void GeneralDetbind()
 
 
 
-                    string bs, lip, lft;
-
-                    bs = DTHidden.Rows[0]["biocheblood"].ToString();
-
-                    lip = DTHidden.Rows[0]["biochechol"].ToString();
-
-                    lft = DTHidden.Rows[0]["LFT"].ToString();
-
-
-
-                    if (company.ToUpper().Contains("INGETEAM") || isZigma || company.StartsWith("V") || company.StartsWith("-"))
-
+                    string bs = "false", lip = "false", lft = "false";
+                    if (DTHidden == null || DTHidden.Rows.Count == 0)
                     {
-
-                        ReportParameter[] param = new ReportParameter[4];
-
-                        param[0] = new ReportParameter("BloodSugar", bs);
-
-                        param[1] = new ReportParameter("Lipid", lip);
-
-                        param[2] = new ReportParameter("LFT", lft);
-
-                        param[3] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
-
-                        reportViewer.LocalReport.SetParameters(param);
-
+                        try { DTHidden = ClsObjBackofc.getDetBO(cmbCompanycode.Text); } catch { }
+                    }
+                    if (DTHidden != null && DTHidden.Rows.Count > 0)
+                    {
+                        if (DTHidden.Columns.Contains("biocheblood") && DTHidden.Rows[0]["biocheblood"] != null)
+                            bs = DTHidden.Rows[0]["biocheblood"].ToString();
+                        if (DTHidden.Columns.Contains("biochechol") && DTHidden.Rows[0]["biochechol"] != null)
+                            lip = DTHidden.Rows[0]["biochechol"].ToString();
+                        if (DTHidden.Columns.Contains("LFT") && DTHidden.Rows[0]["LFT"] != null)
+                            lft = DTHidden.Rows[0]["LFT"].ToString();
                     }
 
-                    else
-
+                    try
                     {
+                        try { reportViewer.LocalReport.SetParameters(new ReportParameter("BloodSugar", bs)); } catch { }
+                        try { reportViewer.LocalReport.SetParameters(new ReportParameter("Lipid", lip)); } catch { }
+                        try { reportViewer.LocalReport.SetParameters(new ReportParameter("LFT", lft)); } catch { }
+                        try { reportViewer.LocalReport.SetParameters(new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower())); } catch { }
 
-                        ReportParameter[] param = new ReportParameter[3];
-
-                        param[0] = new ReportParameter("BloodSugar", bs);
-
-                        param[1] = new ReportParameter("Lipid", lip);
-
-                        param[2] = new ReportParameter("LFT", lft);
-
-                        reportViewer.LocalReport.SetParameters(param);
-
+                        reportViewer.RefreshReport();
                     }
-
-
-
-                    reportViewer.RefreshReport();
+                    catch (Exception ex)
+                    {
+                        Utilities.WriteLog(DateTime.Now + " : " + ex.StackTrace + "\r\n" + ex.Message);
+                    }
 
                 }
 
@@ -1744,7 +1780,16 @@ private void GeneralDetbind()
 
 
 
-                    if (company.ToUpper().Contains("INGETEAM"))
+                    bool isABCD_US = company.ToUpper().StartsWith("ABCD");
+                    bool isCBRE_US = company.ToUpper().Contains("CBRE");
+                    if (isCBRE_US)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptUrineStool_CBRE.rdlc";
+                        ReportParameter[] paramUrine = new ReportParameter[1];
+                        paramUrine[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(paramUrine); } catch { }
+                    }
+                    else if (company.ToUpper().Contains("INGETEAM") || isABCD_US)
 
                     {
 
@@ -1924,7 +1969,7 @@ private void GeneralDetbind()
 
 
 
-                    if (company.Contains("INGETEAM"))
+                    if (company.Contains("INGETEAM") || company.ToUpper().StartsWith("ABCD") || company.Contains("CBRE"))
 
                     {
 
@@ -2060,7 +2105,7 @@ private void GeneralDetbind()
 
 
 
-                    if (company.StartsWith("POW") || company.Contains("HCL"))
+                    if (company.StartsWith("POW") || company.Contains("HCL") || company.ToUpper().StartsWith("ABCD") || company.ToUpper().Contains("CBRE"))
 
                     {
 
@@ -2194,7 +2239,7 @@ private void GeneralDetbind()
 
 
 
-                    if (company.ToUpper().Contains("INGETEAM") || company.StartsWith("POW") || company.Contains("HCL"))
+                    if (company.ToUpper().Contains("INGETEAM") || company.ToUpper().StartsWith("ABCD") || company.ToUpper().Contains("CBRE") || company.StartsWith("POW") || company.Contains("HCL"))
 
                     {
 
@@ -2380,11 +2425,22 @@ private void GeneralDetbind()
 
                     reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSSysRpt", ds.Tables[0]));
 
+                    string company = cmbcompname.Text;
+                    bool checkval = (ChkHeader.IsChecked == true);
+                    bool isCBRE_Sys = company.ToUpper().Contains("CBRE")
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
 
-
-                    reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSystemicReport.rdlc";// Path of the rdlc file
-
-
+                    if (isCBRE_Sys)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSysRep_CBRE.rdlc";
+                        ReportParameter[] param = new ReportParameter[1];
+                        param[0] = new ReportParameter("HeaderHidden", (!checkval).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
+                    }
+                    else
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSystemicReport.rdlc";// Path of the rdlc file
+                    }
 
                     reportViewer.RefreshReport();
 
@@ -2459,157 +2515,94 @@ private void GeneralDetbind()
 
 
                 if (clickcount == 2)
-
                 {
-
                     //XrayRepbind();
-
                     Lab1Detbind();
-
+                    SetDropdownIndex(1);
                 }
-
-
 
                 if (clickcount == 3)
-
                 {
-
                     if (DTHidden.Rows.Count > 0)
-
-
-
                         if (!(bool)DTHidden.Rows[0]["LipPro"])
-
                         {
-
                             Lab3Detbind();
-
                             clickcount = 4;
-
+                            SetDropdownIndex(3);
                             return;
-
                         }
 
-
-
                     Lab2Detbind();
-
+                    SetDropdownIndex(2);
                 }
-
-
 
                 if (clickcount == 4)
-
                 {
-
                     Lab3Detbind();
-
+                    SetDropdownIndex(3);
                 }
-
-
 
                 if (clickcount == 5)
-
                 {
-
                     Lab4Detbind();
-
+                    SetDropdownIndex(4);
                 }
-
-
 
                 if (clickcount == 6)
-
                 {
-
                     Lab5Detbind();
-
+                    SetDropdownIndex(5);
                 }
-
-
 
                 if (clickcount == 7)
-
                 {
-
                     Lab6Detbind();
-
+                    SetDropdownIndex(6);
                 }
-
-
 
                 if (clickcount == 8)
-
                 {
-
                     AudiogramDetbind();
-
+                    SetDropdownIndex(7);
                 }
-
-
 
                 if (clickcount == 9)
-
                 {
-
                     PFTDetbind();
-
+                    SetDropdownIndex(8);
                 }
-
-
 
                 if (clickcount == 10)
-
                 {
-
                     UrineStoolbind();
-
+                    SetDropdownIndex(9);
                 }
-
-
 
                 if (clickcount == 11)
-
                 {
-
                     XrayRepbind();
-
+                    SetDropdownIndex(10);
                 }
-
-
 
                 if (clickcount == 12)
-
                 {
-
                     Chemicalbind();
-
+                    SetDropdownIndex(11);
                 }
-
-
 
                 if (clickcount == 13)
-
                 {
-
                     Drugbind();
-
+                    SetDropdownIndex(12);
                 }
 
-
-
                 if (clickcount == 14)
-
                 {
-
                     FitnessRepbind();
-
+                    SetDropdownIndex(13);
                     btnNext.IsEnabled = false;
-
                     btnPrevious.IsEnabled = true;
-
                     return;
-
                 }
 
             }
@@ -2653,196 +2646,246 @@ private void GeneralDetbind()
 
 
                 if (clickcount == 1)
-
                 {
-
                     GeneralDetbind();
-
                     btnNext.IsEnabled = true;
-
                     btnPrevious.IsEnabled = false;
-
+                    SetDropdownIndex(0);
                     return;
-
                 }
-
-
-
-                //if (clickcount == 2)
-
-
-
-                //{
-
-                //    if (cmbCompanycode.Text.Trim() == "")
-
-
-
-                //    {
-
-                //        Utilities.Message("Please Select CompanyCode");
-
-                //        cmbCompanycode.Focus();
-
-                //        return;
-
-                //    }
-
-
-
-                //    SystemicDetbind();
-
-                //}
-
-
 
                 if (clickcount == 2)
-
                 {
-
                     Lab1Detbind();
-
+                    SetDropdownIndex(1);
                 }
-
-
 
                 if (clickcount == 3)
-
                 {
-
                     if (DTHidden.Rows.Count > 0)
-
-
-
                         if (!(bool)DTHidden.Rows[0]["LipPro"])
-
                         {
-
                             clickcount = 2;
-
                             Lab1Detbind();
-
+                            SetDropdownIndex(1);
                             return;
-
                         }
 
-
-
                     Lab2Detbind();
-
+                    SetDropdownIndex(2);
                 }
-
-
 
                 if (clickcount == 4)
-
                 {
-
                     Lab3Detbind();
-
+                    SetDropdownIndex(3);
                 }
-
-
 
                 if (clickcount == 5)
-
                 {
-
                     Lab4Detbind();
-
+                    SetDropdownIndex(4);
                 }
-
-
 
                 if (clickcount == 6)
-
                 {
-
                     Lab5Detbind();
-
+                    SetDropdownIndex(5);
                 }
-
-
 
                 if (clickcount == 7)
-
                 {
-
                     Lab6Detbind();
-
+                    SetDropdownIndex(6);
                 }
-
-
 
                 if (clickcount == 8)
-
                 {
-
                     AudiogramDetbind();
-
+                    SetDropdownIndex(7);
                 }
-
-
 
                 if (clickcount == 9)
-
                 {
-
                     PFTDetbind();
-
+                    SetDropdownIndex(8);
                 }
-
-
 
                 if (clickcount == 10)
-
                 {
-
                     UrineStoolbind();
-
+                    SetDropdownIndex(9);
                 }
-
-
 
                 if (clickcount == 11)
-
                 {
-
                     XrayRepbind();
-
+                    SetDropdownIndex(10);
                 }
-
-
 
                 if (clickcount == 12)
-
                 {
-
                     Chemicalbind();
-
+                    SetDropdownIndex(11);
                 }
-
-
 
                 if (clickcount == 13)
-
                 {
-
                     Drugbind();
+                    SetDropdownIndex(12);
+                }
+            }
+            catch (Exception ex)
+            {
+                Utilities.WriteLog(DateTime.Now + " : " + ex.StackTrace + "\r\n" + ex.Message);
+            }
+        }
 
+        #region Quick Report Navigation
+
+        private bool isNavigating = false;
+
+        private void SetDropdownIndex(int index)
+        {
+            if (isNavigating || cmbQCReportSelect == null) return;
+            try
+            {
+                isNavigating = true;
+                if (cmbQCReportSelect.SelectedIndex != index)
+                {
+                    cmbQCReportSelect.SelectedIndex = index;
+                }
+            }
+            catch { }
+            finally
+            {
+                isNavigating = false;
+            }
+        }
+
+        private void NavigateToReportByIndex(int index)
+        {
+            if (isNavigating || !this.IsLoaded) return;
+            try
+            {
+                isNavigating = true;
+
+                if (string.IsNullOrEmpty(cmbCompanycode.Text.Trim()))
+                {
+                    Utilities.Message("Please Select CompanyCode");
+                    cmbCompanycode.Focus();
+                    return;
                 }
 
-            }
+                if (string.IsNullOrEmpty(empid) && string.IsNullOrEmpty(refno))
+                {
+                    Utilities.Message("Please enter Emp No or Ref No first.");
+                    return;
+                }
 
+                if (cmbQCReportSelect != null && cmbQCReportSelect.SelectedIndex != index)
+                {
+                    cmbQCReportSelect.SelectedIndex = index;
+                }
+
+                clickcount = index + 1;
+                btnPrevious.IsEnabled = (clickcount > 1);
+                btnNext.IsEnabled = (clickcount < 14);
+
+                switch (index)
+                {
+                    case 0: // GENERAL DETAILS
+                        GeneralDetbind();
+                        break;
+                    case 1: // LAB REPORT 1
+                        Lab1Detbind();
+                        break;
+                    case 2: // LAB REPORT 2
+                        Lab2Detbind();
+                        break;
+                    case 3: // LAB REPORT 3
+                        Lab3Detbind();
+                        break;
+                    case 4: // LAB REPORT 4
+                        Lab4Detbind();
+                        break;
+                    case 5: // LAB REPORT 5
+                        Lab5Detbind();
+                        break;
+                    case 6: // LAB REPORT 6
+                        Lab6Detbind();
+                        break;
+                    case 7: // AUDIOMETRY
+                        AudiogramDetbind();
+                        break;
+                    case 8: // SPIROMETRY (PFT)
+                        PFTDetbind();
+                        break;
+                    case 9: // URINE & STOOL
+                        UrineStoolbind();
+                        break;
+                    case 10: // CHEST X-RAY PA
+                        XrayRepbind();
+                        break;
+                    case 11: // CHEMICAL (FORM 32)
+                        Chemicalbind();
+                        break;
+                    case 12: // DRUG SCREENING
+                        Drugbind();
+                        break;
+                    case 13: // MEDICAL FITNESS
+                        FitnessRepbind();
+                        break;
+                }
+            }
             catch (Exception ex)
-
             {
-
                 Utilities.WriteLog(DateTime.Now + " : " + ex.StackTrace + "\r\n" + ex.Message);
-
             }
-
+            finally
+            {
+                isNavigating = false;
+            }
         }
+
+        private void cmbQCReportSelect_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (isNavigating || !this.IsLoaded || cmbQCReportSelect == null || cmbQCReportSelect.SelectedIndex < 0) return;
+            if (string.IsNullOrEmpty(cmbCompanycode.Text.Trim()) || (string.IsNullOrEmpty(empid) && string.IsNullOrEmpty(refno)))
+            {
+                return;
+            }
+            NavigateToReportByIndex(cmbQCReportSelect.SelectedIndex);
+        }
+
+        private void btnQCViewReport_Click(object sender, RoutedEventArgs e)
+        {
+            if (cmbQCReportSelect != null && cmbQCReportSelect.SelectedIndex >= 0)
+            {
+                NavigateToReportByIndex(cmbQCReportSelect.SelectedIndex);
+            }
+            else
+            {
+                NavigateToReportByIndex(0);
+            }
+        }
+
+        private void btnQuickGen_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(0); }
+        private void btnQuickL1_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(1); }
+        private void btnQuickL2_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(2); }
+        private void btnQuickL3_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(3); }
+        private void btnQuickL4_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(4); }
+        private void btnQuickL5_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(5); }
+        private void btnQuickL6_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(6); }
+        private void btnQuickAudio_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(7); }
+        private void btnQuickPFT_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(8); }
+        private void btnQuickUrine_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(9); }
+        private void btnQuickXRay_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(10); }
+        private void btnQuickChem_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(11); }
+        private void btnQuickDrug_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(12); }
+        private void btnQuickFit_Click(object sender, RoutedEventArgs e) { NavigateToReportByIndex(13); }
+
+        #endregion
 
 
 

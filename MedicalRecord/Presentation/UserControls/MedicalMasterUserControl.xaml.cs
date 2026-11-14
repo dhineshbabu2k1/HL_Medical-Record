@@ -1439,7 +1439,8 @@ namespace MedicalRecord.Presentation.UserControls
                 /*Lipid*/
                 txtbloodsugarrandom.Text = "";
                 txtserumcreatinine.Text = "";
-                txturea.Text = "";
+                txturea.Text = "";
+
                 txtbun.Text = "";
                 txtbloodsugarfasting.Text = "";
                 txttotcholestrol.Text = "";
@@ -1936,7 +1937,8 @@ namespace MedicalRecord.Presentation.UserControls
             {
                 txtbloodsugarrandom.Text = "";
                 txtserumcreatinine.Text = "";
-                txturea.Text = "";
+                txturea.Text = "";
+
                 txtbun.Text = "";
                 txtbloodsugarfasting.Text = "";
                 txttotcholestrol.Text = "";
@@ -2027,7 +2029,8 @@ namespace MedicalRecord.Presentation.UserControls
             {
                 txtbloodsugarrandom.Text = "";
                 txtserumcreatinine.Text = "";
-                txturea.Text = "";
+                txturea.Text = "";
+
                 txtbun.Text = "";
                 txtbloodsugarfasting.Text = "";
                 txttotcholestrol.Text = "";

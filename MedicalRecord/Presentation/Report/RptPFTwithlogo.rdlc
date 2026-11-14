@@ -1635,7 +1635,12 @@
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
-  <ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters>
+  <ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt>
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter></ReportParameters>
   <Width>7.30368in</Width>
   <Page>
     <ColumnSpacing>0.05118in</ColumnSpacing>

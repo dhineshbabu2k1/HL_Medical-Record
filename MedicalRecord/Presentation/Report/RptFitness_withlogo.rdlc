@@ -239,7 +239,12 @@
       </ns1:DataSetInfo>
     </DataSet>
   </DataSets>
-  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters><Body>
+  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt>
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter></ReportParameters><Body>
     <ReportItems>
       <Textbox Name="Textbox1">
         <CanGrow>true</CanGrow>

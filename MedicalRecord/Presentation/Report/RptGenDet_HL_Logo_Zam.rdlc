@@ -5853,7 +5853,12 @@
       <DataType>Boolean</DataType>
       <Nullable>true</Nullable>
       <Prompt>ReportParameter1</Prompt>
-    </ReportParameter>
+    
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter>
   </ReportParameters>
   <Width>7.4709in</Width>
   <Page>

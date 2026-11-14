@@ -4928,7 +4928,7 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
+      <Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Tablix>
       <Textbox Name="Textbox261">
         <CanGrow>true</CanGrow>
         <KeepTogether>true</KeepTogether>

@@ -1424,11 +1424,14 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     }
 
                     else if (company.ToUpper().Contains("INGETEAM")
-
                         || (!string.IsNullOrEmpty(Companyname) && (Companyname.ToUpper().Contains("INGETEAM") ))
-
                         || (!string.IsNullOrEmpty(companycode) && (companycode.ToUpper().Contains("INGETEAM") ))
-
+                        || company.ToUpper().Contains("CBRE")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().Contains("CBRE"))
+                        || company.ToUpper().StartsWith("ABCD")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().StartsWith("ABCD"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().StartsWith("ABCD"))
                         || company.Contains("HCL"))
 
                     {
@@ -1478,10 +1481,14 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     bool headerCheck = (ChkHeader.IsChecked == true);
 
                     bool isZigma = company.StartsWith("ZIG") || company.ToUpper().Contains("ZIGMA");
+                    bool isCBRE_L2 = company.ToUpper().Contains("CBRE")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().Contains("CBRE"));
+                    bool isABCD_L2 = company.ToUpper().StartsWith("ABCD")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().StartsWith("ABCD"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().StartsWith("ABCD"));
 
-
-
-                    if (!isZigma && !headerCheck)
+                    if (!isZigma && !isCBRE_L2 && !isABCD_L2 && !headerCheck)
 
                     {
 
@@ -1491,59 +1498,25 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
 
 
-                    string bs, lip, lft;
-
-                    bs = DTHidden.Rows[0]["biocheblood"].ToString();
-
-                    lip = DTHidden.Rows[0]["biochechol"].ToString();
-
-                    lft = DTHidden.Rows[0]["LFT"].ToString();
-
-
-
-                    if (company.ToUpper().Contains("INGETEAM")
-
-                        || (!string.IsNullOrEmpty(Companyname) && (Companyname.ToUpper().Contains("INGETEAM") ))
-
-                        || (!string.IsNullOrEmpty(companycode) && (companycode.ToUpper().Contains("INGETEAM") ))
-
-                        || isZigma)
-
+                    string bs = "false", lip = "false", lft = "false";
+                    if (DTHidden == null || DTHidden.Rows.Count == 0)
                     {
-
-                        ReportParameter[] param = new ReportParameter[4];
-
-                        param[0] = new ReportParameter("BloodSugar", bs);
-
-                        param[1] = new ReportParameter("Lipid", lip);
-
-                        param[2] = new ReportParameter("LFT", lft);
-
-                        param[3] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
-
-
-
-                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
-
+                        try { DTHidden = ClsObjBackofc.getDetBO(companycode); } catch { }
+                    }
+                    if (DTHidden != null && DTHidden.Rows.Count > 0)
+                    {
+                        if (DTHidden.Columns.Contains("biocheblood") && DTHidden.Rows[0]["biocheblood"] != null)
+                            bs = DTHidden.Rows[0]["biocheblood"].ToString();
+                        if (DTHidden.Columns.Contains("biochechol") && DTHidden.Rows[0]["biochechol"] != null)
+                            lip = DTHidden.Rows[0]["biochechol"].ToString();
+                        if (DTHidden.Columns.Contains("LFT") && DTHidden.Rows[0]["LFT"] != null)
+                            lft = DTHidden.Rows[0]["LFT"].ToString();
                     }
 
-                    else
-
-                    {
-
-                        ReportParameter[] param = new ReportParameter[3];
-
-                        param[0] = new ReportParameter("BloodSugar", bs);
-
-                        param[1] = new ReportParameter("Lipid", lip);
-
-                        param[2] = new ReportParameter("LFT", lft);
-
-
-
-                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
-
-                    }
+                    try { reportViewer.LocalReport.SetParameters(new ReportParameter("BloodSugar", bs)); } catch { }
+                    try { reportViewer.LocalReport.SetParameters(new ReportParameter("Lipid", lip)); } catch { }
+                    try { reportViewer.LocalReport.SetParameters(new ReportParameter("LFT", lft)); } catch { }
+                    try { reportViewer.LocalReport.SetParameters(new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower())); } catch { }
 
 
 
@@ -7908,7 +7881,11 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
         }
 
-
+        private void NumberOnly_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            System.Text.RegularExpressions.Regex regex = new System.Text.RegularExpressions.Regex("[^0-9]+");
+            e.Handled = regex.IsMatch(e.Text);
+        }
 
         private void btnCCW_Click(object sender, RoutedEventArgs e)
 
@@ -7964,19 +7941,39 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                        foreach (DataRow drr in perdt.Rows)
-
+                        double fromVal = 0;
+                        double toVal = double.MaxValue;
+                        if (!string.IsNullOrWhiteSpace(txtFrom.Text))
                         {
-
-                            if (Convert.ToDouble(drr["Ref_No"].ToString()) >= Convert.ToInt64(txtFrom.Text) && Convert.ToDouble(drr["Ref_No"].ToString()) <= Convert.ToDouble(txtTo.Text))
-
+                            double.TryParse(txtFrom.Text.Trim(), out fromVal);
+                        }
+                        if (!string.IsNullOrWhiteSpace(txtTo.Text))
+                        {
+                            if (!double.TryParse(txtTo.Text.Trim(), out toVal))
                             {
-
-                                string basePlantPath = cmbDrive.Text + "\\" + cmbcompname.Text + "_" + _Calendar.DisplayDate.Month + "_" + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + plantdr["plant"].ToString();
-                                ExportEmployeeReports(drr, basePlantPath);
-
+                                toVal = double.MaxValue;
                             }
+                        }
 
+                        foreach (DataRow drr in perdt.Rows)
+                        {
+                            double refVal = 0;
+                            if (drr["Ref_No"] != null && double.TryParse(drr["Ref_No"].ToString().Trim(), out refVal))
+                            {
+                                if (refVal >= fromVal && refVal <= toVal)
+                                {
+                                    string basePlantPath = cmbDrive.Text + "\\" + cmbcompname.Text + "_" + _Calendar.DisplayDate.Month + "_" + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + plantdr["plant"].ToString();
+                                    ExportEmployeeReports(drr, basePlantPath);
+                                }
+                            }
+                            else
+                            {
+                                if (fromVal == 0 && toVal == double.MaxValue)
+                                {
+                                    string basePlantPath = cmbDrive.Text + "\\" + cmbcompname.Text + "_" + _Calendar.DisplayDate.Month + "_" + _Calendar.DisplayDate.Year + "\\PDFREPORT\\" + companycode + "\\" + plantdr["plant"].ToString();
+                                    ExportEmployeeReports(drr, basePlantPath);
+                                }
+                            }
                         }
 
                     }

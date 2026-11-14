@@ -4941,16 +4941,34 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
   <ReportParameters>
     <ReportParameter Name="BloodSugar">
       <DataType>String</DataType>
+      <Nullable>true</Nullable>
       <Prompt>ReportParameter1</Prompt>
-    </ReportParameter>
+    
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter>
     <ReportParameter Name="Lipid">
       <DataType>String</DataType>
+      <Nullable>true</Nullable>
       <Prompt>ReportParameter1</Prompt>
-    </ReportParameter>
+    
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter>
     <ReportParameter Name="LFT">
       <DataType>String</DataType>
+      <Nullable>true</Nullable>
       <Prompt>ReportParameter1</Prompt>
-    </ReportParameter>
+    
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter>
   </ReportParameters>
   <Width>7.67231in</Width>
   <Page>

@@ -5014,7 +5014,7 @@
         <Width>6.8581in</Width>
         <ZIndex>2</ZIndex>
         <Visibility>
-          <Hidden>true</Hidden>
+          <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
         </Visibility>
         <Style>
           <Border>
@@ -5346,6 +5346,9 @@
         <Height>0.6617in</Height>
         <Width>0.96622in</Width>
         <ZIndex>5</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
+        </Visibility>
         
         <Style>
           <Border>
@@ -5377,7 +5380,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
         <Width>4.82179in</Width>
         <ZIndex>6</ZIndex>
         <Visibility>
-          <Hidden>true</Hidden>
+          <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
         </Visibility>
         <Style>
           <Border>
@@ -5399,7 +5402,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
         <Width>0.96622in</Width>
         <ZIndex>7</ZIndex>
         <Visibility>
-          <Hidden>true</Hidden>
+          <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
         </Visibility>
         <Style>
           <Border>
@@ -5414,14 +5417,42 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
   <ReportParameters>
     <ReportParameter Name="BloodSugar">
       <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <DefaultValue>
+        <Values>
+          <Value>True</Value>
+        </Values>
+      </DefaultValue>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
     <ReportParameter Name="Lipid">
       <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <DefaultValue>
+        <Values>
+          <Value>True</Value>
+        </Values>
+      </DefaultValue>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
     <ReportParameter Name="LFT">
       <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <DefaultValue>
+        <Values>
+          <Value>True</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="HeaderHidden">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
   </ReportParameters>

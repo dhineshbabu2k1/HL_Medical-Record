@@ -1,12 +1,12 @@
-<?xml version='1.0' encoding='utf-8'?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:ns1="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
   <DataSources>
     <DataSource Name="DsAudiogram">
       <ConnectionProperties>
         <DataProvider>System.Data.DataSet</DataProvider>
         <ConnectString>/* Local Connection */</ConnectString>
       </ConnectionProperties>
-      <ns1:DataSourceID>1de59d37-d4ac-4387-8b4b-7c0f2f3d6efe</ns1:DataSourceID>
+      <rd:DataSourceID>1de59d37-d4ac-4387-8b4b-7c0f2f3d6efe</rd:DataSourceID>
     </DataSource>
   </DataSources>
   <DataSets>
@@ -14,73 +14,73 @@
       <Fields>
         <Field Name="Emp_Id">
           <DataField>Emp_Id</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Ref_No">
           <DataField>Ref_No</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="CompanyName">
           <DataField>CompanyName</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="CompanyCode">
           <DataField>CompanyCode</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Age">
           <DataField>Age</DataField>
-          <ns1:TypeName>System.Int32</ns1:TypeName>
+          <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
         <Field Name="Plant">
           <DataField>Plant</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Department">
           <DataField>Department</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Grade">
           <DataField>Grade</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="LastName">
           <DataField>LastName</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Sex">
           <DataField>Sex</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Photo">
           <DataField>Photo</DataField>
-          <ns1:TypeName>System.Byte[]</ns1:TypeName>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
         </Field>
         <Field Name="experience">
           <DataField>experience</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Reportdate">
           <DataField>Reportdate</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="AUDIO">
           <DataField>AUDIO</DataField>
-          <ns1:TypeName>System.String</ns1:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
       </Fields>
       <Query>
         <DataSourceName>DsAudiogram</DataSourceName>
         <CommandText>/* Local Query */</CommandText>
       </Query>
-      <ns1:DataSetInfo>
-        <ns1:DataSetName>DSAudiogram</ns1:DataSetName>
-        <ns1:SchemaPath>G:\Projects\HeartLine\Final18042015\HLWithoutlogo\New Sample\MedicalRecord\DSAudiogram.xsd</ns1:SchemaPath>
-        <ns1:TableName>DSAudiogram</ns1:TableName>
-        <ns1:TableAdapterFillMethod>Fill</ns1:TableAdapterFillMethod>
-        <ns1:TableAdapterGetDataMethod>GetData</ns1:TableAdapterGetDataMethod>
-        <ns1:TableAdapterName>DSAudiogramTableAdapter</ns1:TableAdapterName>
-      </ns1:DataSetInfo>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DSAudiogram</rd:DataSetName>
+        <rd:SchemaPath>G:\Projects\HeartLine\Final18042015\HLWithoutlogo\New Sample\MedicalRecord\DSAudiogram.xsd</rd:SchemaPath>
+        <rd:TableName>DSAudiogram</rd:TableName>
+        <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
+        <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
+        <rd:TableAdapterName>DSAudiogramTableAdapter</rd:TableAdapterName>
+      </rd:DataSetInfo>
     </DataSet>
   </DataSets>
   <Body>
@@ -132,7 +132,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Textbox36</ns1:DefaultName>
+                      <rd:DefaultName>Textbox36</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>None</Style>
@@ -179,12 +179,15 @@
         <Left>0.79548in</Left>
         <Height>1.38542in</Height>
         <Width>6.40375in</Width>
+        <Visibility>
+          <Hidden>=Parameters!HeaderHidden.Value</Hidden>
+        </Visibility>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
-      <Visibility><Hidden>=Parameters!HeaderHidden.Value</Hidden></Visibility></Tablix>
+      </Tablix>
       <Image Name="Image1">
         <Source>Embedded</Source>
         <Value>Audiogramtitle</Value>
@@ -244,7 +247,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Textbox1</ns1:DefaultName>
+                      <rd:DefaultName>Textbox1</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -276,7 +279,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>LastName</ns1:DefaultName>
+                      <rd:DefaultName>LastName</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -307,7 +310,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Textbox5</ns1:DefaultName>
+                      <rd:DefaultName>Textbox5</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -339,7 +342,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Ref_No</ns1:DefaultName>
+                      <rd:DefaultName>Ref_No</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -370,7 +373,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Textbox12</ns1:DefaultName>
+                      <rd:DefaultName>Textbox12</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -402,7 +405,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Reportdate</ns1:DefaultName>
+                      <rd:DefaultName>Reportdate</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -438,7 +441,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Textbox7</ns1:DefaultName>
+                      <rd:DefaultName>Textbox7</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -470,7 +473,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Emp_Id</ns1:DefaultName>
+                      <rd:DefaultName>Emp_Id</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -501,7 +504,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Textbox9</ns1:DefaultName>
+                      <rd:DefaultName>Textbox9</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -533,7 +536,7 @@
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <ns1:DefaultName>Department</ns1:DefaultName>
+                      <rd:DefaultName>Department</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -627,7 +630,7 @@
             <Style />
           </Paragraph>
         </Paragraphs>
-        <ns1:DefaultName>Textbox16</ns1:DefaultName>
+        <rd:DefaultName>Textbox16</rd:DefaultName>
         <Top>8.72583in</Top>
         <Left>1.06958in</Left>
         <Height>0.25in</Height>
@@ -660,7 +663,7 @@
             <Style />
           </Paragraph>
         </Paragraphs>
-        <ns1:DefaultName>AUDIO</ns1:DefaultName>
+        <rd:DefaultName>AUDIO</rd:DefaultName>
         <Top>8.72583in</Top>
         <Left>1.88208in</Left>
         <Height>0.25in</Height>
@@ -680,10 +683,13 @@
         <Source>Embedded</Source>
         <Value>pi3</Value>
         <Sizing>FitProportional</Sizing>
-        <Top>3.1858in</Top>
+        <Top>3.3108in</Top>
         <Height>6.16503in</Height>
         <Width>0.72583in</Width>
         <ZIndex>7</ZIndex>
+        <Visibility>
+          <Hidden>=Parameters!HeaderHidden.Value</Hidden>
+        </Visibility>
         <Style>
           <Border>
             <Style>None</Style>
@@ -722,7 +728,7 @@
             <Style />
           </Paragraph>
         </Paragraphs>
-        <ns1:DefaultName>Textbox16</ns1:DefaultName>
+        <rd:DefaultName>Textbox16</rd:DefaultName>
         <Top>9.74518in</Top>
         <Left>5.55781in</Left>
         <Height>0.25in</Height>
@@ -753,6 +759,18 @@
           </Border>
         </Style>
       </Image>
+      <Rectangle Name="Rect_Feather">
+        <KeepTogether>true</KeepTogether>
+        <Top>3.27792in</Top>
+        <Height>6.19791in</Height>
+        <Width>0.75014in</Width>
+        <ZIndex>11</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Rectangle>
     </ReportItems>
     <Height>9.99518in</Height>
     <Style />
@@ -762,7 +780,17 @@
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
-  <ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters>
+    <ReportParameter Name="HeaderHidden">
+      <DataType>Boolean</DataType>
+      <Nullable>true</Nullable>
+      <Prompt>HeaderHidden</Prompt>
+    
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter>
+  </ReportParameters>
   <Width>7.48958in</Width>
   <Page>
     <Style />
@@ -1292,6 +1320,6 @@ cQJdxJv2YgtSLd7cnszVSkVdVX4m3xkm6Bx3T6JetC013ftcvF+1HBMw580OyXaXg3yk/C5A1n2UTZjH
 x4xjxjHjGPGMeMY8Yx4xjxjHjGWrF/5Un/SU/wD0uI8YypNf91G/8qz/ANE98YynF/wJf8zNf/srTxjPYf8A3qH/AFEv+qlfGMosf/mor/5eif8AWRnjGVJL/cNv+hO/9ND+MZ2N/wDPvv8An1f/AMIDxjO9h/iX/wCtP/8AylfGM5Nv80f/AIjT/wBOV8YzxxP+Xi//AIW3/oTXxjKil/hd/wDU0/8AzGvjGc3H9FP+cjv9S18Yzgl/iff8Bv8A6Y3jGeZP/PMP+G5/0Ud4xnFr/wBxxf8A9n/1jTxjPU2/yaP/ABEP9cPjGVTxjHjGPGMeMY8Yx4xjxjP/2Q==</ImageData>
     </EmbeddedImage>
   </EmbeddedImages>
-  <ns1:ReportID>ef691587-dd0c-4ba4-9a93-1ca7de71f31a</ns1:ReportID>
-  <ns1:ReportUnitType>Inch</ns1:ReportUnitType>
+  <rd:ReportID>ef691587-dd0c-4ba4-9a93-1ca7de71f31a</rd:ReportID>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
 </Report>

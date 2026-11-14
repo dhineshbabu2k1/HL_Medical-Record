@@ -9100,9 +9100,15 @@
   <ReportParameters>
     <ReportParameter Name="HeaderHidden">
       <DataType>String</DataType>
+      <Nullable>true</Nullable>
       <AllowBlank>true</AllowBlank>
       <Prompt>ReportParameter1</Prompt>
-    </ReportParameter>
+    
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter>
   </ReportParameters>
   <Width>7.56959in</Width>
   <Page>

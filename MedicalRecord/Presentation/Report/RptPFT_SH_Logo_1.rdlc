@@ -1538,7 +1538,8 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
       <AllowBlank>true</AllowBlank>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
-  <ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><DefaultValue><Values><Value>false</Value></Values></DefaultValue><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters>
+  <ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType>
+      <Nullable>true</Nullable><DefaultValue><Values><Value>false</Value></Values></DefaultValue><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters>
   <Width>7.4788in</Width>
   <Page>
     <ColumnSpacing>0.05118in</ColumnSpacing>

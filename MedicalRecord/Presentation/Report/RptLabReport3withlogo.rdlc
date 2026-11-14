@@ -143,7 +143,12 @@
       </ns1:DataSetInfo>
     </DataSet>
   </DataSets>
-  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt></ReportParameter></ReportParameters><Body>
+  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><Prompt>HeaderHidden</Prompt>
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue></ReportParameter></ReportParameters><Body>
     <ReportItems>
       <Tablix Name="Tablix2">
         <TablixBody>

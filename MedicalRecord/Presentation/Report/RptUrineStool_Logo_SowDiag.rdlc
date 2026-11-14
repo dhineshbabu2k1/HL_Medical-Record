@@ -4874,6 +4874,7 @@
   <ReportParameters>
     <ReportParameter Name="HeaderHidden">
       <DataType>Boolean</DataType>
+      <Nullable>true</Nullable>
       <DefaultValue>
         <Values>
           <Value>false</Value>
