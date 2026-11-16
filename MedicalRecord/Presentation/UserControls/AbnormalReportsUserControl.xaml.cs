@@ -339,6 +339,11 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                 bool isMerged = (cmbPdfType != null && cmbPdfType.SelectedIndex == 0);
                 bool isSingleFolder = (cmbFolderLayout != null && cmbFolderLayout.SelectedIndex == 0);
 
+                bool isCBRE_Exp = (cmbcompname.Text != null && cmbcompname.Text.ToUpper().Contains("CBRE"))
+                    || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
+                    || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().Contains("CBRE"))
+                    || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
+
                 string empSubfolder = System.IO.Path.Combine(basePlantPath, empBaseName);
 
                 if (isMerged)
@@ -354,7 +359,7 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     if (anySelected)
                     {
                         if (ChkGen1.IsChecked == true) PrintReport(GeneralDetbind);
-                        if (ChkGen2.IsChecked == true) PrintReport(SystemicDetbind);
+                        if (ChkGen2.IsChecked == true && (!isCBRE_Exp || ChkGen1.IsChecked != true)) PrintReport(SystemicDetbind);
                         if (ChkL1.IsChecked == true) PrintReport(Lab1Detbind);
                         if (ChkL2.IsChecked == true) PrintReport(Lab2Detbind);
                         if (ChkL3.IsChecked == true) PrintReport(Lab3Detbind);
@@ -375,8 +380,11 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                         Thread.Sleep(500);
                         PrintReport(Lab2Detbind);
                         Thread.Sleep(500);
-                        PrintReport(SystemicDetbind);
-                        Thread.Sleep(500);
+                        if (!isCBRE_Exp)
+                        {
+                            PrintReport(SystemicDetbind);
+                            Thread.Sleep(500);
+                        }
                         PrintReport(AudiogramDetbind);
                         Thread.Sleep(500);
                         PrintReport(PFTDetbind);
@@ -746,6 +754,35 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     {
 
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDetLogoAAVIN.rdlc";
+
+                    }
+
+                    else if (companyText.ToUpper().Contains("CBRE")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE")))
+
+                    {
+
+                        bool isMergedPdf = (cmbPdfType != null && cmbPdfType.SelectedIndex == 0);
+                        if (isMergedPdf)
+                        {
+                            DataSet dsSys = new DataSet();
+                            dsSys = ObjcatBo.getCatDetBO(_Calendar.DisplayDate, empid, refno, "GetSysReport", companycode);
+                            if (dsSys != null && dsSys.Tables.Count > 0 && dsSys.Tables[0].Rows.Count > 0)
+                            {
+                                reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSSysRpt", dsSys.Tables[0]));
+                            }
+                            SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_CBRE_F.rdlc");
+                        }
+                        else
+                        {
+                            SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_SH_Logo_F.rdlc");
+                        }
+
+                        ReportParameter[] param = new ReportParameter[1];
+                        param[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
 
                     }
 
@@ -2311,10 +2348,20 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     savePath = filepath + "\\General_2.pdf";
 
                     string company = cmbcompname.Text;
+                    bool headerCheck = (ChkHeader.IsChecked == true);
+                    bool isCBRE_Sys = company.ToUpper().Contains("CBRE")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
 
-
-
-                    if (company.StartsWith("-") || company.StartsWith("WNS"))
+                    if (isCBRE_Sys)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSysRep_CBRE.rdlc";
+                        ReportParameter[] pHeader = new ReportParameter[1];
+                        pHeader[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(pHeader); } catch { }
+                    }
+                    else if (company.StartsWith("-") || company.StartsWith("WNS"))
 
                     {
 
@@ -8177,7 +8224,19 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
 
 
-                        if (company.ToUpper().Contains("INGETEAM")
+                        bool isCBRE_US = company.ToUpper().Contains("CBRE")
+                            || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
+                            || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().Contains("CBRE"))
+                            || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
+
+                        if (isCBRE_US)
+                        {
+                            reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptUrineStool_CBRE.rdlc";
+                            ReportParameter[] paramCbreUrine = new ReportParameter[1];
+                            paramCbreUrine[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                            try { reportViewer.LocalReport.SetParameters(paramCbreUrine); } catch { }
+                        }
+                        else if (company.ToUpper().Contains("INGETEAM")
 
                         || (!string.IsNullOrEmpty(Companyname) && (Companyname.ToUpper().Contains("INGETEAM") ))
 

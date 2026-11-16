@@ -245,7 +245,7 @@
   </DataSets>
   <Body>
     <ReportItems>
-      <Textbox Name="Textbox1">
+      <Rectangle Name="RectHeaderSpace"><Top>0.36835in</Top><Left>0.3in</Left><Height>1.15625in</Height><Width>7.5in</Width><Style><Border><Style>None</Style></Border></Style></Rectangle><Textbox Name="Textbox1">
         <CanGrow>true</CanGrow>
         <KeepTogether>true</KeepTogether>
         <Paragraphs>

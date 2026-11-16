@@ -864,7 +864,8 @@ private void GeneralDetbind()
 
                         string company = cmbcompname.Text;
 
-                        bool isCBRE = company.ToUpper().Contains("CBRE");
+                        bool isCBRE = (company != null && company.ToUpper().Contains("CBRE"))
+                            || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
 
                         if (isCBRE)
 
@@ -1781,10 +1782,11 @@ private void GeneralDetbind()
 
 
                     bool isABCD_US = company.ToUpper().StartsWith("ABCD");
-                    bool isCBRE_US = company.ToUpper().Contains("CBRE");
+                    bool isCBRE_US = (company != null && company.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
                     if (isCBRE_US)
                     {
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptUrineStool_CBRE.rdlc";
+                        SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptUrineStool_CBRE.rdlc");
                         ReportParameter[] paramUrine = new ReportParameter[1];
                         paramUrine[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
                         try { reportViewer.LocalReport.SetParameters(paramUrine); } catch { }
