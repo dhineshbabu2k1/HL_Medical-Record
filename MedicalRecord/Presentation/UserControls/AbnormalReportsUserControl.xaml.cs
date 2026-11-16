@@ -1068,10 +1068,18 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
 
                     bool headerCheck = (ChkHeader.IsChecked == true);
+                    bool isCBRE_L1 = company.ToUpper().Contains("CBRE")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().Contains("CBRE"));
 
-
-
-                    if (company.ToUpper().Contains("INGETEAM")
+                    if (isCBRE_L1)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_CBRE.rdlc";
+                        ReportParameter[] param = new ReportParameter[1];
+                        param[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
+                    }
+                    else if (company.ToUpper().Contains("INGETEAM")
 
                         || (!string.IsNullOrEmpty(Companyname) && (Companyname.ToUpper().Contains("INGETEAM") ))
 
@@ -1251,7 +1259,7 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
 
 
-                    if (!headerCheck)
+                    if (!headerCheck && !isCBRE_L1)
 
                     {
 
@@ -2664,8 +2672,6 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                     string company = cmbcompname.Text;
 
                     bool headerCheck = (ChkHeader.IsChecked == true);
-
-
 
                     if (company.ToUpper().Contains("INGETEAM")
 
