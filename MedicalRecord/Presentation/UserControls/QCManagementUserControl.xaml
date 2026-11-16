@@ -75,24 +75,22 @@
                                     <Button Background="#43A898" Content="CUR PRINT" Foreground="White" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="14" Margin="9,350,0,0" Name="btnprint" Padding=" 0,0,0,0" Width="95" Grid.Column="1" VerticalAlignment="Top" Click="btnprint_Click" />
 
                                     <!-- Report Selection Checkboxes -->
-                                    <CheckBox Content="GENERAL" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,286,14,0" Name="ChkFB" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="LAB 1" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,304,14,0" Name="ChkL1" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="LAB 2" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,322,14,0" Name="ChkL2" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="URINE" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,340,14,0" Name="ChkUri" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="AUDIO" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,358,14,0" Name="ChkAud" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="PFT" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,376,14,0" Name="ChkPFT" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="X-RAY" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,394,14,0" Name="ChkXRay" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="FITNESS" Height="18" KeyboardNavigation.TabIndex="0" Margin="112,412,14,0" Name="ChkFit" VerticalAlignment="Top" Grid.Column="1" />
-                                    <CheckBox Content="SELECT ALL" FontSize="11" FontWeight="Bold" Height="20" KeyboardNavigation.TabIndex="0" Margin="112,434,0,0" Name="ChkSelectAll" VerticalAlignment="Top" Grid.Column="1" Checked="ChkSelectAll_Checked" Unchecked="ChkSelectAll_Unchecked" />
+                                    <CheckBox Content="GENERAL" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,286,0,0" Name="ChkFB" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="LAB 1" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,304,0,0" Name="ChkL1" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="L3" Height="18" KeyboardNavigation.TabIndex="0" Margin="168,304,0,0" Name="ChkL3" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="LAB 2" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,322,0,0" Name="ChkL2" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="L4" Height="18" KeyboardNavigation.TabIndex="0" Margin="168,322,0,0" Name="ChkL4" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="URINE" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,340,0,0" Name="ChkUri" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="L5" Height="18" KeyboardNavigation.TabIndex="0" Margin="168,340,0,0" Name="ChkL5" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="AUDIO" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,358,0,0" Name="ChkAud" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="L6" Height="18" KeyboardNavigation.TabIndex="0" Margin="168,358,0,0" Name="ChkL6" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="PFT" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,376,0,0" Name="ChkPFT" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="X-RAY" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,394,0,0" Name="ChkXRay" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="FITNESS" Height="18" KeyboardNavigation.TabIndex="0" Margin="110,412,0,0" Name="ChkFit" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" />
+                                    <CheckBox Content="SELECT ALL" FontSize="11" FontWeight="Bold" Height="20" KeyboardNavigation.TabIndex="0" Margin="110,434,0,0" Name="ChkSelectAll" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Column="1" Checked="ChkSelectAll_Checked" Unchecked="ChkSelectAll_Unchecked" />
 
                                     <!-- Restored Batch Print Button -->
-                                    <Button Background="#43A898" Content="PRINT" Foreground="White" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="14" Margin="112,458,0,0" Name="button4" Padding="0,0,0,0" Width="92" Grid.Column="1" VerticalAlignment="Top" FontWeight="Bold" Click="button4_Click" />
-
-                                    <!-- Preserved collapsed checkboxes to prevent any code-behind breakage -->
-                                    <CheckBox Name="ChkL3" Visibility="Collapsed" />
-                                    <CheckBox Name="ChkL4" Visibility="Collapsed" />
-                                    <CheckBox Name="ChkL5" Visibility="Collapsed" />
-                                    <CheckBox Name="ChkL6" Visibility="Collapsed" />
+                                    <Button Background="#43A898" Content="PRINT" Foreground="White" Height="28" HorizontalAlignment="Left" KeyboardNavigation.TabIndex="14" Margin="110,458,0,0" Name="button4" Padding="0,0,0,0" Width="95" Grid.Column="1" VerticalAlignment="Top" FontWeight="Bold" Click="button4_Click" />
 
                                     <!-- Modern Quick Report View Panel -->
                                     <Border BorderBrush="#43A898" BorderThickness="1.5" CornerRadius="5" Margin="7,492,7,0" Height="352" VerticalAlignment="Top" Grid.Column="1" Background="#F0F9F8">
