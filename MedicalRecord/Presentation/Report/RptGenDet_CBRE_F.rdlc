@@ -7934,9 +7934,9 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox236</rd:DefaultName>
-        <Top>10.65in</Top>
+        <Top>10.58in</Top>
         <Left>0.69271in</Left>
-        <Height>0.25in</Height>
+        <Height>0.18in</Height>
         <Width>6.73176in</Width>
         <ZIndex>16</ZIndex>
         <Style>
@@ -9698,7 +9698,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
             </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DSSysRpt</DataSetName>
-        <Top>10.8in</Top>
+        <Top>10.80in</Top>
         <Left>0.69271in</Left>
         <Height>1.726in</Height>
         <Width>6.72302in</Width>
@@ -9709,7 +9709,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
           </Border>
         </Style>
       </Tablix>
-    <Rectangle Name="RectBlankSysSpace"><Top>12.54in</Top><Left>0.26424in</Left><Height>1.36in</Height><Width>7.86875in</Width><Style><Border><Style>None</Style></Border></Style></Rectangle></ReportItems>
+    <Rectangle Name="RectBlankSysSpace"><Top>12.54in</Top><Left>0.69271in</Left><Height>1.36in</Height><Width>6.72in</Width><Style><Border><Style>None</Style></Border></Style></Rectangle></ReportItems>
     <Height>21.07187in</Height>
     <Style>
       <Border>

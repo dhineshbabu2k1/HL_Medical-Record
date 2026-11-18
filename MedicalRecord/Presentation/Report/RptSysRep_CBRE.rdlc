@@ -2954,9 +2954,9 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox236</rd:DefaultName>
-        <Top>0.05104in</Top>
+        <Top>0.05in</Top>
         <Left>0.69011in</Left>
-        <Height>0.25in</Height>
+        <Height>0.20in</Height>
         <Width>6.73176in</Width>
         <ZIndex>2</ZIndex>
         <Style>
@@ -4684,7 +4684,7 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DSSysRpt</DataSetName>
-        <Top>0.27812in</Top>
+        <Top>0.27in</Top>
         <Left>0.70224in</Left>
         <Height>1.75in</Height>
         <Width>6.71963in</Width>
@@ -4695,7 +4695,7 @@
           </Border>
         </Style>
       </Tablix>
-    <Rectangle Name="RectBlankSysSpace"><Top>2.04in</Top><Left>0.26424in</Left><Height>1.35in</Height><Width>7.86875in</Width><Style><Border><Style>None</Style></Border></Style></Rectangle></ReportItems>
+    <Rectangle Name="RectBlankSysSpace"><Top>2.04in</Top><Left>0.70in</Left><Height>1.35in</Height><Width>6.72in</Width><Style><Border><Style>None</Style></Border></Style></Rectangle></ReportItems>
     <Height>10.35in</Height>
     <Style>
       <Border>
