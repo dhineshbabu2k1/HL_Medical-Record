@@ -123,7 +123,7 @@ namespace MedicalRecord.Data_Access
           string Stool_Colour, string Stool_FormConsistency, string Stool_VisibleBlood, string Stool_OccultBlood, string Stool_Reaction, string Stool_ReducingSubstances,
           string BacDysentery_Specimen = "", string BacDysentery_Consistency = "", string BacDysentery_Mucus = "", string BacDysentery_Culture = "", string BacDysentery_GramStain = "", string BacDysentery_BiochemicalId = "", string BacDysentery_AntibioticSusceptibility = "", string BacDysentery_FinalReport = "",
           string BioTyphoid_Specimen = "", string BioTyphoid_Culture = "", string BioTyphoid_OrganismIsolated = "", string BioTyphoid_Stain = "", string BioTyphoid_BiochemicalId = "", string BioTyphoid_Serotyping = "", string BioTyphoid_AntibioticSusceptibility = "", string BioTyphoid_FinalInterpretation = "",
-          string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "")
+          string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "", string VitaminD = "", string VitaminB12 = "")
         {
             try
             {
@@ -361,6 +361,8 @@ namespace MedicalRecord.Data_Access
                 cmd.Parameters.Add(new SqlParameter("@SerumChloride", SerumChloride));
                 cmd.Parameters.Add(new SqlParameter("@SerumCalcium", SerumCalcium));
                 cmd.Parameters.Add(new SqlParameter("@BUN", BUN));
+                cmd.Parameters.Add(new SqlParameter("@VitaminD", VitaminD));
+                cmd.Parameters.Add(new SqlParameter("@VitaminB12", VitaminB12));
 
                 cmd.Parameters.Add(new SqlParameter("@Task", "InsertPart1"));
                 if (Conn.State == ConnectionState.Closed)
@@ -423,7 +425,7 @@ namespace MedicalRecord.Data_Access
           string Stool_Colour, string Stool_FormConsistency, string Stool_VisibleBlood, string Stool_OccultBlood, string Stool_Reaction, string Stool_ReducingSubstances,
           string BacDysentery_Specimen = "", string BacDysentery_Consistency = "", string BacDysentery_Mucus = "", string BacDysentery_Culture = "", string BacDysentery_GramStain = "", string BacDysentery_BiochemicalId = "", string BacDysentery_AntibioticSusceptibility = "", string BacDysentery_FinalReport = "",
           string BioTyphoid_Specimen = "", string BioTyphoid_Culture = "", string BioTyphoid_OrganismIsolated = "", string BioTyphoid_Stain = "", string BioTyphoid_BiochemicalId = "", string BioTyphoid_Serotyping = "", string BioTyphoid_AntibioticSusceptibility = "", string BioTyphoid_FinalInterpretation = "",
-          string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "")
+          string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "", string VitaminD = "", string VitaminB12 = "")
         {
             try
             {
@@ -661,6 +663,8 @@ namespace MedicalRecord.Data_Access
                 cmd.Parameters.Add(new SqlParameter("@SerumChloride", SerumChloride));
                 cmd.Parameters.Add(new SqlParameter("@SerumCalcium", SerumCalcium));
                 cmd.Parameters.Add(new SqlParameter("@BUN", BUN));
+                cmd.Parameters.Add(new SqlParameter("@VitaminD", VitaminD));
+                cmd.Parameters.Add(new SqlParameter("@VitaminB12", VitaminB12));
 
                 cmd.Parameters.Add(new SqlParameter("@Task", "UpdatePart1"));
                 if (Conn.State == ConnectionState.Closed)

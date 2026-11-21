@@ -108,6 +108,10 @@ namespace MedicalRecord
         public static double SerumCalciumEnd = 10.6;
         public static double GBUNStart = 8.10;
         public static double GBUNEnd = 19.87;
+        public static double GVitaminDStart = 30.0;
+        public static double GVitaminDEnd = 100.0;
+        public static double GVitaminB12Start = 197.0;
+        public static double GVitaminB12End = 771.0;
         
 
 
@@ -289,6 +293,14 @@ namespace MedicalRecord
                     {
                         GBUNStart = double.Parse(dt.Rows[0]["BUNStart"].ToString());
                         GBUNEnd = double.Parse(dt.Rows[0]["BUNEnd"].ToString());
+                    }
+
+                    if (dt.Columns.Contains("VitaminDStart") && dt.Rows[0]["VitaminDStart"] != DBNull.Value)
+                    {
+                        double.TryParse(dt.Rows[0]["VitaminDStart"].ToString(), out GVitaminDStart);
+                        double.TryParse(dt.Rows[0]["VitaminDEnd"].ToString(), out GVitaminDEnd);
+                        double.TryParse(dt.Rows[0]["VitaminB12Start"].ToString(), out GVitaminB12Start);
+                        double.TryParse(dt.Rows[0]["VitaminB12End"].ToString(), out GVitaminB12End);
                     }
 
                 }              

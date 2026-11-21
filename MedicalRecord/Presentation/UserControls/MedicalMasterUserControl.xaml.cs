@@ -633,6 +633,8 @@ namespace MedicalRecord.Presentation.UserControls
                     if (dt.Columns.Contains("SerumPotassium")) txtserumpotassium.Text = dt.Rows[0]["SerumPotassium"].ToString();
                     if (dt.Columns.Contains("SerumChloride")) txtserumchloride.Text = dt.Rows[0]["SerumChloride"].ToString();
                     if (dt.Columns.Contains("SerumCalcium")) txtserumcalcium.Text = dt.Rows[0]["SerumCalcium"].ToString();
+                    if (dt.Columns.Contains("VitaminD")) txtVitaminD.Text = dt.Rows[0]["VitaminD"].ToString();
+                    if (dt.Columns.Contains("VitaminB12")) txtVitaminB12.Text = dt.Rows[0]["VitaminB12"].ToString();
                     cmbHepatitisA.Text = dt.Rows[0]["Hepatitis_A"].ToString();
                     cmbHepatitisB.Text = dt.Rows[0]["Hepatitis_B"].ToString();
                     cmbStoolColour.Text = dt.Rows[0]["Stool_Colour"].ToString();
@@ -1067,6 +1069,8 @@ namespace MedicalRecord.Presentation.UserControls
                     if (dt.Columns.Contains("SerumPotassium")) txtserumpotassium.Text = dt.Rows[0]["SerumPotassium"].ToString();
                     if (dt.Columns.Contains("SerumChloride")) txtserumchloride.Text = dt.Rows[0]["SerumChloride"].ToString();
                     if (dt.Columns.Contains("SerumCalcium")) txtserumcalcium.Text = dt.Rows[0]["SerumCalcium"].ToString();
+                    if (dt.Columns.Contains("VitaminD")) txtVitaminD.Text = dt.Rows[0]["VitaminD"].ToString();
+                    if (dt.Columns.Contains("VitaminB12")) txtVitaminB12.Text = dt.Rows[0]["VitaminB12"].ToString();
                     cmbHepatitisA.Text = dt.Rows[0]["Hepatitis_A"].ToString();
                     cmbHepatitisB.Text = dt.Rows[0]["Hepatitis_B"].ToString();
                     cmbStoolColour.Text = dt.Rows[0]["Stool_Colour"].ToString();
@@ -1470,6 +1474,8 @@ namespace MedicalRecord.Presentation.UserControls
                 txtserumchloride.Text = "";
                 txtserumcalcium.Text = "";
                 txtpsa.Text = "";
+                txtVitaminD.Text = "";
+                txtVitaminB12.Text = "";
 
                 /*Urine Analysis*/
                 cmbcolor.Text = "PALE YELLOW";
@@ -1922,6 +1928,24 @@ namespace MedicalRecord.Presentation.UserControls
                 double caStart = Utilities.SerumCalciumStart + 0.2;
                 double caEnd = Utilities.SerumCalciumEnd - 0.2;
                 txtserumcalcium.Text = Math.Round(caStart + rand.NextDouble() * (caEnd - caStart), 1).ToString("0.0");
+
+                // 25-OH Vitamin D (30 - 100 ng/mL) -> Safe inner range (32 - 98)
+                rand = new Random();
+                int vitDStart = (int)Math.Round(Utilities.GVitaminDStart + 2);
+                int vitDEnd = (int)Math.Round(Utilities.GVitaminDEnd - 2);
+                if (vitDEnd > vitDStart)
+                    txtVitaminD.Text = rand.Next(vitDStart, vitDEnd + 1).ToString();
+                else
+                    txtVitaminD.Text = "32";
+
+                // Vitamin B-12 (197 - 771 pg/mL) -> Safe inner range (199 - 769)
+                rand = new Random();
+                int vitB12Start = (int)Math.Round(Utilities.GVitaminB12Start + 2);
+                int vitB12End = (int)Math.Round(Utilities.GVitaminB12End - 2);
+                if (vitB12End > vitB12Start)
+                    txtVitaminB12.Text = rand.Next(vitB12Start, vitB12End + 1).ToString();
+                else
+                    txtVitaminB12.Text = "199";
                 
             }
             catch (Exception ex)
@@ -1968,6 +1992,8 @@ namespace MedicalRecord.Presentation.UserControls
                 txtserumchloride.Text = "";
                 txtserumcalcium.Text = "";
                 txtpsa.Text = "";
+                txtVitaminD.Text = "";
+                txtVitaminB12.Text = "";
 
             }
             catch (Exception ex)
@@ -2015,6 +2041,8 @@ namespace MedicalRecord.Presentation.UserControls
                 txtserumpotassium.Text = "0";
                 txtserumchloride.Text = "0";
                 txtserumcalcium.Text = "0";
+                txtVitaminD.Text = "0";
+                txtVitaminB12.Text = "0";
             }
             catch (Exception ex)
             {
@@ -2060,6 +2088,8 @@ namespace MedicalRecord.Presentation.UserControls
                 txtserumchloride.Text = "";
                 txtserumcalcium.Text = "";
                 txtpsa.Text = "";
+                txtVitaminD.Text = "";
+                txtVitaminB12.Text = "";
             }
             catch (Exception ex)
             {
@@ -2857,7 +2887,7 @@ namespace MedicalRecord.Presentation.UserControls
                        GetLoadedVal("BacUrine_YeastCells"), GetLoadedVal("BacUrine_Culture"), GetLoadedVal("BacUrine_CultureSensitivity"),
                        cmbStoolColour.Text, cmbStoolFormConsistency.Text, cmbStoolVisibleBlood.Text, cmbStoolOccultBlood.Text, cmbStoolReaction.Text, cmbStoolReducingSubstances.Text,
                        GetLoadedVal("BacDysentery_Specimen"), GetLoadedVal("BacDysentery_Consistency"), GetLoadedVal("BacDysentery_Mucus"), GetLoadedVal("BacDysentery_Culture"), GetLoadedVal("BacDysentery_GramStain"), GetLoadedVal("BacDysentery_BiochemicalId"), GetLoadedVal("BacDysentery_AntibioticSusceptibility"), GetLoadedVal("BacDysentery_FinalReport"),
-                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text, txtbun.Text);
+                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text, txtbun.Text, txtVitaminD.Text, txtVitaminB12.Text);
 
 
                     if (result == true)
@@ -2893,7 +2923,7 @@ namespace MedicalRecord.Presentation.UserControls
                        GetLoadedVal("BacUrine_YeastCells"), GetLoadedVal("BacUrine_Culture"), GetLoadedVal("BacUrine_CultureSensitivity"),
                        cmbStoolColour.Text, cmbStoolFormConsistency.Text, cmbStoolVisibleBlood.Text, cmbStoolOccultBlood.Text, cmbStoolReaction.Text, cmbStoolReducingSubstances.Text,
                        GetLoadedVal("BacDysentery_Specimen"), GetLoadedVal("BacDysentery_Consistency"), GetLoadedVal("BacDysentery_Mucus"), GetLoadedVal("BacDysentery_Culture"), GetLoadedVal("BacDysentery_GramStain"), GetLoadedVal("BacDysentery_BiochemicalId"), GetLoadedVal("BacDysentery_AntibioticSusceptibility"), GetLoadedVal("BacDysentery_FinalReport"),
-                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text, txtbun.Text);
+                       GetLoadedVal("BioTyphoid_Specimen"), GetLoadedVal("BioTyphoid_Culture"), GetLoadedVal("BioTyphoid_OrganismIsolated"), GetLoadedVal("BioTyphoid_Stain"), GetLoadedVal("BioTyphoid_BiochemicalId"), GetLoadedVal("BioTyphoid_Serotyping"), GetLoadedVal("BioTyphoid_AntibioticSusceptibility"), GetLoadedVal("BioTyphoid_FinalInterpretation"), txtserumsodium.Text, txtserumpotassium.Text, txtserumchloride.Text, txtserumcalcium.Text, txtbun.Text, txtVitaminD.Text, txtVitaminB12.Text);
                     if (result == true)
                     {
                         clear();

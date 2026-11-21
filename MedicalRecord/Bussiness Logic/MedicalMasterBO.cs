@@ -76,7 +76,7 @@ namespace MedicalRecord.Bussiness_Logic
             string Stool_Colour, string Stool_FormConsistency, string Stool_VisibleBlood, string Stool_OccultBlood, string Stool_Reaction, string Stool_ReducingSubstances,
             string BacDysentery_Specimen = "", string BacDysentery_Consistency = "", string BacDysentery_Mucus = "", string BacDysentery_Culture = "", string BacDysentery_GramStain = "", string BacDysentery_BiochemicalId = "", string BacDysentery_AntibioticSusceptibility = "", string BacDysentery_FinalReport = "",
             string BioTyphoid_Specimen = "", string BioTyphoid_Culture = "", string BioTyphoid_OrganismIsolated = "", string BioTyphoid_Stain = "", string BioTyphoid_BiochemicalId = "", string BioTyphoid_Serotyping = "", string BioTyphoid_AntibioticSusceptibility = "", string BioTyphoid_FinalInterpretation = "",
-            string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "")
+            string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "", string VitaminD = "", string VitaminB12 = "")
         {
             try
             {
@@ -119,7 +119,7 @@ namespace MedicalRecord.Bussiness_Logic
              BacUrine_YeastCells, BacUrine_Culture, BacUrine_CultureSensitivity,
              Stool_Colour, Stool_FormConsistency, Stool_VisibleBlood, Stool_OccultBlood, Stool_Reaction, Stool_ReducingSubstances,
              BacDysentery_Specimen, BacDysentery_Consistency, BacDysentery_Mucus, BacDysentery_Culture, BacDysentery_GramStain, BacDysentery_BiochemicalId, BacDysentery_AntibioticSusceptibility, BacDysentery_FinalReport,
-             BioTyphoid_Specimen, BioTyphoid_Culture, BioTyphoid_OrganismIsolated, BioTyphoid_Stain, BioTyphoid_BiochemicalId, BioTyphoid_Serotyping, BioTyphoid_AntibioticSusceptibility, BioTyphoid_FinalInterpretation, SerumSodium, SerumPotassium, SerumChloride, SerumCalcium, BUN);
+             BioTyphoid_Specimen, BioTyphoid_Culture, BioTyphoid_OrganismIsolated, BioTyphoid_Stain, BioTyphoid_BiochemicalId, BioTyphoid_Serotyping, BioTyphoid_AntibioticSusceptibility, BioTyphoid_FinalInterpretation, SerumSodium, SerumPotassium, SerumChloride, SerumCalcium, BUN, VitaminD, VitaminB12);
                 return true;
             }
             catch (Exception ex)
@@ -170,7 +170,7 @@ namespace MedicalRecord.Bussiness_Logic
             string Stool_Colour, string Stool_FormConsistency, string Stool_VisibleBlood, string Stool_OccultBlood, string Stool_Reaction, string Stool_ReducingSubstances,
             string BacDysentery_Specimen = "", string BacDysentery_Consistency = "", string BacDysentery_Mucus = "", string BacDysentery_Culture = "", string BacDysentery_GramStain = "", string BacDysentery_BiochemicalId = "", string BacDysentery_AntibioticSusceptibility = "", string BacDysentery_FinalReport = "",
             string BioTyphoid_Specimen = "", string BioTyphoid_Culture = "", string BioTyphoid_OrganismIsolated = "", string BioTyphoid_Stain = "", string BioTyphoid_BiochemicalId = "", string BioTyphoid_Serotyping = "", string BioTyphoid_AntibioticSusceptibility = "", string BioTyphoid_FinalInterpretation = "",
-            string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "")
+            string SerumSodium = "", string SerumPotassium = "", string SerumChloride = "", string SerumCalcium = "", string BUN = "", string VitaminD = "", string VitaminB12 = "")
         {
             try
             {
@@ -213,7 +213,7 @@ namespace MedicalRecord.Bussiness_Logic
              BacUrine_YeastCells, BacUrine_Culture, BacUrine_CultureSensitivity,
              Stool_Colour, Stool_FormConsistency, Stool_VisibleBlood, Stool_OccultBlood, Stool_Reaction, Stool_ReducingSubstances,
              BacDysentery_Specimen, BacDysentery_Consistency, BacDysentery_Mucus, BacDysentery_Culture, BacDysentery_GramStain, BacDysentery_BiochemicalId, BacDysentery_AntibioticSusceptibility, BacDysentery_FinalReport,
-             BioTyphoid_Specimen, BioTyphoid_Culture, BioTyphoid_OrganismIsolated, BioTyphoid_Stain, BioTyphoid_BiochemicalId, BioTyphoid_Serotyping, BioTyphoid_AntibioticSusceptibility, BioTyphoid_FinalInterpretation, SerumSodium, SerumPotassium, SerumChloride, SerumCalcium, BUN);
+             BioTyphoid_Specimen, BioTyphoid_Culture, BioTyphoid_OrganismIsolated, BioTyphoid_Stain, BioTyphoid_BiochemicalId, BioTyphoid_Serotyping, BioTyphoid_AntibioticSusceptibility, BioTyphoid_FinalInterpretation, SerumSodium, SerumPotassium, SerumChloride, SerumCalcium, BUN, VitaminD, VitaminB12);
                 return true;
             }
             catch (Exception ex)

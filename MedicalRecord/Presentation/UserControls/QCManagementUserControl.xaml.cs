@@ -866,8 +866,14 @@ private void GeneralDetbind()
 
                         bool isCBRE = (company != null && company.ToUpper().Contains("CBRE"))
                             || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
+                        bool isSenvion = (company != null && company.ToUpper().Contains("SENVION"))
+                            || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("SENVION"));
 
-                        if (isCBRE)
+                        if (isSenvion)
+                        {
+                            SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_Senvion_F.rdlc");
+                        }
+                        else if (isCBRE)
 
                         {
 
@@ -1029,7 +1035,16 @@ private void GeneralDetbind()
 
                     bool isABCD_L1 = company.StartsWith("ABCD");
                     bool isCBRE_L1 = company.ToUpper().Contains("CBRE");
-                    if (isCBRE_L1)
+                    bool isSenvion_L1 = company.ToUpper().Contains("SENVION")
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("SENVION"));
+                    if (isSenvion_L1)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogo_Senvion.rdlc";
+                        ReportParameter[] param = new ReportParameter[1];
+                        param[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
+                    }
+                    else if (isCBRE_L1)
                     {
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_CBRE.rdlc";
                         ReportParameter[] param = new ReportParameter[1];
@@ -1252,7 +1267,13 @@ private void GeneralDetbind()
 
                     bool isABCD_L2 = company.ToUpper().StartsWith("ABCD");
                     bool isCBRE_L2 = company.ToUpper().Contains("CBRE");
-                    if (isCBRE_L2)
+                    bool isSenvion_L2 = company.ToUpper().Contains("SENVION")
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("SENVION"));
+                    if (isSenvion_L2)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2withlogo_Senvion.rdlc";
+                    }
+                    else if (isCBRE_L2)
                     {
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_SH_Logo_2.rdlc";
                     }
@@ -1784,7 +1805,16 @@ private void GeneralDetbind()
                     bool isABCD_US = company.ToUpper().StartsWith("ABCD");
                     bool isCBRE_US = (company != null && company.ToUpper().Contains("CBRE"))
                         || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
-                    if (isCBRE_US)
+                    bool isSenvion_US = (company != null && company.ToUpper().Contains("SENVION"))
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("SENVION"));
+                    if (isSenvion_US)
+                    {
+                        SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptUrine_Senvion.rdlc");
+                        ReportParameter[] paramUrine = new ReportParameter[1];
+                        paramUrine[0] = new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(paramUrine); } catch { }
+                    }
+                    else if (isCBRE_US)
                     {
                         SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptUrineStool_CBRE.rdlc");
                         ReportParameter[] paramUrine = new ReportParameter[1];
@@ -2431,8 +2461,17 @@ private void GeneralDetbind()
                     bool checkval = (ChkHeader.IsChecked == true);
                     bool isCBRE_Sys = company.ToUpper().Contains("CBRE")
                         || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("CBRE"));
+                    bool isSenvion_Sys = company.ToUpper().Contains("SENVION")
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().Contains("SENVION"));
 
-                    if (isCBRE_Sys)
+                    if (isSenvion_Sys)
+                    {
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSysRep_Senvion.rdlc";
+                        ReportParameter[] param = new ReportParameter[1];
+                        param[0] = new ReportParameter("HeaderHidden", (!checkval).ToString().ToLower());
+                        try { reportViewer.LocalReport.SetParameters(param); } catch { }
+                    }
+                    else if (isCBRE_Sys)
                     {
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSysRep_CBRE.rdlc";
                         ReportParameter[] param = new ReportParameter[1];
