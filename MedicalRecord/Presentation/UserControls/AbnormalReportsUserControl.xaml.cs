@@ -1606,10 +1606,19 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                             lft = DTHidden.Rows[0]["LFT"].ToString();
                     }
 
+                    int empAge = 0;
+                    int parsedEmpAge = 0;
+                    if (ds.Tables[0].Columns.Contains("Age") && int.TryParse(ds.Tables[0].Rows[0]["Age"].ToString(), out parsedEmpAge))
+                    {
+                        empAge = parsedEmpAge;
+                    }
+                    bool ageUpto35 = (empAge > 0 && empAge <= 35);
+
                     try { reportViewer.LocalReport.SetParameters(new ReportParameter("BloodSugar", bs)); } catch { }
                     try { reportViewer.LocalReport.SetParameters(new ReportParameter("Lipid", lip)); } catch { }
                     try { reportViewer.LocalReport.SetParameters(new ReportParameter("LFT", lft)); } catch { }
                     try { reportViewer.LocalReport.SetParameters(new ReportParameter("HeaderHidden", (!headerCheck).ToString().ToLower())); } catch { }
+                    try { reportViewer.LocalReport.SetParameters(new ReportParameter("AgeUpto35", ageUpto35.ToString().ToLower())); } catch { }
 
 
 
