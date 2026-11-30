@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+<?xml version='1.0' encoding='utf-8'?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DSLabRpt2">
       <ConnectionProperties>
@@ -4646,7 +4646,7 @@
           </Border>
         </Style>
       </Image>
-      <Tablix Name="Tablix4">
+      <Rectangle Name="Rect_Tablix4"><ReportItems><Line Name="VLine_Rect_Tablix4"><Height>1.38542in</Height><Width>0in</Width><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Line Name="HLine_Rect_Tablix4"><Height>0in</Height><Width>6.40375in</Width><ZIndex>1</ZIndex><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Tablix Name="Tablix4">
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
@@ -4736,18 +4736,15 @@
             <TablixMember />
           </TablixMembers>
         </TablixRowHierarchy>
-        <Top>0.46259in</Top>
-        <Left>0.63428in</Left>
         <Height>1.38542in</Height>
         <Width>6.40375in</Width>
-        <ZIndex>4</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
-      <Image Name="Image8">
+      <ZIndex>2</ZIndex><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Tablix>
+      </ReportItems><KeepTogether>true</KeepTogether><Top>0.46259in</Top><Left>0.63428in</Left><Height>1.38542in</Height><Width>6.40375in</Width><ZIndex>4</ZIndex><Style><Border><Style>None</Style></Border></Style></Rectangle><Image Name="Image8">
         <Source>Embedded</Source>
         <Value>Sign</Value>
         <Sizing>FitProportional</Sizing>
@@ -4809,22 +4806,19 @@
           <PaddingBottom>2pt</PaddingBottom>
         </Style>
       </Textbox>
-      <Image Name="Image7">
+      <Rectangle Name="Rect_Image7"><ReportItems><Line Name="VLine_Rect_Image7"><Height>6.16503in</Height><Width>0in</Width><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Line Name="HLine_Rect_Image7"><Height>0in</Height><Width>1.09041in</Width><ZIndex>1</ZIndex><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Image Name="Image7">
         <Source>Embedded</Source>
         <Value>pi3</Value>
         <Sizing>FitProportional</Sizing>
-        <Top>2.8965in</Top>
-        <Left>0.04095in</Left>
         <Height>6.16503in</Height>
         <Width>1.09041in</Width>
-        <ZIndex>8</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
-      </Image>
-    </ReportItems>
+      <ZIndex>2</ZIndex><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Image>
+    </ReportItems><KeepTogether>true</KeepTogether><Top>2.8965in</Top><Left>0.04095in</Left><Height>6.16503in</Height><Width>1.09041in</Width><ZIndex>8</ZIndex><Style><Border><Style>None</Style></Border></Style></Rectangle></ReportItems>
     <Height>9.70802in</Height>
     <Style />
   </Body>
@@ -4838,7 +4832,7 @@
         </Values>
       </DefaultValue>
       <Prompt>HeaderHidden</Prompt>
-    </ReportParameter>
+    <AllowBlank>true</AllowBlank></ReportParameter>
   </ReportParameters>
 
   <Width>7.67231in</Width>

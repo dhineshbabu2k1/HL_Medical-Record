@@ -1901,6 +1901,7 @@ private void GeneralDetbind()
                     }
 
 
+                    Utilities.SetHeaderHiddenIfSupported(reportViewer, headerCheck);
 
                     reportViewer.RefreshReport();
 

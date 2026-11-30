@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+<?xml version='1.0' encoding='utf-8'?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DsCategory">
       <ConnectionProperties>
@@ -1254,7 +1254,7 @@
           <PaddingBottom>2pt</PaddingBottom>
         </Style>
       </Textbox>
-      <Tablix Name="Tablix1">
+      <Rectangle Name="Rect_Tablix1"><ReportItems><Line Name="VLine_Rect_Tablix1"><Height>1.38542in</Height><Width>0in</Width><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Line Name="HLine_Rect_Tablix1"><Height>0in</Height><Width>6.10771in</Width><ZIndex>1</ZIndex><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Tablix Name="Tablix1">
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
@@ -1345,32 +1345,27 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DSCategory</DataSetName>
-        <Top>0.29875in</Top>
-        <Left>1.14359in</Left>
         <Height>1.38542in</Height>
         <Width>6.10771in</Width>
-        <ZIndex>3</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
-      <Image Name="Image5">
+      <ZIndex>2</ZIndex><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Tablix>
+      </ReportItems><KeepTogether>true</KeepTogether><Top>0.29875in</Top><Left>1.14359in</Left><Height>1.38542in</Height><Width>6.10771in</Width><ZIndex>3</ZIndex><Style><Border><Style>None</Style></Border></Style></Rectangle><Rectangle Name="Rect_Image5"><ReportItems><Line Name="VLine_Rect_Image5"><Height>7.11295in</Height><Width>0in</Width><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Line Name="HLine_Rect_Image5"><Height>0in</Height><Width>1.09041in</Width><ZIndex>1</ZIndex><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Image Name="Image5">
         <Source>Embedded</Source>
         <Value>pi3</Value>
         <Sizing>FitProportional</Sizing>
-        <Top>3.50094in</Top>
         <Height>7.11295in</Height>
         <Width>1.09041in</Width>
-        <ZIndex>4</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
-      </Image>
-      <Textbox Name="Textbox240">
+      <ZIndex>2</ZIndex><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Image>
+      </ReportItems><KeepTogether>true</KeepTogether><Top>3.50094in</Top><Height>7.11295in</Height><Width>1.09041in</Width><ZIndex>4</ZIndex><Style><Border><Style>None</Style></Border></Style></Rectangle><Textbox Name="Textbox240">
         <CanGrow>true</CanGrow>
         <KeepTogether>true</KeepTogether>
         <Paragraphs>
@@ -2610,7 +2605,7 @@
   </Body>
   <ReportParameters>
     <ReportParameter Name="HeaderHidden">
-      <DataType>String</DataType>
+      <DataType>Boolean</DataType>
       <Nullable>true</Nullable>
       <DefaultValue>
         <Values>
@@ -2618,7 +2613,7 @@
         </Values>
       </DefaultValue>
       <Prompt>HeaderHidden</Prompt>
-    </ReportParameter>
+    <AllowBlank>true</AllowBlank></ReportParameter>
   </ReportParameters>
   <Width>7.56959in</Width>
   <Page>

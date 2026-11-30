@@ -3025,7 +3025,7 @@
           </TablixMembers>
         </TablixRowHierarchy>
             <Visibility>
-              <Hidden>=IIF(Parameters!HeaderHidden.Value = true, true, false)</Hidden>
+              <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
             </Visibility>
         <Height>1.38542in</Height>
         <Width>6.40375in</Width>
@@ -3142,7 +3142,7 @@
             <Width>0.92374in</Width>
             <ZIndex>2</ZIndex>
             <Visibility>
-              <Hidden>=IIF(Parameters!HeaderHidden.Value = true, true, false)</Hidden>
+              <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
             </Visibility>
             <Style>
               <Border>
@@ -3176,7 +3176,7 @@
         </Values>
       </DefaultValue>
       <Prompt>HeaderHidden</Prompt>
-    </ReportParameter>
+    <AllowBlank>true</AllowBlank></ReportParameter>
   </ReportParameters>
   <Width>7.67231in</Width>
   <Page>

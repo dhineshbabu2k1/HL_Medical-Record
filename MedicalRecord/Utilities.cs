@@ -28,6 +28,27 @@ namespace MedicalRecord
         public static bool MPassCheck = false;
         public static int companycode = 0;
 
+        /// <summary>
+        /// Sets the HeaderHidden RDLC parameter when the currently loaded report defines it.
+        /// </summary>
+        public static void SetHeaderHiddenIfSupported(Microsoft.Reporting.WinForms.ReportViewer reportViewer, bool isHeaderVisible)
+        {
+            if (reportViewer == null) return;
+            try
+            {
+                if (reportViewer.LocalReport.GetParameters()["HeaderHidden"] != null)
+                {
+                    Microsoft.Reporting.WinForms.ReportParameter[] param = new Microsoft.Reporting.WinForms.ReportParameter[1];
+                    param[0] = new Microsoft.Reporting.WinForms.ReportParameter("HeaderHidden", (!isHeaderVisible).ToString().ToLower());
+                    reportViewer.LocalReport.SetParameters(param);
+                }
+            }
+            catch (Exception ex)
+            {
+                WriteLog(DateTime.Now + " : " + ex.StackTrace + Environment.NewLine + ex.Message);
+            }
+        }
+
 
         /*Medicalmaster Dynamic Values for heamogram*/
         public static double Ghb_malebelow28start;

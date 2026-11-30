@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+<?xml version='1.0' encoding='utf-8'?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DSLabRpt2">
       <ConnectionProperties>
@@ -5415,7 +5415,7 @@
             <Width>6.40375in</Width>
             <ZIndex>2</ZIndex>
             <Visibility>
-              <Hidden>=IIF(Parameters!HeaderHidden.Value = true, true, false)</Hidden>
+              <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
             </Visibility>
             <Style>
               <Border>
@@ -5467,7 +5467,7 @@
             <Width>1.09041in</Width>
             <ZIndex>2</ZIndex>
             <Visibility>
-              <Hidden>=IIF(Parameters!HeaderHidden.Value = true, true, false)</Hidden>
+              <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
             </Visibility>
             <Style>
               <Border>
@@ -5930,7 +5930,7 @@
         </Values>
       </DefaultValue>
       <Prompt>HeaderHidden</Prompt>
-    </ReportParameter>
+    <AllowBlank>true</AllowBlank></ReportParameter>
     <ReportParameter Name="BloodSugar">
       <DataType>String</DataType>
       <Nullable>true</Nullable>

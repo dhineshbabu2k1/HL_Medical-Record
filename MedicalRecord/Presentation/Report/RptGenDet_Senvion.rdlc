@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DsCategory">
@@ -4936,7 +4937,7 @@
                   <CellContents>
                     <Image Name="Image3">
                       <Source>Embedded</Source>
-                      <Value>pi2</Value>
+                      <Value>p1</Value>
                       <Sizing>FitProportional</Sizing>
                       <Style>
                         <Border>
@@ -4979,7 +4980,7 @@
                   <CellContents>
                     <Image Name="Image2">
                       <Source>Embedded</Source>
-                      <Value>p1</Value>
+                      <Value>pi2</Value>
                       <Sizing>FitProportional</Sizing>
                       <Style>
                         <Border>
@@ -5007,7 +5008,7 @@
         </TablixRowHierarchy>
         <DataSetName>DSCategory</DataSetName>
         <Top>0.10in</Top>
-        <Left>0.69271in</Left>
+        <Left>1.13208in</Left>
         <Height>1.25in</Height>
         <Width>6.10771in</Width>
         <ZIndex>7</ZIndex>
@@ -5017,21 +5018,7 @@
           </Border>
         </Style>
       <Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Tablix>
-      <Image Name="ImageHeaderLine">
-        <Source>Embedded</Source>
-        <Value>pi3</Value>
-        <Sizing>FitProportional</Sizing>
-        <Top>1.38in</Top>
-        <Height>0.05in</Height>
-        <Width>6.72917in</Width>
-        <ZIndex>8</ZIndex>
-        <Style>
-          <Border>
-            <Style>None</Style>
-          </Border>
-        </Style>
-      <Left>0.69271in</Left><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Image>
-      </ReportItems>
+      <Rectangle Name="Rect_Image5"><ReportItems><Line Name="VLine_Rect_Image5"><Height>7.00in</Height><Width>0in</Width><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Line Name="HLine_Rect_Image5"><Height>0in</Height><Width>1.09041in</Width><ZIndex>1</ZIndex><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Image Name="Image5"><Source>Embedded</Source><Value>pi3</Value><Sizing>FitProportional</Sizing><Height>7.00in</Height><Width>1.09041in</Width><ZIndex>2</ZIndex><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility><Style><Border><Style>None</Style></Border></Style></Image></ReportItems><KeepTogether>true</KeepTogether><Top>3.10in</Top><Left>0in</Left><Height>7.00in</Height><Width>1.09041in</Width><ZIndex>18</ZIndex><Style><Border><Style>None</Style></Border></Style></Rectangle></ReportItems>
     <Height>10.45in</Height>
     <Style>
       <Border>

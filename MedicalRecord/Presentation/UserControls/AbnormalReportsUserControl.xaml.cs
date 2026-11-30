@@ -756,19 +756,7 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
 
 
-                        if (!headerCheck)
-
-                        {
-
-                            ReportParameter[] param = new ReportParameter[1];
-
-                            param[0] = new ReportParameter("HeaderHidden", "False");
-
-
-
-                            try { reportViewer.LocalReport.SetParameters(param); } catch { }
-
-                        }
+                        Utilities.SetHeaderHiddenIfSupported(reportViewer, headerCheck);
 
                     }
 
@@ -777,6 +765,8 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     {
 
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGenDetLogoAAVIN.rdlc";
+
+                        Utilities.SetHeaderHiddenIfSupported(reportViewer, headerCheck);
 
                     }
 
@@ -934,29 +924,9 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
                     {
 
-                        if (headerCheck)
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGeneralDetailwithlogo.rdlc";
 
-                        {
-
-                            reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGeneralDetailwithlogo.rdlc";
-
-                        }
-
-                        else
-
-                        {
-
-                            reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptGeneralDetailwithlogo.rdlc";
-
-                            ReportParameter[] param = new ReportParameter[1];
-
-                            param[0] = new ReportParameter("HeaderHidden", "False");
-
-
-
-                            try { reportViewer.LocalReport.SetParameters(param); } catch { }
-
-                        }
+                        Utilities.SetHeaderHiddenIfSupported(reportViewer, headerCheck);
 
                     }
 
@@ -1368,6 +1338,8 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     }
 
 
+
+                    Utilities.SetHeaderHiddenIfSupported(reportViewer, headerCheck);
 
                     reportViewer.RefreshReport();
 
@@ -2217,6 +2189,8 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
                     //reportViewer.LocalReport.SetParameters(param);
 
+                    Utilities.SetHeaderHiddenIfSupported(reportViewer, ChkHeader.IsChecked == true);
+
                     reportViewer.RefreshReport();
 
                     savePath = filepath + "\\Fitness.pdf";
@@ -2346,6 +2320,8 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     //param[2] = new ReportParameter("LFT", lft);
 
                     //reportViewer.LocalReport.SetParameters(param);
+
+                    Utilities.SetHeaderHiddenIfSupported(reportViewer, ChkHeader.IsChecked == true);
 
                     reportViewer.RefreshReport();
 
@@ -2542,6 +2518,8 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                     }
 
 
+
+                    Utilities.SetHeaderHiddenIfSupported(reportViewer, ChkHeader.IsChecked == true);
 
                     reportViewer.RefreshReport();
 

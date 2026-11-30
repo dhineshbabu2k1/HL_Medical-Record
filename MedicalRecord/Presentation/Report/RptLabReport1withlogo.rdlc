@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+<?xml version='1.0' encoding='utf-8'?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DSLabrpt1">
       <ConnectionProperties>
@@ -169,11 +169,10 @@
   </DataSets>
   <Body>
     <ReportItems>
-      <Image Name="Image5">
+      <Rectangle Name="Rect_Image5"><ReportItems><Line Name="VLine_Rect_Image5"><Height>6.16503in</Height><Width>0in</Width><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Line Name="HLine_Rect_Image5"><Height>0in</Height><Width>1.09041in</Width><ZIndex>1</ZIndex><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Image Name="Image5">
         <Source>Embedded</Source>
         <Value>pi3</Value>
         <Sizing>FitProportional</Sizing>
-        <Top>2.97999in</Top>
         <Height>6.16503in</Height>
         <Width>1.09041in</Width>
         <Style>
@@ -181,8 +180,8 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Image>
-      <Tablix Name="Tablix2">
+      <ZIndex>2</ZIndex><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Image>
+      </ReportItems><KeepTogether>true</KeepTogether><Top>2.97999in</Top><Height>6.16503in</Height><Width>1.09041in</Width><Style><Border><Style>None</Style></Border></Style></Rectangle><Tablix Name="Tablix2">
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
@@ -4096,7 +4095,7 @@
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
+      <Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Tablix>
       <Image Name="Image4">
         <Source>Embedded</Source>
         <Value>HLCert</Value>
@@ -4893,7 +4892,7 @@
       </Border>
     </Style>
   </Body>
-  <Width>7.4788in</Width>
+  <ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><AllowBlank>true</AllowBlank><Prompt>HeaderHidden</Prompt><DefaultValue><Values><Value>false</Value></Values></DefaultValue></ReportParameter></ReportParameters><Width>7.4788in</Width>
   <Page>
     <PageWidth>8.27in</PageWidth>
     <LeftMargin>0.14961in</LeftMargin>

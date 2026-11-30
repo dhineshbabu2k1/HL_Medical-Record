@@ -169,11 +169,10 @@
   </DataSets>
   <Body>
     <ReportItems>
-      <Image Name="Image5">
+      <Rectangle Name="Rect_Image5"><ReportItems><Line Name="VLine_Rect_Image5"><Height>6.16503in</Height><Width>0in</Width><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Line Name="HLine_Rect_Image5"><Height>0in</Height><Width>1.09041in</Width><ZIndex>1</ZIndex><Style><Border><Color>White</Color><Style>None</Style></Border></Style></Line><Image Name="Image5">
         <Source>Embedded</Source>
         <Value>pi3</Value>
         <Sizing>FitProportional</Sizing>
-        <Top>2.97999in</Top>
         <Height>6.16503in</Height>
         <Width>1.09041in</Width>
         <Style>
@@ -181,8 +180,8 @@
             <Style>None</Style>
           </Border>
         </Style>
-      <Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility></Image>
-      <Tablix Name="Tablix2">
+      <Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden></Visibility><ZIndex>2</ZIndex></Image>
+      </ReportItems><KeepTogether>true</KeepTogether><Top>2.97999in</Top><Height>6.16503in</Height><Width>1.09041in</Width><Style><Border><Style>None</Style></Border></Style></Rectangle><Tablix Name="Tablix2">
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
@@ -5317,4 +5316,4 @@ AqLYzRM0ekqCgqAuVqUU1AUABEgAVyUgFEfiUBMf5MZHHozknLenoelMb690GtTma2V5bM6v+TaTesn0
   </EmbeddedImages>
   <rd:ReportID>88918fda-12ad-4beb-b9e6-aaa439a1a48a</rd:ReportID>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
-<ReportParameters><ReportParameter Name="HeaderHidden"><DataType>String</DataType><Nullable>true</Nullable><AllowBlank>true</AllowBlank><Prompt>ReportParameter1</Prompt></ReportParameter></ReportParameters></Report>
+<ReportParameters><ReportParameter Name="HeaderHidden"><DataType>Boolean</DataType><Nullable>true</Nullable><AllowBlank>true</AllowBlank><Prompt>ReportParameter1</Prompt><DefaultValue><Values><Value>false</Value></Values></DefaultValue></ReportParameter></ReportParameters></Report>
