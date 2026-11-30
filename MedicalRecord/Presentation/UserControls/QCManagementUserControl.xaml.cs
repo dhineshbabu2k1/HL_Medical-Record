@@ -84,7 +84,20 @@ namespace MedicalRecord.Presentation.UserControls
 
             cmbcompname.Text = Properties.Settings.Default.CompName;
 
-
+            // Restore QC checkbox settings
+            ChkHeader.IsChecked = (Properties.Settings.Default.QC_ChkHeader == "true");
+            ChkFB.IsChecked    = (Properties.Settings.Default.QC_ChkFB == "true");
+            ChkL1.IsChecked    = (Properties.Settings.Default.QC_ChkL1 == "true");
+            ChkL2.IsChecked    = (Properties.Settings.Default.QC_ChkL2 == "true");
+            ChkL3.IsChecked    = (Properties.Settings.Default.QC_ChkL3 == "true");
+            ChkL4.IsChecked    = (Properties.Settings.Default.QC_ChkL4 == "true");
+            ChkL5.IsChecked    = (Properties.Settings.Default.QC_ChkL5 == "true");
+            ChkL6.IsChecked    = (Properties.Settings.Default.QC_ChkL6 == "true");
+            ChkUri.IsChecked   = (Properties.Settings.Default.QC_ChkUri == "true");
+            ChkAud.IsChecked   = (Properties.Settings.Default.QC_ChkAud == "true");
+            ChkPFT.IsChecked   = (Properties.Settings.Default.QC_ChkPFT == "true");
+            ChkXRay.IsChecked  = (Properties.Settings.Default.QC_ChkXRay == "true");
+            ChkFit.IsChecked   = (Properties.Settings.Default.QC_ChkFit == "true");
 
             if (Conn.State == ConnectionState.Closed)
 
@@ -304,6 +317,8 @@ namespace MedicalRecord.Presentation.UserControls
 
                 Properties.Settings.Default.Save();
 
+                SaveQCSettings();
+
             }
 
             catch (Exception ex)
@@ -333,6 +348,8 @@ namespace MedicalRecord.Presentation.UserControls
                 Properties.Settings.Default.CompName = cmbcompname.Text;
 
                 Properties.Settings.Default.Save();
+
+                SaveQCSettings();
 
             }
 
@@ -3070,6 +3087,8 @@ private void GeneralDetbind()
 
             }
 
+            SaveQCSettings();
+
         }
 
 
@@ -4464,6 +4483,8 @@ private void GeneralDetbind()
 
             ChkFit.IsChecked = true;
 
+            SaveQCSettings();
+
         }
 
 
@@ -4496,6 +4517,26 @@ private void GeneralDetbind()
 
             ChkFit.IsChecked = false;
 
+            SaveQCSettings();
+
+        }
+
+        private void SaveQCSettings()
+        {
+            Properties.Settings.Default.QC_ChkHeader = (ChkHeader.IsChecked == true) ? "true" : "false";
+            Properties.Settings.Default.QC_ChkFB     = (ChkFB.IsChecked == true)     ? "true" : "false";
+            Properties.Settings.Default.QC_ChkL1     = (ChkL1.IsChecked == true)     ? "true" : "false";
+            Properties.Settings.Default.QC_ChkL2     = (ChkL2.IsChecked == true)     ? "true" : "false";
+            Properties.Settings.Default.QC_ChkL3     = (ChkL3.IsChecked == true)     ? "true" : "false";
+            Properties.Settings.Default.QC_ChkL4     = (ChkL4.IsChecked == true)     ? "true" : "false";
+            Properties.Settings.Default.QC_ChkL5     = (ChkL5.IsChecked == true)     ? "true" : "false";
+            Properties.Settings.Default.QC_ChkL6     = (ChkL6.IsChecked == true)     ? "true" : "false";
+            Properties.Settings.Default.QC_ChkUri    = (ChkUri.IsChecked == true)    ? "true" : "false";
+            Properties.Settings.Default.QC_ChkAud    = (ChkAud.IsChecked == true)    ? "true" : "false";
+            Properties.Settings.Default.QC_ChkPFT    = (ChkPFT.IsChecked == true)    ? "true" : "false";
+            Properties.Settings.Default.QC_ChkXRay   = (ChkXRay.IsChecked == true)   ? "true" : "false";
+            Properties.Settings.Default.QC_ChkFit    = (ChkFit.IsChecked == true)    ? "true" : "false";
+            Properties.Settings.Default.Save();
         }
 
     }

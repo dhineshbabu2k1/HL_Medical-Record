@@ -146,5 +146,287 @@ namespace MedicalRecord.Properties {
                 return ((string)(this["gamesa_2016ConnectionString"]));
             }
         }
+
+        // QC Management checkboxes
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkHeader {
+            get { return ((string)(this["QC_ChkHeader"])); }
+            set { this["QC_ChkHeader"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkFB {
+            get { return ((string)(this["QC_ChkFB"])); }
+            set { this["QC_ChkFB"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkL1 {
+            get { return ((string)(this["QC_ChkL1"])); }
+            set { this["QC_ChkL1"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkL2 {
+            get { return ((string)(this["QC_ChkL2"])); }
+            set { this["QC_ChkL2"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkL3 {
+            get { return ((string)(this["QC_ChkL3"])); }
+            set { this["QC_ChkL3"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkL4 {
+            get { return ((string)(this["QC_ChkL4"])); }
+            set { this["QC_ChkL4"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkL5 {
+            get { return ((string)(this["QC_ChkL5"])); }
+            set { this["QC_ChkL5"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkL6 {
+            get { return ((string)(this["QC_ChkL6"])); }
+            set { this["QC_ChkL6"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkUri {
+            get { return ((string)(this["QC_ChkUri"])); }
+            set { this["QC_ChkUri"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkAud {
+            get { return ((string)(this["QC_ChkAud"])); }
+            set { this["QC_ChkAud"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkPFT {
+            get { return ((string)(this["QC_ChkPFT"])); }
+            set { this["QC_ChkPFT"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkXRay {
+            get { return ((string)(this["QC_ChkXRay"])); }
+            set { this["QC_ChkXRay"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string QC_ChkFit {
+            get { return ((string)(this["QC_ChkFit"])); }
+            set { this["QC_ChkFit"] = value; }
+        }
+
+        // Abnormal Reports settings
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string ABN_CompName {
+            get { return ((string)(this["ABN_CompName"])); }
+            set { this["ABN_CompName"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string ABN_CompCode {
+            get { return ((string)(this["ABN_CompCode"])); }
+            set { this["ABN_CompCode"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string ABN_CompNam {
+            get { return ((string)(this["ABN_CompNam"])); }
+            set { this["ABN_CompNam"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("D:")]
+        public string ABN_Drive {
+            get { return ((string)(this["ABN_Drive"])); }
+            set { this["ABN_Drive"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public string ABN_From {
+            get { return ((string)(this["ABN_From"])); }
+            set { this["ABN_From"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public string ABN_To {
+            get { return ((string)(this["ABN_To"])); }
+            set { this["ABN_To"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public string ABN_PdfType {
+            get { return ((string)(this["ABN_PdfType"])); }
+            set { this["ABN_PdfType"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public string ABN_FolderLayout {
+            get { return ((string)(this["ABN_FolderLayout"])); }
+            set { this["ABN_FolderLayout"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("true")]
+        public string ABN_ChkHeader {
+            get { return ((string)(this["ABN_ChkHeader"])); }
+            set { this["ABN_ChkHeader"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkGen1 {
+            get { return ((string)(this["ABN_ChkGen1"])); }
+            set { this["ABN_ChkGen1"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkGen2 {
+            get { return ((string)(this["ABN_ChkGen2"])); }
+            set { this["ABN_ChkGen2"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkL1 {
+            get { return ((string)(this["ABN_ChkL1"])); }
+            set { this["ABN_ChkL1"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkL2 {
+            get { return ((string)(this["ABN_ChkL2"])); }
+            set { this["ABN_ChkL2"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkL3 {
+            get { return ((string)(this["ABN_ChkL3"])); }
+            set { this["ABN_ChkL3"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkL4 {
+            get { return ((string)(this["ABN_ChkL4"])); }
+            set { this["ABN_ChkL4"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkL5 {
+            get { return ((string)(this["ABN_ChkL5"])); }
+            set { this["ABN_ChkL5"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkL6 {
+            get { return ((string)(this["ABN_ChkL6"])); }
+            set { this["ABN_ChkL6"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkUri {
+            get { return ((string)(this["ABN_ChkUri"])); }
+            set { this["ABN_ChkUri"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkAud {
+            get { return ((string)(this["ABN_ChkAud"])); }
+            set { this["ABN_ChkAud"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkPFT {
+            get { return ((string)(this["ABN_ChkPFT"])); }
+            set { this["ABN_ChkPFT"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkXRay {
+            get { return ((string)(this["ABN_ChkXRay"])); }
+            set { this["ABN_ChkXRay"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("false")]
+        public string ABN_ChkFit {
+            get { return ((string)(this["ABN_ChkFit"])); }
+            set { this["ABN_ChkFit"] = value; }
+        }
     }
 }

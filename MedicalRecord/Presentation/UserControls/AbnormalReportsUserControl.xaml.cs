@@ -97,14 +97,56 @@ namespace MedicalRecord.Presentation.UserControls
 
             cmbCompNam.Text = Properties.Settings.Default.CompName;
 
-            cmbcompname.Text = "SGRE";
+            // Restore Abnormal Reports settings
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_CompName))
+                cmbcompname.Text = Properties.Settings.Default.ABN_CompName;
+            else
+                cmbcompname.Text = "SGRE";
 
-            cmbDrive.Text = "D:";
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_CompCode))
+                cmbCompanycode.Text = Properties.Settings.Default.ABN_CompCode;
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_CompNam))
+                cmbCompNam.Text = Properties.Settings.Default.ABN_CompNam;
+
+            cmbDrive.Text = !string.IsNullOrEmpty(Properties.Settings.Default.ABN_Drive)
+                ? Properties.Settings.Default.ABN_Drive : "D:";
 
             bindcomboplant();
 
-            if (cmbPdfType != null) cmbPdfType.SelectedIndex = 0;
-            if (cmbFolderLayout != null) cmbFolderLayout.SelectedIndex = 0;
+            if (cmbPdfType != null)
+            {
+                int pdfIdx = 0;
+                int.TryParse(Properties.Settings.Default.ABN_PdfType, out pdfIdx);
+                cmbPdfType.SelectedIndex = pdfIdx;
+            }
+            if (cmbFolderLayout != null)
+            {
+                int flIdx = 0;
+                int.TryParse(Properties.Settings.Default.ABN_FolderLayout, out flIdx);
+                cmbFolderLayout.SelectedIndex = flIdx;
+            }
+
+            // Restore txt range
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_From))
+                txtFrom.Text = Properties.Settings.Default.ABN_From;
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_To))
+                txtTo.Text = Properties.Settings.Default.ABN_To;
+
+            // Restore checkboxes
+            ChkHeader.IsChecked = (Properties.Settings.Default.ABN_ChkHeader != "false");
+            ChkGen1.IsChecked   = (Properties.Settings.Default.ABN_ChkGen1 == "true");
+            ChkGen2.IsChecked   = (Properties.Settings.Default.ABN_ChkGen2 == "true");
+            ChkL1.IsChecked     = (Properties.Settings.Default.ABN_ChkL1 == "true");
+            ChkL2.IsChecked     = (Properties.Settings.Default.ABN_ChkL2 == "true");
+            ChkL3.IsChecked     = (Properties.Settings.Default.ABN_ChkL3 == "true");
+            ChkL4.IsChecked     = (Properties.Settings.Default.ABN_ChkL4 == "true");
+            ChkL5.IsChecked     = (Properties.Settings.Default.ABN_ChkL5 == "true");
+            ChkL6.IsChecked     = (Properties.Settings.Default.ABN_ChkL6 == "true");
+            ChkUri.IsChecked    = (Properties.Settings.Default.ABN_ChkUri == "true");
+            ChkAud.IsChecked    = (Properties.Settings.Default.ABN_ChkAud == "true");
+            ChkPFT.IsChecked    = (Properties.Settings.Default.ABN_ChkPFT == "true");
+            ChkXRay.IsChecked   = (Properties.Settings.Default.ABN_ChkXRay == "true");
+            ChkFit.IsChecked    = (Properties.Settings.Default.ABN_ChkFit == "true");
 
 
 
@@ -284,6 +326,7 @@ namespace MedicalRecord.Presentation.UserControls
                 lblFolderLayout.Visibility = isMerged ? Visibility.Visible : Visibility.Collapsed;
                 cmbFolderLayout.Visibility = isMerged ? Visibility.Visible : Visibility.Collapsed;
             }
+            SaveABNSettings();
         }
 
                 public static void SetReportResource(LocalReport report, string resourceName)
@@ -516,6 +559,8 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
             try
 
             {
+
+                SaveABNSettings();
 
                 tbkstatus.Visibility = Visibility.Visible;
 
@@ -8196,11 +8241,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 bindcomboplant();
 
-                //Properties.Settings.Default.CompCode = cmbCompanycode.Text;
-
-                //Properties.Settings.Default.CompName = cmbCompNam.Text;
-
-                //Properties.Settings.Default.Save();
+                SaveABNSettings();
 
             }
 
@@ -8228,11 +8269,7 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 bindcomboplant();
 
-                //Properties.Settings.Default.CompCode = cmbCompanycode.Text;
-
-                //Properties.Settings.Default.CompName = cmbCompNam.Text;
-
-                //Properties.Settings.Default.Save();
+                SaveABNSettings();
 
             }
 
@@ -8335,6 +8372,8 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
             try
 
             {
+
+                SaveABNSettings();
 
                 if (cmbCompanycode.Text.Trim() == "" || cmbCompNam.Text.Trim() == "")
 
@@ -9315,6 +9354,8 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
             ChkL6.IsChecked = true;
 
+            SaveABNSettings();
+
         }
 
 
@@ -9349,6 +9390,39 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
             ChkL6.IsChecked = false;
 
+            SaveABNSettings();
+
+        }
+
+        private void SaveABNSettings()
+        {
+            try
+            {
+                Properties.Settings.Default.ABN_CompName     = cmbcompname.Text ?? "";
+                Properties.Settings.Default.ABN_CompCode     = cmbCompanycode.Text ?? "";
+                Properties.Settings.Default.ABN_CompNam      = cmbCompNam.Text ?? "";
+                Properties.Settings.Default.ABN_Drive        = cmbDrive.Text ?? "D:";
+                Properties.Settings.Default.ABN_From         = txtFrom.Text ?? "1";
+                Properties.Settings.Default.ABN_To           = txtTo.Text ?? "2";
+                Properties.Settings.Default.ABN_PdfType      = (cmbPdfType != null) ? cmbPdfType.SelectedIndex.ToString() : "0";
+                Properties.Settings.Default.ABN_FolderLayout = (cmbFolderLayout != null) ? cmbFolderLayout.SelectedIndex.ToString() : "0";
+                Properties.Settings.Default.ABN_ChkHeader    = (ChkHeader.IsChecked == true)  ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkGen1      = (ChkGen1.IsChecked == true)    ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkGen2      = (ChkGen2.IsChecked == true)    ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkL1        = (ChkL1.IsChecked == true)      ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkL2        = (ChkL2.IsChecked == true)      ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkL3        = (ChkL3.IsChecked == true)      ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkL4        = (ChkL4.IsChecked == true)      ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkL5        = (ChkL5.IsChecked == true)      ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkL6        = (ChkL6.IsChecked == true)      ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkUri       = (ChkUri.IsChecked == true)     ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkAud       = (ChkAud.IsChecked == true)     ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkPFT       = (ChkPFT.IsChecked == true)     ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkXRay      = (ChkXRay.IsChecked == true)    ? "true" : "false";
+                Properties.Settings.Default.ABN_ChkFit       = (ChkFit.IsChecked == true)     ? "true" : "false";
+                Properties.Settings.Default.Save();
+            }
+            catch { }
         }
 
     }
