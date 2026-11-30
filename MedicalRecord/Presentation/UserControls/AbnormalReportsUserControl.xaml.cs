@@ -324,6 +324,14 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                 string refNum = drr["Ref_No"] != null ? drr["Ref_No"].ToString().Trim() : "";
                 empid = drr["emp_ID"] != null ? drr["emp_ID"].ToString().Trim() : "";
                 refno = ""; // Legacy SP relies on empty refno to query by empid
+                if (drr.Table.Columns.Contains("CompanyCode") && drr["CompanyCode"] != null && !string.IsNullOrWhiteSpace(drr["CompanyCode"].ToString()))
+                {
+                    companycode = drr["CompanyCode"].ToString().Trim();
+                }
+                else if (!string.IsNullOrWhiteSpace(cmbCompanycode.Text))
+                {
+                    companycode = cmbCompanycode.Text.Trim();
+                }
                 string rawLastName = drr["LastName"] != null ? drr["LastName"].ToString() : "";
                 string safeLastName = string.Join("_", rawLastName.Split(System.IO.Path.GetInvalidFileNameChars()));
                 string empBaseName = refNum + "_" + safeLastName.Trim() + "_" + empid.Trim();
@@ -514,6 +522,17 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -775,11 +794,15 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                             {
                                 reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSSysRpt", dsSys.Tables[0]));
                             }
+                            else
+                            {
+                                reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSSysRpt", ds.Tables[0]));
+                            }
                             SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_Senvion_F.rdlc");
                         }
                         else
                         {
-                            SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGeneralDetailwithlogo.rdlc");
+                            SetReportResource(reportViewer.LocalReport, "MedicalRecord.Presentation.Report.RptGenDet_Senvion.rdlc");
                         }
 
                         ReportParameter[] param = new ReportParameter[1];
@@ -3408,6 +3431,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -3481,6 +3515,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -3556,6 +3601,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -3629,6 +3685,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -3704,6 +3771,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -3777,6 +3855,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -3852,6 +3941,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -3925,6 +4025,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -4000,6 +4111,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -4074,6 +4196,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -4147,6 +4280,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -4226,6 +4370,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -4299,6 +4454,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -4374,6 +4540,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -4447,6 +4624,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -4522,6 +4710,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -4595,6 +4794,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -4670,6 +4880,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -4743,6 +4964,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -4818,6 +5050,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -4891,6 +5134,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -4966,6 +5220,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -5039,6 +5304,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -5116,6 +5392,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -5191,6 +5478,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -6634,6 +6932,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -7006,6 +7315,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
 
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
+
 
 
                 if (dt.Rows.Count > 0)
@@ -7067,6 +7387,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 
@@ -7291,6 +7622,17 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 dt = new DataTable();
 
                 dt = ObjOrgBO.getcombobindDetails("Getsubcompany", cmbcompname.Text);
+
+                if (dt.Rows.Count == 0 && !string.IsNullOrWhiteSpace(cmbcompname.Text))
+                {
+                    dt = new DataTable();
+                    dt.Columns.Add("OrgName");
+                    dt.Columns.Add("PlantName");
+                    DataRow newRow = dt.NewRow();
+                    newRow["OrgName"] = cmbcompname.Text;
+                    newRow["PlantName"] = !string.IsNullOrWhiteSpace(cmbCompanycode.Text) ? cmbCompanycode.Text : cmbcompname.Text;
+                    dt.Rows.Add(newRow);
+                }
 
 
 

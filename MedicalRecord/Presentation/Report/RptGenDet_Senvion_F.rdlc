@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DsCategory">
@@ -5099,42 +5098,6 @@
           <PaddingBottom>2pt</PaddingBottom>
         </Style>
       </Textbox>
-      <Textbox Name="Textbox261">
-        <CanGrow>true</CanGrow>
-        <KeepTogether>true</KeepTogether>
-        <Paragraphs>
-          <Paragraph>
-            <TextRuns>
-              <TextRun>
-                <Value>New No. 6/11, Nachiappan Street, Mahalingapuram, Chennai - 600 034.
-Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
-                <Style>
-                  <FontWeight>Bold</FontWeight>
-                </Style>
-              </TextRun>
-            </TextRuns>
-            <Style />
-          </Paragraph>
-        </Paragraphs>
-        <rd:DefaultName>Textbox261</rd:DefaultName>
-        <Top>10in</Top>
-        <Left>0.71685in</Left>
-        <Height>0.44695in</Height>
-        <Width>4.82179in</Width>
-        <ZIndex>12</ZIndex>
-        <Visibility>
-          <Hidden>=IIF(Parameters!HeaderHidden.Value = true, true, false)</Hidden>
-        </Visibility>
-        <Style>
-          <Border>
-            <Style>None</Style>
-          </Border>
-          <PaddingLeft>2pt</PaddingLeft>
-          <PaddingRight>2pt</PaddingRight>
-          <PaddingTop>2pt</PaddingTop>
-          <PaddingBottom>2pt</PaddingBottom>
-        </Style>
-      </Textbox>
       <Tablix Name="Tablix9">
         <TablixBody>
           <TablixColumns>
@@ -5629,24 +5592,6 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
           </Border>
         </Style>
       </Tablix>
-      <Image Name="Image5">
-        <Source>Embedded</Source>
-        <Value>Logo1</Value>
-        <Sizing>FitProportional</Sizing>
-        <Top>9.85in</Top>
-        <Left>6.21309in</Left>
-        <Height>0.57837in</Height>
-        <Width>0.96622in</Width>
-        <ZIndex>14</ZIndex>
-        <Visibility>
-          <Hidden>=IIF(Parameters!HeaderHidden.Value = true, true, false)</Hidden>
-        </Visibility>
-        <Style>
-          <Border>
-            <Style>None</Style>
-          </Border>
-        </Style>
-      </Image>
       <Tablix Name="Tablix10">
         <TablixBody>
           <TablixColumns>
@@ -7880,7 +7825,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox236</rd:DefaultName>
-        <Top>10.65in</Top>
+        <Top>10.55in</Top>
         <Left>0.69271in</Left>
         <Height>0.25in</Height>
         <Width>6.73176in</Width>
@@ -9310,7 +9255,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DSSysRpt</DataSetName>
-        <Top>10.8in</Top>
+        <Top>10.95in</Top>
         <Left>0.69271in</Left>
         <Height>2.7616in</Height>
         <Width>6.72302in</Width>
@@ -9342,7 +9287,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
                   <CellContents>
                     <Image Name="Image3">
                       <Source>Embedded</Source>
-                      <Value>p1</Value>
+                      <Value>pi2</Value>
                       <Sizing>FitProportional</Sizing>
                       <Style>
                         <Border>
@@ -9385,7 +9330,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
                   <CellContents>
                     <Image Name="Image2">
                       <Source>Embedded</Source>
-                      <Value>pi2</Value>
+                      <Value>p1</Value>
                       <Sizing>FitProportional</Sizing>
                       <Style>
                         <Border>

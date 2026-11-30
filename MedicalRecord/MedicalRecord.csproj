@@ -462,6 +462,7 @@
     <EmbeddedResource Include="Presentation\Report\RptGenDet_Ingeteam_F.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGenDet_CBRE_F.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGenDet_Senvion_F.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptGenDet_Senvion.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptSysRep_CBRE.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptSysRep_Senvion.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_CBRE.rdlc" />
