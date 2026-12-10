@@ -1166,6 +1166,8 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     savePath = filepath + "\\Lab_1.pdf";
 
                     string company = cmbcompname.Text;
+                    string ChildCompany = cmbCompNam.Text;
+                    bool isTirumalaL1 = !string.IsNullOrEmpty(ChildCompany) && ChildCompany.StartsWith("TIRUMALA");
 
                     // || Companyname.ToUpper().StartsWith("POWERMECH")
 
@@ -1248,11 +1250,17 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
                     }
 
-                    else if (company.StartsWith("Tir"))
+                    else if (isTirumalaL1)
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_Logo_3.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_Tirumala.rdlc";
+                        DataSet dsLab2 = ObjcatBo.getCatDetBO(_Calendar.DisplayDate, empid, refno, "GetLabrpt2", companycode);
+                        if (dsLab2 == null || dsLab2.Tables.Count == 0 || !dsLab2.Tables[0].Columns.Contains("HBSAg"))
+                        {
+                            throw new System.InvalidOperationException("The Tirumala Lab 2 result does not contain the HBSAg field required by Lab 1.");
+                        }
+                        reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DSLabRpt2", dsLab2.Tables[0]));
 
                     }
 
@@ -1374,7 +1382,7 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
 
 
-                    if (!headerCheck && !isCBRE_L1 && !isSenvion_L1)
+                    if (!headerCheck && !isCBRE_L1 && !isSenvion_L1 && !isTirumalaL1)
 
                     {
 
@@ -1508,7 +1516,7 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
                     }
 
-                    else if (company.StartsWith("Tir"))
+                    else if (company.StartsWith("TIRUMALA"))
 
                     {
 
@@ -2449,6 +2457,7 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     savePath = filepath + "\\General_2.pdf";
 
                     string company = cmbcompname.Text;
+                    string ChildCompany = cmbCompNam.Text;
                     bool headerCheck = (ChkHeader.IsChecked == true);
                     bool isCBRE_Sys = company.ToUpper().Contains("CBRE")
                         || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().Contains("CBRE"))
@@ -2483,11 +2492,11 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
                     }
 
-                    else if (company.StartsWith("Tir"))
+                    else if (ChildCompany.StartsWith("TIRUMALA"))
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSysRep_4.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptSystemicReport_Tirumala.rdlc";
 
                     }
 

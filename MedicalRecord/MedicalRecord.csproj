@@ -434,6 +434,7 @@
     <EmbeddedResource Include="Presentation\Report\RptFit_Logo_Tiru.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptSysRep_4.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Tirumala.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_3.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptFitness_Logo_SowDiag.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_Logo_SowDiag.rdlc" />
@@ -498,6 +499,7 @@
     <EmbeddedResource Include="Presentation\Report\RptSystemicReport_Zuka.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1withlogo_2.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptSystemicReport.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptSystemicReport_Tirumala.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptGenDetLogoAAVIN.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptChemicalAllergywithlogo.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2withlogoV.rdlc">
