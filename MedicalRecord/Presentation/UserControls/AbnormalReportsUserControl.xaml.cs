@@ -1469,6 +1469,8 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSLabRpt2", ds.Tables[0]));
 
                     string company = cmbcompname.Text;
+                    string ChildCompany = cmbCompNam.Text;
+                    bool isTirumalaL2 = !string.IsNullOrEmpty(ChildCompany) && ChildCompany.StartsWith("TIRUMALA");
 
 
 
@@ -1516,11 +1518,11 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
 
                     }
 
-                    else if (company.StartsWith("TIRUMALA"))
+                    else if (isTirumalaL2)
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_Logo_3.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_Tirumala.rdlc";
 
                     }
 
@@ -1629,7 +1631,7 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     {
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2withlogo_Senvion.rdlc";
                     }
-                    else if (!isZigma && !isCBRE_L2 && !isABCD_L2 && !headerCheck)
+                    else if (!isZigma && !isCBRE_L2 && !isABCD_L2 && !isTirumalaL2 && !headerCheck)
 
                     {
 
@@ -2321,10 +2323,20 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSLabRpt2", ds.Tables[0]));
 
                     bool headerCheck = (ChkHeader.IsChecked == true);
+                    string ChildCompany = cmbCompNam.Text;
+                    bool isTirumalaXray = !string.IsNullOrEmpty(ChildCompany) && ChildCompany.StartsWith("TIRUMALA");
 
 
 
-                    if (cmbcompname.Text.ToUpper().Contains("INGETEAM")
+                    if (isTirumalaXray)
+
+                    {
+
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptXRay_SH_Logo_1.rdlc";
+
+                    }
+
+                    else if (cmbcompname.Text.ToUpper().Contains("INGETEAM")
 
                         || (!string.IsNullOrEmpty(Companyname) && (Companyname.ToUpper().Contains("INGETEAM") ))
 

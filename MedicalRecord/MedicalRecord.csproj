@@ -436,6 +436,7 @@
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_3.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Tirumala.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport2_Tirumala.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptFitness_Logo_SowDiag.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptUrineStool_Logo_SowDiag.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptPFT_Logo_SowDiag.rdlc" />
