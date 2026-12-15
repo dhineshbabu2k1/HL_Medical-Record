@@ -922,7 +922,7 @@ private void GeneralDetbind()
 
                         }
 
-                        else if (company.StartsWith("Tir"))
+                        else if (company.StartsWith("TIRUMALA"))
 
                         {
 
@@ -1148,11 +1148,23 @@ private void GeneralDetbind()
 
                     }
 
-                    else if (company.StartsWith("TIR"))
+                    else if (company.StartsWith("TIRUMALA") || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().StartsWith("TIRUMALA")))
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabRep1_Tir.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_Tirumala.rdlc";
+                        DataSet dsLab2 = ObjcatBo.getCatDetBO(_Calendar.DisplayDate, empid, refno, "GetLabrpt2", cmbCompanycode.Text);
+                        if (dsLab2 != null && dsLab2.Tables.Count > 0 && dsLab2.Tables[0].Columns.Contains("HBSAg"))
+                        {
+                            reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSLabRpt2", dsLab2.Tables[0]));
+                        }
+                        else
+                        {
+                            DataTable dtFallback = new DataTable();
+                            dtFallback.Columns.Add("HBSAg");
+                            dtFallback.Rows.Add("");
+                            reportViewer.LocalReport.DataSources.Add(new Microsoft.Reporting.WinForms.ReportDataSource("DSLabRpt2", dtFallback));
+                        }
 
                     }
 
@@ -1354,11 +1366,11 @@ private void GeneralDetbind()
 
                     }
 
-                    else if (company.StartsWith("Tir"))
+                    else if (company.ToUpper().StartsWith("TIRUMALA") || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().StartsWith("TIRUMALA")))
 
                     {
 
-                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_Tir.rdlc";
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport2_Tirumala.rdlc";
 
                     }
 
@@ -2046,7 +2058,7 @@ private void GeneralDetbind()
 
 
 
-                    bool hideHeader = !headerCheck || company.StartsWith("ENV") || company.StartsWith("TIR") || company.StartsWith("UNITED BREWERIES - ARANVOYAL");
+                    bool hideHeader = !headerCheck || company.StartsWith("ENV") || company.StartsWith("TIRUMALA") || company.StartsWith("UNITED BREWERIES - ARANVOYAL");
 
                     ReportParameter[] xrayParam = new ReportParameter[1];
 

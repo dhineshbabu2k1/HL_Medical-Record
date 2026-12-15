@@ -4062,9 +4062,6 @@
         <Height>0.6617in</Height>
         <Width>0.96622in</Width>
         <ZIndex>5</ZIndex>
-        <Visibility>
-          <Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", true, false)</Hidden>
-        </Visibility>
 
         <Style>
           <Border>
