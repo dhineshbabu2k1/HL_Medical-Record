@@ -4125,7 +4125,7 @@ Tel: 044 3500 7966 E-Mail: care@heartlineindia.com</Value>
           </Border>
         </Style>
       </Image>
-    </ReportItems>
+    <Rectangle Name="rectHeaderPlaceholder"><KeepTogether>true</KeepTogether><ReportItems><Textbox Name="txtHeaderSpace"><CanGrow>false</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>.</Value><Style><Color>White</Color><FontSize>1pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0in</Top><Left>0in</Left><Height>0.1in</Height><Width>0.1in</Width><Style><Border><Style>None</Style></Border></Style></Textbox></ReportItems><Top>0.36835in</Top><Left>0.6207in</Left><Height>1.16667in</Height><Width>6.8581in</Width><ZIndex>2</ZIndex><Visibility><Hidden>=IIF(Parameters!HeaderHidden.Value = true or Parameters!HeaderHidden.Value = "true", false, true)</Hidden></Visibility><Style><Border><Style>None</Style></Border></Style></Rectangle></ReportItems>
     <Height>10.2675in</Height>
     <Style />
   </Body>
