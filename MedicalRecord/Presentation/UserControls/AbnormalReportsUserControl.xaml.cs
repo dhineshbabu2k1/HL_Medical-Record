@@ -97,56 +97,65 @@ namespace MedicalRecord.Presentation.UserControls
 
             cmbCompNam.Text = Properties.Settings.Default.CompName;
 
-            // Restore Abnormal Reports settings
-            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_CompName))
-                cmbcompname.Text = Properties.Settings.Default.ABN_CompName;
+            // Restore Abnormal Reports settings from ui_settings.txt (fallback to Properties.Settings.Default)
+            var ui = Utilities.LoadUiSettings();
+            string abnCompName = ui.ContainsKey("ABN_CompName") ? ui["ABN_CompName"] : Properties.Settings.Default.ABN_CompName;
+            string abnCompCode = ui.ContainsKey("ABN_CompCode") ? ui["ABN_CompCode"] : Properties.Settings.Default.ABN_CompCode;
+            string abnCompNam  = ui.ContainsKey("ABN_CompNam")  ? ui["ABN_CompNam"]  : Properties.Settings.Default.ABN_CompNam;
+            string abnDrive    = ui.ContainsKey("ABN_Drive")    ? ui["ABN_Drive"]    : Properties.Settings.Default.ABN_Drive;
+            string abnFrom     = ui.ContainsKey("ABN_From")     ? ui["ABN_From"]     : Properties.Settings.Default.ABN_From;
+            string abnTo       = ui.ContainsKey("ABN_To")       ? ui["ABN_To"]       : Properties.Settings.Default.ABN_To;
+            string abnPdfType  = ui.ContainsKey("ABN_PdfType")  ? ui["ABN_PdfType"]  : Properties.Settings.Default.ABN_PdfType;
+            string abnLayout   = ui.ContainsKey("ABN_FolderLayout") ? ui["ABN_FolderLayout"] : Properties.Settings.Default.ABN_FolderLayout;
+
+            if (!string.IsNullOrEmpty(abnCompName))
+                cmbcompname.Text = abnCompName;
             else
                 cmbcompname.Text = "SGRE";
 
-            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_CompCode))
-                cmbCompanycode.Text = Properties.Settings.Default.ABN_CompCode;
-            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_CompNam))
-                cmbCompNam.Text = Properties.Settings.Default.ABN_CompNam;
+            if (!string.IsNullOrEmpty(abnCompCode))
+                cmbCompanycode.Text = abnCompCode;
+            if (!string.IsNullOrEmpty(abnCompNam))
+                cmbCompNam.Text = abnCompNam;
 
-            cmbDrive.Text = !string.IsNullOrEmpty(Properties.Settings.Default.ABN_Drive)
-                ? Properties.Settings.Default.ABN_Drive : "D:";
+            cmbDrive.Text = !string.IsNullOrEmpty(abnDrive) ? abnDrive : "D:";
 
             bindcomboplant();
 
             if (cmbPdfType != null)
             {
                 int pdfIdx = 0;
-                int.TryParse(Properties.Settings.Default.ABN_PdfType, out pdfIdx);
+                int.TryParse(abnPdfType, out pdfIdx);
                 cmbPdfType.SelectedIndex = pdfIdx;
             }
             if (cmbFolderLayout != null)
             {
                 int flIdx = 0;
-                int.TryParse(Properties.Settings.Default.ABN_FolderLayout, out flIdx);
+                int.TryParse(abnLayout, out flIdx);
                 cmbFolderLayout.SelectedIndex = flIdx;
             }
 
             // Restore txt range
-            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_From))
-                txtFrom.Text = Properties.Settings.Default.ABN_From;
-            if (!string.IsNullOrEmpty(Properties.Settings.Default.ABN_To))
-                txtTo.Text = Properties.Settings.Default.ABN_To;
+            if (!string.IsNullOrEmpty(abnFrom))
+                txtFrom.Text = abnFrom;
+            if (!string.IsNullOrEmpty(abnTo))
+                txtTo.Text = abnTo;
 
             // Restore checkboxes
-            ChkHeader.IsChecked = (Properties.Settings.Default.ABN_ChkHeader != "false");
-            ChkGen1.IsChecked   = (Properties.Settings.Default.ABN_ChkGen1 == "true");
-            ChkGen2.IsChecked   = (Properties.Settings.Default.ABN_ChkGen2 == "true");
-            ChkL1.IsChecked     = (Properties.Settings.Default.ABN_ChkL1 == "true");
-            ChkL2.IsChecked     = (Properties.Settings.Default.ABN_ChkL2 == "true");
-            ChkL3.IsChecked     = (Properties.Settings.Default.ABN_ChkL3 == "true");
-            ChkL4.IsChecked     = (Properties.Settings.Default.ABN_ChkL4 == "true");
-            ChkL5.IsChecked     = (Properties.Settings.Default.ABN_ChkL5 == "true");
-            ChkL6.IsChecked     = (Properties.Settings.Default.ABN_ChkL6 == "true");
-            ChkUri.IsChecked    = (Properties.Settings.Default.ABN_ChkUri == "true");
-            ChkAud.IsChecked    = (Properties.Settings.Default.ABN_ChkAud == "true");
-            ChkPFT.IsChecked    = (Properties.Settings.Default.ABN_ChkPFT == "true");
-            ChkXRay.IsChecked   = (Properties.Settings.Default.ABN_ChkXRay == "true");
-            ChkFit.IsChecked    = (Properties.Settings.Default.ABN_ChkFit == "true");
+            ChkHeader.IsChecked = (ui.ContainsKey("ABN_ChkHeader") ? ui["ABN_ChkHeader"] : Properties.Settings.Default.ABN_ChkHeader) != "false";
+            ChkGen1.IsChecked   = (ui.ContainsKey("ABN_ChkGen1")   ? ui["ABN_ChkGen1"]   : Properties.Settings.Default.ABN_ChkGen1) == "true";
+            ChkGen2.IsChecked   = (ui.ContainsKey("ABN_ChkGen2")   ? ui["ABN_ChkGen2"]   : Properties.Settings.Default.ABN_ChkGen2) == "true";
+            ChkL1.IsChecked     = (ui.ContainsKey("ABN_ChkL1")     ? ui["ABN_ChkL1"]     : Properties.Settings.Default.ABN_ChkL1) == "true";
+            ChkL2.IsChecked     = (ui.ContainsKey("ABN_ChkL2")     ? ui["ABN_ChkL2"]     : Properties.Settings.Default.ABN_ChkL2) == "true";
+            ChkL3.IsChecked     = (ui.ContainsKey("ABN_ChkL3")     ? ui["ABN_ChkL3"]     : Properties.Settings.Default.ABN_ChkL3) == "true";
+            ChkL4.IsChecked     = (ui.ContainsKey("ABN_ChkL4")     ? ui["ABN_ChkL4"]     : Properties.Settings.Default.ABN_ChkL4) == "true";
+            ChkL5.IsChecked     = (ui.ContainsKey("ABN_ChkL5")     ? ui["ABN_ChkL5"]     : Properties.Settings.Default.ABN_ChkL5) == "true";
+            ChkL6.IsChecked     = (ui.ContainsKey("ABN_ChkL6")     ? ui["ABN_ChkL6"]     : Properties.Settings.Default.ABN_ChkL6) == "true";
+            ChkUri.IsChecked    = (ui.ContainsKey("ABN_ChkUri")    ? ui["ABN_ChkUri"]    : Properties.Settings.Default.ABN_ChkUri) == "true";
+            ChkAud.IsChecked    = (ui.ContainsKey("ABN_ChkAud")    ? ui["ABN_ChkAud"]    : Properties.Settings.Default.ABN_ChkAud) == "true";
+            ChkPFT.IsChecked    = (ui.ContainsKey("ABN_ChkPFT")    ? ui["ABN_ChkPFT"]    : Properties.Settings.Default.ABN_ChkPFT) == "true";
+            ChkXRay.IsChecked   = (ui.ContainsKey("ABN_ChkXRay")   ? ui["ABN_ChkXRay"]   : Properties.Settings.Default.ABN_ChkXRay) == "true";
+            ChkFit.IsChecked    = (ui.ContainsKey("ABN_ChkFit")    ? ui["ABN_ChkFit"]    : Properties.Settings.Default.ABN_ChkFit) == "true";
 
 
 
@@ -1329,6 +1338,17 @@ private void ExportEmployeeReports(DataRow drr, string basePlantPath)
                     {
 
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1withlogo_Senvion.rdlc";
+
+                    }
+
+                    else if (company.ToUpper().StartsWith("ENVISION")
+                        || (!string.IsNullOrEmpty(Companyname) && Companyname.ToUpper().StartsWith("ENVISION"))
+                        || (!string.IsNullOrEmpty(companycode) && companycode.ToUpper().StartsWith("ENVISION"))
+                        || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().StartsWith("ENVISION")))
+
+                    {
+
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_Envision.rdlc";
 
                     }
 
@@ -9442,6 +9462,32 @@ try { reportViewer.LocalReport.SetParameters(pSeal); } catch { }
                 Properties.Settings.Default.ABN_ChkXRay      = (ChkXRay.IsChecked == true)    ? "true" : "false";
                 Properties.Settings.Default.ABN_ChkFit       = (ChkFit.IsChecked == true)     ? "true" : "false";
                 Properties.Settings.Default.Save();
+
+                Utilities.SaveUiSettings(new Dictionary<string, string>
+                {
+                    { "ABN_CompName",     Properties.Settings.Default.ABN_CompName },
+                    { "ABN_CompCode",     Properties.Settings.Default.ABN_CompCode },
+                    { "ABN_CompNam",      Properties.Settings.Default.ABN_CompNam },
+                    { "ABN_Drive",        Properties.Settings.Default.ABN_Drive },
+                    { "ABN_From",         Properties.Settings.Default.ABN_From },
+                    { "ABN_To",           Properties.Settings.Default.ABN_To },
+                    { "ABN_PdfType",      Properties.Settings.Default.ABN_PdfType },
+                    { "ABN_FolderLayout", Properties.Settings.Default.ABN_FolderLayout },
+                    { "ABN_ChkHeader",    Properties.Settings.Default.ABN_ChkHeader },
+                    { "ABN_ChkGen1",      Properties.Settings.Default.ABN_ChkGen1 },
+                    { "ABN_ChkGen2",      Properties.Settings.Default.ABN_ChkGen2 },
+                    { "ABN_ChkL1",        Properties.Settings.Default.ABN_ChkL1 },
+                    { "ABN_ChkL2",        Properties.Settings.Default.ABN_ChkL2 },
+                    { "ABN_ChkL3",        Properties.Settings.Default.ABN_ChkL3 },
+                    { "ABN_ChkL4",        Properties.Settings.Default.ABN_ChkL4 },
+                    { "ABN_ChkL5",        Properties.Settings.Default.ABN_ChkL5 },
+                    { "ABN_ChkL6",        Properties.Settings.Default.ABN_ChkL6 },
+                    { "ABN_ChkUri",       Properties.Settings.Default.ABN_ChkUri },
+                    { "ABN_ChkAud",       Properties.Settings.Default.ABN_ChkAud },
+                    { "ABN_ChkPFT",       Properties.Settings.Default.ABN_ChkPFT },
+                    { "ABN_ChkXRay",      Properties.Settings.Default.ABN_ChkXRay },
+                    { "ABN_ChkFit",       Properties.Settings.Default.ABN_ChkFit }
+                });
             }
             catch { }
         }

@@ -84,20 +84,25 @@ namespace MedicalRecord.Presentation.UserControls
 
             cmbcompname.Text = Properties.Settings.Default.CompName;
 
-            // Restore QC checkbox settings
-            ChkHeader.IsChecked = (Properties.Settings.Default.QC_ChkHeader == "true");
-            ChkFB.IsChecked    = (Properties.Settings.Default.QC_ChkFB == "true");
-            ChkL1.IsChecked    = (Properties.Settings.Default.QC_ChkL1 == "true");
-            ChkL2.IsChecked    = (Properties.Settings.Default.QC_ChkL2 == "true");
-            ChkL3.IsChecked    = (Properties.Settings.Default.QC_ChkL3 == "true");
-            ChkL4.IsChecked    = (Properties.Settings.Default.QC_ChkL4 == "true");
-            ChkL5.IsChecked    = (Properties.Settings.Default.QC_ChkL5 == "true");
-            ChkL6.IsChecked    = (Properties.Settings.Default.QC_ChkL6 == "true");
-            ChkUri.IsChecked   = (Properties.Settings.Default.QC_ChkUri == "true");
-            ChkAud.IsChecked   = (Properties.Settings.Default.QC_ChkAud == "true");
-            ChkPFT.IsChecked   = (Properties.Settings.Default.QC_ChkPFT == "true");
-            ChkXRay.IsChecked  = (Properties.Settings.Default.QC_ChkXRay == "true");
-            ChkFit.IsChecked   = (Properties.Settings.Default.QC_ChkFit == "true");
+            // Restore QC settings from ui_settings.txt (fallback to Properties.Settings.Default)
+            var ui = Utilities.LoadUiSettings();
+            if (ui.ContainsKey("QC_CompCode") && !string.IsNullOrEmpty(ui["QC_CompCode"])) cmbCompanycode.Text = ui["QC_CompCode"];
+            if (ui.ContainsKey("QC_CompName") && !string.IsNullOrEmpty(ui["QC_CompName"])) cmbcompname.Text = ui["QC_CompName"];
+            if (ui.ContainsKey("QC_RefNo") && !string.IsNullOrEmpty(ui["QC_RefNo"])) txtrefno.Text = ui["QC_RefNo"];
+
+            ChkHeader.IsChecked = (ui.ContainsKey("QC_ChkHeader") ? ui["QC_ChkHeader"] : Properties.Settings.Default.QC_ChkHeader) == "true";
+            ChkFB.IsChecked     = (ui.ContainsKey("QC_ChkFB")     ? ui["QC_ChkFB"]     : Properties.Settings.Default.QC_ChkFB) == "true";
+            ChkL1.IsChecked     = (ui.ContainsKey("QC_ChkL1")     ? ui["QC_ChkL1"]     : Properties.Settings.Default.QC_ChkL1) == "true";
+            ChkL2.IsChecked     = (ui.ContainsKey("QC_ChkL2")     ? ui["QC_ChkL2"]     : Properties.Settings.Default.QC_ChkL2) == "true";
+            ChkL3.IsChecked     = (ui.ContainsKey("QC_ChkL3")     ? ui["QC_ChkL3"]     : Properties.Settings.Default.QC_ChkL3) == "true";
+            ChkL4.IsChecked     = (ui.ContainsKey("QC_ChkL4")     ? ui["QC_ChkL4"]     : Properties.Settings.Default.QC_ChkL4) == "true";
+            ChkL5.IsChecked     = (ui.ContainsKey("QC_ChkL5")     ? ui["QC_ChkL5"]     : Properties.Settings.Default.QC_ChkL5) == "true";
+            ChkL6.IsChecked     = (ui.ContainsKey("QC_ChkL6")     ? ui["QC_ChkL6"]     : Properties.Settings.Default.QC_ChkL6) == "true";
+            ChkUri.IsChecked    = (ui.ContainsKey("QC_ChkUri")    ? ui["QC_ChkUri"]    : Properties.Settings.Default.QC_ChkUri) == "true";
+            ChkAud.IsChecked    = (ui.ContainsKey("QC_ChkAud")    ? ui["QC_ChkAud"]    : Properties.Settings.Default.QC_ChkAud) == "true";
+            ChkPFT.IsChecked    = (ui.ContainsKey("QC_ChkPFT")    ? ui["QC_ChkPFT"]    : Properties.Settings.Default.QC_ChkPFT) == "true";
+            ChkXRay.IsChecked   = (ui.ContainsKey("QC_ChkXRay")   ? ui["QC_ChkXRay"]   : Properties.Settings.Default.QC_ChkXRay) == "true";
+            ChkFit.IsChecked    = (ui.ContainsKey("QC_ChkFit")    ? ui["QC_ChkFit"]    : Properties.Settings.Default.QC_ChkFit) == "true";
 
             if (Conn.State == ConnectionState.Closed)
 
@@ -1181,6 +1186,14 @@ private void GeneralDetbind()
                     {
 
                         reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_United.rdlc";
+
+                    }
+
+                    else if (company.StartsWith("ENVISION") || (!string.IsNullOrEmpty(cmbCompanycode.Text) && cmbCompanycode.Text.ToUpper().StartsWith("ENVISION")))
+
+                    {
+
+                        reportViewer.LocalReport.ReportEmbeddedResource = "MedicalRecord.Presentation.Report.RptLabReport1_Envision.rdlc";
 
                     }
 
@@ -2547,6 +2560,8 @@ private void GeneralDetbind()
             try
 
             {
+
+                SaveQCSettings();
 
                 if (cmbCompanycode.Text.Trim() == "")
 
@@ -4109,6 +4124,8 @@ private void GeneralDetbind()
 
         {
 
+            SaveQCSettings();
+
             if (ChkFB.IsChecked==true) PrintReport(GeneralDetbind);
 
             if (ChkL1.IsChecked==true) PrintReport(Lab1Detbind);
@@ -4549,6 +4566,26 @@ private void GeneralDetbind()
             Properties.Settings.Default.QC_ChkXRay   = (ChkXRay.IsChecked == true)   ? "true" : "false";
             Properties.Settings.Default.QC_ChkFit    = (ChkFit.IsChecked == true)    ? "true" : "false";
             Properties.Settings.Default.Save();
+
+            Utilities.SaveUiSettings(new System.Collections.Generic.Dictionary<string, string>
+            {
+                { "QC_CompCode", cmbCompanycode.Text ?? "" },
+                { "QC_CompName", cmbcompname.Text ?? "" },
+                { "QC_RefNo",    txtrefno.Text ?? "" },
+                { "QC_ChkHeader", Properties.Settings.Default.QC_ChkHeader },
+                { "QC_ChkFB",     Properties.Settings.Default.QC_ChkFB },
+                { "QC_ChkL1",     Properties.Settings.Default.QC_ChkL1 },
+                { "QC_ChkL2",     Properties.Settings.Default.QC_ChkL2 },
+                { "QC_ChkL3",     Properties.Settings.Default.QC_ChkL3 },
+                { "QC_ChkL4",     Properties.Settings.Default.QC_ChkL4 },
+                { "QC_ChkL5",     Properties.Settings.Default.QC_ChkL5 },
+                { "QC_ChkL6",     Properties.Settings.Default.QC_ChkL6 },
+                { "QC_ChkUri",    Properties.Settings.Default.QC_ChkUri },
+                { "QC_ChkAud",    Properties.Settings.Default.QC_ChkAud },
+                { "QC_ChkPFT",    Properties.Settings.Default.QC_ChkPFT },
+                { "QC_ChkXRay",   Properties.Settings.Default.QC_ChkXRay },
+                { "QC_ChkFit",    Properties.Settings.Default.QC_ChkFit }
+            });
         }
 
     }

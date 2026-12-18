@@ -434,6 +434,7 @@
     <EmbeddedResource Include="Presentation\Report\RptFit_Logo_Tiru.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptSysRep_4.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Logo_3.rdlc" />
+    <EmbeddedResource Include="Presentation\Report\RptLabReport1_Envision.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport1_Tirumala.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Logo_3.rdlc" />
     <EmbeddedResource Include="Presentation\Report\RptLabReport2_Tirumala.rdlc" />

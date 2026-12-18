@@ -49,6 +49,50 @@ namespace MedicalRecord
             }
         }
 
+        private static string UiSettingsPath
+        {
+            get { return System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ui_settings.txt"); }
+        }
+
+        public static Dictionary<string, string> LoadUiSettings()
+        {
+            var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (System.IO.File.Exists(UiSettingsPath))
+                {
+                    foreach (string line in System.IO.File.ReadAllLines(UiSettingsPath))
+                    {
+                        if (string.IsNullOrWhiteSpace(line) || line.StartsWith("#")) continue;
+                        int idx = line.IndexOf('=');
+                        if (idx > 0)
+                        {
+                            string k = line.Substring(0, idx).Trim();
+                            string v = line.Substring(idx + 1);
+                            dict[k] = v;
+                        }
+                    }
+                }
+            }
+            catch { }
+            return dict;
+        }
+
+        public static void SaveUiSettings(Dictionary<string, string> updates)
+        {
+            try
+            {
+                var dict = LoadUiSettings();
+                foreach (var kv in updates)
+                    dict[kv.Key] = kv.Value ?? "";
+                var lines = new List<string>();
+                foreach (var kv in dict.OrderBy(x => x.Key))
+                    lines.Add(kv.Key + "=" + kv.Value);
+                System.IO.File.WriteAllLines(UiSettingsPath, lines.ToArray());
+            }
+            catch { }
+        }
+
 
         /*Medicalmaster Dynamic Values for heamogram*/
         public static double Ghb_malebelow28start;
